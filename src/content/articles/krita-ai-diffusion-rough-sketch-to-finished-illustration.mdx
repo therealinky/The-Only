@@ -1,0 +1,128 @@
+---
+title: "Keeping your own drawing in charge with Krita's AI Diffusion plugin"
+dek: >-
+  The free Krita AI Diffusion plugin can turn a rough sketch into a
+  rendered illustration, and it can run on your own computer. Pulling
+  together the plugin's docs, independent walkthroughs, and community
+  threads, here's a way to use it where your lines set the composition and
+  the AI only fills in what you let it.
+format: workflow
+evidence: researched
+difficulty: involved
+status: draft
+example: false
+publishedAt: 2026-11-30
+updatedAt: 2026-11-30
+lastVerified: 2026-11-30
+disciplines:
+  - Illustration
+art: sketchrender
+tools:
+  - Krita
+  - Krita AI Diffusion
+sources:
+  - title: "Generative AI for Krita (Acly/krita-ai-diffusion README, GitHub)"
+    url: https://github.com/Acly/krita-ai-diffusion
+    accessed: 2026-11-30
+  - title: "First Steps (Krita AI Handbook)"
+    url: https://docs.interstice.cloud/basics
+    accessed: 2026-11-30
+  - title: "Control Layers (Krita AI Handbook)"
+    url: https://docs.interstice.cloud/control-layers
+    accessed: 2026-11-30
+  - title: "Regions (Krita AI Handbook)"
+    url: https://docs.interstice.cloud/regions
+    accessed: 2026-11-30
+  - title: "Summary of how to create beautiful illustrations from doodles by incorporating image generation AI into the free drawing app 'Krita' (GIGAZINE, November 21, 2023)"
+    url: https://gigazine.net/gsc_news/en/20231121-krita-ai-diffusion
+    accessed: 2026-11-30
+  - title: "Generative AI for Krita (Weird Wonderful AI Art, November 26, 2023)"
+    url: https://weirdwonderfulai.art/tutorial/generative-ai-for-krita/
+    accessed: 2026-11-30
+  - title: "Overall utility for making comics/manga/doujin (Acly/krita-ai-diffusion GitHub Discussions, November 2024)"
+    url: https://github.com/Acly/krita-ai-diffusion/discussions/1410
+    accessed: 2026-11-30
+summary:
+  whatChanged: >-
+    Not a new release. A synthesis of the plugin's own handbook, two
+    independent walkthroughs, and a community discussion on using it for
+    comic panels, plus general Krita technique, focused on letting a
+    hand-drawn sketch control the result.
+  whyItMatters: >-
+    Most AI image tools start from a text prompt and give you a picture
+    you didn't compose. This plugin can work the other way round, with
+    your own drawing setting the layout, and it can run locally instead of
+    sending your work to a cloud service.
+  bestFor: >-
+    Illustrators and concept artists who want to explore lighting, color,
+    or rendering options on top of their own sketches, and comic artists
+    roughing out panels.
+  timeToTry: >-
+    An hour or more the first time, mostly installing the plugin and
+    downloading models. After that, a few minutes per sketch.
+beforeYouUse:
+  clientData: >-
+    known: The plugin's README says you can run everything locally on your
+    own hardware, with cloud generation offered as an alternative. Not
+    verified: we haven't checked how the cloud option handles your images,
+    so stick to local generation for client work under NDA.
+  usageRights: >-
+    not verified: the plugin supports several model families (its README
+    lists Flux 2, Z-Image, Stable Diffusion 1.5 and XL, and Illustrious),
+    and each comes with its own license and training data. Check the license
+    of the specific model you install before using the output in paid work.
+  disclosure: >-
+    not verified: we didn't check whether the plugin writes any AI label or
+    Content Credentials into exported files. If a client or platform needs
+    you to disclose AI use, treat it as your responsibility to say so.
+  accessibility: >-
+    not applicable: this is a drawing and rendering workflow and doesn't
+    change how accessible the final artwork is.
+  cost: >-
+    known: Krita and the plugin are free and open source. Running it
+    locally needs a capable graphics card, and the README recommends an
+    NVIDIA GPU with at least 6 GB of VRAM, with AMD, Intel, and Apple
+    Silicon also supported and CPU-only generation described as very slow.
+    Not verified: pricing for the optional cloud generation.
+---
+Krita AI Diffusion is a free, open-source plugin that brings image generation into Krita, the free painting app. What makes it interesting for illustrators, including ones who are wary of AI, is that it's built around guiding generation with your own drawing rather than a text prompt alone. This piece pulls together the plugin's handbook, a couple of independent walkthroughs, and a community thread on using it for comics, plus general Krita know-how. It's a synthesis of published sources, not a workflow we've tested end to end ourselves.
+
+The core idea: your sketch becomes a control layer, so your composition and line placement stay put, and you decide how much the AI is allowed to change at each pass.
+
+1. **Install Krita and the plugin.** The plugin needs Krita 5.2.0 or newer. Download the plugin's ZIP from its GitHub releases page, then in Krita go to Tools > Scripts > Import Python Plugin from File and point it at the ZIP. Restart Krita, open the docker under Settings > Dockers > AI Image Generation, and click Configure to set up a local server or connect to one. Expect a sizable download for models. Older walkthroughs from 2023 describe ticking ControlNet options by hand during setup; menus have moved since, so follow the current installation guide rather than an old screenshot.
+
+2. **Start small.** The handbook recommends a modest canvas size while you experiment, since bigger images take longer to generate. You can work at full size later; the plugin is designed to handle large canvases by resizing behind the scenes.
+
+3. **Draw your sketch on its own layer.** Keep it loose, but make the big shapes clear: where figures stand, the horizon, the main masses. Clear, readable lines give the sketch modes more to work with.
+
+4. **Turn the sketch into a control layer.** With the sketch layer selected, click Add control layer in the plugin docker and choose a sketch mode. The handbook groups three for hand-drawn input: Scribble for rough marks, Line Art for cleaner lines, and Soft Edge for something in between. Pick the one that matches how finished your drawing is. If you have a pose or a 3D blockout instead of a sketch, Pose and Depth modes do the same job from that kind of input.
+
+5. **Set the control strength.** Each control layer has a strength slider. Higher strength makes the result stick more closely to your lines. Under advanced options there's also a range setting that limits which part of the generation process the control applies to. The handbook's tip is that broad composition gets decided early and details late, so if you want your layout locked but some freedom in the details, keep the control active early and let it end before the last steps.
+
+6. **Write a short prompt and generate.** Describe the subject and the style you're after. The plugin generates several results at once and keeps them in a history, so you can compare before committing. Nothing lands on your canvas until you click Apply, and each applied result comes in as a new layer on top, leaving your sketch untouched underneath.
+
+7. **Try Live mode for quick exploration.** Live mode regenerates as you draw, trading quality for speed. The handbook notes it keeps the seed fixed, so the image only changes when your drawing does. That makes it a good way to see how moving a shape or a line changes the result before you do a proper generation. Of the sources we read, the early walkthroughs lean on Live as the headline feature, while the handbook and the comics thread treat full generations with control layers as the main path. In practice they work well together: explore in Live, then render properly.
+
+8. **Refine instead of regenerating.** This is where you keep control. Lower the main strength slider below 100% and the button changes from Generate to Refine, so the plugin works from what's already on the canvas instead of starting over. The handbook suggests that 30% to 70% is the useful range for most refinement, and to lower it further as you get closer to finished so it doesn't drift away from your hand-drawn work. Remember to apply a result before refining it, or you may end up refining a blank canvas.
+
+9. **Fix areas with selections and regions.** Select an area with any Krita selection tool to limit generation to it, for example a hand or a face that came out wrong. For images with several subjects, Regions let you attach a separate prompt to each area using layers. The handbook is clear that regions don't set composition on their own; pair them with your sketch control layer, which handles the layout.
+
+10. **Paint over and erase.** Because every result is its own layer, you can apply two or three versions and erase the parts you don't like, then paint over the rest yourself. The comics thread describes the same pattern: sketch each panel, generate panel by panel, then fix the AI's quirks by hand and do a light refine pass or two.
+
+## Why it matters for designers
+
+Most AI image tools hand you a finished picture from a sentence, and you're left trying to describe your way toward the composition you already had in your head. This plugin flips that around. Your drawing is the main input, and the AI's freedom is a slider you set for each pass.
+
+It also matters if you're cautious about where your work goes. The plugin can run entirely on your own machine, with open models you choose, inside an app you might already use for painting. That's a different deal from uploading sketches to a cloud service with its own terms.
+
+And it's a useful study tool even if the AI never makes it into final art. Seeing a rough sketch rendered a few different ways can show you lighting or color options quickly, which you can then paint yourself.
+
+## What to watch out for
+
+The hardware bar is real. The README recommends a graphics card with at least 6 GB of VRAM, and on a CPU alone generation is very slow. If your machine can't handle it, the cloud option exists, but that brings back the questions about where your images go.
+
+Model choice drives both the look and the licensing. The plugin works with several model families, and each has its own license and training history. If the ethics of training data matter to you or your clients, look into the specific model before using its output, since the plugin itself can't answer that question.
+
+It's a third-party plugin, not part of Krita. The README says official Krita channels aren't the place to get help with it; use the plugin's own discussions or Discord instead. Opinion in the community isn't one-sided either. In the comics thread, the enthusiasm sits alongside replies pointing out that learning perspective may be easier than learning to wrangle AI tools, and that drawing skill is still what lets you pick the right result.
+
+Older tutorials go out of date fast. The plugin updates often, and both independent walkthroughs we read are from 2023, before newer model support and control modes were added. Use them for the overall approach and the handbook for current menus and settings.

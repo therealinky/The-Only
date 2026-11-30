@@ -73,6 +73,7 @@ export const ART_MOTIFS = [
   'markdown',
   'marquee',
   'megaphone',
+  'metatag',
   'microphone',
   'nodes',
   'paintbrush',
@@ -87,6 +88,7 @@ export const ART_MOTIFS = [
   'rerun',
   'ribbon',
   'seal',
+  'sketchrender',
   'sliders',
   'sparkle',
   'sphere',
@@ -656,6 +658,20 @@ const MOTIFS: Record<ArtMotif, Motif> = {
   },
   // A node graph: two inputs wired into one output.
   // A dashed selection marquee over one corner of a landscape: a targeted
+  // A photo (mountains under a sun) with a luggage tag tied to its corner,
+  // the tag marked with a sparkle: a hidden AI label riding along in an
+  // image's metadata.
+  metatag: {
+    fills: [outline(circle(48, 24, 5), 0.7), outline(star4(80, 76, 8, 2.6), 0.9)],
+    strokes: [
+      frame(6, 8, 62, 58),
+      poly([10, 54, 24, 32, 34, 44, 44, 30, 58, 54]),
+      cubic({ x: 62, y: 12 }, { x: 78, y: 14 }, { x: 84, y: 30 }, { x: 80, y: 48 }),
+      poly([80, 48, 92, 58, 92, 94, 68, 94, 68, 58, 80, 48]),
+      ring(80, 60, 2.4),
+    ],
+    tones: [region(box(8, 34, 60, 56), 0.2), region(poly([68, 58, 80, 48, 92, 58, 92, 94, 68, 94]), 0.12)],
+  },
   // A megaphone: a mouthpiece, a flared horn, a handle underneath, and
   // three sound marks: advertising and campaigns.
   megaphone: {
@@ -925,6 +941,19 @@ const MOTIFS: Record<ArtMotif, Motif> = {
       })),
     ),
     strokes: [],
+    tones: [],
+  },
+  // A loose, hand-drawn pear on the left, an arrow, and the same pear
+  // finished and shaded on the right: a rough sketch steering a render.
+  sketchrender: {
+    fills: [outline(poly([76, 30, 70, 38, 66, 50, 64, 62, 66, 72, 72, 80, 80, 82, 88, 80, 94, 72, 96, 62, 94, 50, 90, 38, 84, 30, 76, 30]), 0.85)],
+    strokes: [
+      poly([16, 30, 11, 40, 8, 52, 6, 63, 9, 73, 15, 80, 23, 82, 31, 79, 36, 71, 37, 61, 34, 50, 30, 39, 25, 31, 17, 29]),
+      poly([21, 29, 22, 18, 26, 14]),
+      poly([80, 30, 81, 18, 85, 14]),
+      poly([41, 58, 59, 58]),
+      poly([52, 51, 59, 58, 52, 65]),
+    ],
     tones: [],
   },
   // Three slider tracks with knobs: editing controls.
