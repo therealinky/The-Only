@@ -9,7 +9,8 @@ dek: >-
 format: workflow
 evidence: researched
 difficulty: involved
-status: draft
+status: published
+reviewedBy: Ana M. Rivas
 example: false
 publishedAt: 2026-11-30
 updatedAt: 2026-11-30
@@ -33,11 +34,14 @@ sources:
   - title: "Regions (Krita AI Handbook)"
     url: https://docs.interstice.cloud/regions
     accessed: 2026-11-30
-  - title: "Summary of how to create beautiful illustrations from doodles by incorporating image generation AI into the free drawing app 'Krita' (GIGAZINE, November 21, 2023)"
+  - title: "Summary of how to create beautiful illustrations from doodles by incorporating image generation AI into the free drawing app 'Krita', Stable Diffusion and ControlNet can be quickly introduced without commands (GIGAZINE, November 21, 2023)"
     url: https://gigazine.net/gsc_news/en/20231121-krita-ai-diffusion
     accessed: 2026-11-30
   - title: "Generative AI for Krita (Weird Wonderful AI Art, November 26, 2023)"
     url: https://weirdwonderfulai.art/tutorial/generative-ai-for-krita/
+    accessed: 2026-11-30
+  - title: "Privacy Policy (Interstice, updated April 4, 2024)"
+    url: https://www.interstice.cloud/privacy
     accessed: 2026-11-30
   - title: "Overall utility for making comics/manga/doujin (Acly/krita-ai-diffusion GitHub Discussions, November 2024)"
     url: https://github.com/Acly/krita-ai-diffusion/discussions/1410
@@ -62,24 +66,27 @@ summary:
     downloading models. After that, a few minutes per sketch.
 beforeYouUse:
   clientData: >-
-    known: The plugin's README says you can run everything locally on your
-    own hardware, with cloud generation offered as an alternative. Not
-    verified: we haven't checked how the cloud option handles your images,
-    so stick to local generation for client work under NDA.
+    Known: The plugin's README says you can run everything locally on your
+    own hardware, with cloud generation offered as an alternative. The
+    cloud service's privacy policy says offline use exchanges no
+    information, that for cloud use it improves the service with
+    generation settings but not your images or prompts, and that data is
+    stored in Germany and may be processed in Europe, Canada, or the US.
+    For client work under NDA, local generation is still the safest choice.
   usageRights: >-
-    not verified: the plugin supports several model families (its README
+    Not verified: the plugin supports several model families (its README
     lists Flux 2, Z-Image, Stable Diffusion 1.5 and XL, and Illustrious),
     and each comes with its own license and training data. Check the license
     of the specific model you install before using the output in paid work.
   disclosure: >-
-    not verified: we didn't check whether the plugin writes any AI label or
+    Not verified: we didn't check whether the plugin writes any AI label or
     Content Credentials into exported files. If a client or platform needs
     you to disclose AI use, treat it as your responsibility to say so.
   accessibility: >-
-    not applicable: this is a drawing and rendering workflow and doesn't
+    Not applicable: this is a drawing and rendering workflow and doesn't
     change how accessible the final artwork is.
   cost: >-
-    known: Krita and the plugin are free and open source. Running it
+    Known: Krita and the plugin are free and open source. Running it
     locally needs a capable graphics card, and the README recommends an
     NVIDIA GPU with at least 6 GB of VRAM, with AMD, Intel, and Apple
     Silicon also supported and CPU-only generation described as very slow.
@@ -99,13 +106,13 @@ The core idea: your sketch becomes a control layer, so your composition and line
 
 5. **Set the control strength.** Each control layer has a strength slider. Higher strength makes the result stick more closely to your lines. Under advanced options there's also a range setting that limits which part of the generation process the control applies to. The handbook's tip is that broad composition gets decided early and details late, so if you want your layout locked but some freedom in the details, keep the control active early and let it end before the last steps.
 
-6. **Write a short prompt and generate.** Describe the subject and the style you're after. The plugin generates several results at once and keeps them in a history, so you can compare before committing. Nothing lands on your canvas until you click Apply, and each applied result comes in as a new layer on top, leaving your sketch untouched underneath.
+6. **Write a short prompt and generate.** Describe the subject and the style you're after. You can generate several results and compare them in the plugin's history before committing. Nothing lands on your canvas until you click Apply, and each applied result comes in as a new layer on top, leaving your sketch untouched underneath.
 
-7. **Try Live mode for quick exploration.** Live mode regenerates as you draw, trading quality for speed. The handbook notes it keeps the seed fixed, so the image only changes when your drawing does. That makes it a good way to see how moving a shape or a line changes the result before you do a proper generation. Of the sources we read, the early walkthroughs lean on Live as the headline feature, while the handbook and the comics thread treat full generations with control layers as the main path. In practice they work well together: explore in Live, then render properly.
+7. **Try Live mode for quick exploration.** Live mode regenerates as you draw, trading quality for speed. The handbook notes it keeps the seed fixed, so the image only changes when your drawing does. That makes it a good way to see how moving a shape or a line changes the result before you do a proper generation. Of the sources we read, one of the early walkthroughs leans on Live as the headline feature, while the handbook and the comics thread treat full generations with control layers as the main path. In practice they work well together: explore in Live, then render properly.
 
 8. **Refine instead of regenerating.** This is where you keep control. Lower the main strength slider below 100% and the button changes from Generate to Refine, so the plugin works from what's already on the canvas instead of starting over. The handbook suggests that 30% to 70% is the useful range for most refinement, and to lower it further as you get closer to finished so it doesn't drift away from your hand-drawn work. Remember to apply a result before refining it, or you may end up refining a blank canvas.
 
-9. **Fix areas with selections and regions.** Select an area with any Krita selection tool to limit generation to it, for example a hand or a face that came out wrong. For images with several subjects, Regions let you attach a separate prompt to each area using layers. The handbook is clear that regions don't set composition on their own; pair them with your sketch control layer, which handles the layout.
+9. **Fix areas with selections and regions.** Select an area with any Krita selection tool to limit generation to it, for example a hand or a face that came out wrong. For images with several subjects, Regions let you attach a separate prompt to each area using layers. The handbook is clear that regions don't set composition on their own; pair them with your sketch control layer, which handles the layout. One catch: when a region is linked to a paint layer, applying a result changes that layer's pixels instead of adding a new layer. Link regions to layer groups so results come in as new layers, and never link one to your sketch.
 
 10. **Paint over and erase.** Because every result is its own layer, you can apply two or three versions and erase the parts you don't like, then paint over the rest yourself. The comics thread describes the same pattern: sketch each panel, generate panel by panel, then fix the AI's quirks by hand and do a light refine pass or two.
 

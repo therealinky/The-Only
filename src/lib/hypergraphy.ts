@@ -656,8 +656,6 @@ const MOTIFS: Record<ArtMotif, Motif> = {
       region(poly([12, 46, 50, 64, 88, 46, 88, 60, 50, 78, 12, 60]), 0.1),
     ],
   },
-  // A node graph: two inputs wired into one output.
-  // A dashed selection marquee over one corner of a landscape: a targeted
   // A photo (mountains under a sun) with a luggage tag tied to its corner,
   // the tag marked with a sparkle: a hidden AI label riding along in an
   // image's metadata.
@@ -679,6 +677,7 @@ const MOTIFS: Record<ArtMotif, Motif> = {
     strokes: [poly([38, 64, 42, 80, 52, 80, 50, 69]), poly([82, 30, 92, 22]), poly([84, 50, 96, 50]), poly([82, 70, 92, 78])],
     tones: [],
   },
+  // A dashed selection marquee over one corner of a landscape: a targeted
   // edit that leaves the rest of the picture alone.
   marquee: {
     fills: [outline(circle(24, 26, 8, 20), 0.9), outline(box(60, 18, 80, 32), 0.5)],
@@ -704,6 +703,7 @@ const MOTIFS: Record<ArtMotif, Motif> = {
     ],
     tones: [region(poly([4, 94, 28, 60, 44, 76, 62, 54, 96, 94]), 0.5)],
   },
+  // A node graph: two inputs wired into one output.
   nodes: {
     fills: [outline(box(6, 12, 36, 34), 0.35), outline(box(6, 64, 36, 86), 0.35), outline(box(62, 38, 94, 60), 0.55)],
     strokes: [poly([36, 23, 49, 23, 49, 49, 62, 49]), poly([36, 75, 49, 75, 49, 49])],

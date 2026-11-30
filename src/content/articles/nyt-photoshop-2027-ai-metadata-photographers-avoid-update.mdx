@@ -8,7 +8,8 @@ dek: >-
 format: brief
 evidence: researched
 difficulty: quick
-status: draft
+status: published
+reviewedBy: Ana M. Rivas
 example: false
 publishedAt: 2026-11-30
 updatedAt: 2026-11-30
@@ -25,34 +26,39 @@ sources:
   - title: "The NYT tells photographers not to use Photoshop 2027 because of the AI label (Cut.Pro Blog, November 24, 2026)"
     url: https://cut.pro/en/blog/nyt-photographers-skip-photoshop-2027-ai-label-2026
     accessed: 2026-11-30
+  - title: "Generative AI content labeling FAQ (Adobe Help Center)"
+    url: https://helpx.adobe.com/creative-cloud/apps/generative-ai/ai-content-labeling-faq.html
+    accessed: 2026-11-30
   - title: "Photoshop forcing Content Credentials on ALL exports, regardless of AI usage or disabled settings (Adobe Community, June 2026)"
     url: https://community.adobe.com/questions-712/photoshop-forcing-content-credentials-on-all-exports-regardless-of-ai-usage-or-disabled-settings-1628305
     accessed: 2026-11-30
-  - title: "Inspect Content Credentials (Content Authenticity Initiative)"
+  - title: "Verify (Content Authenticity Initiative)"
     url: https://verify.contentauthenticity.org/
     accessed: 2026-11-30
 beforeYouUse:
   clientData: >-
-    not applicable: this is about what Photoshop writes into the files you
+    Not applicable: this is about what Photoshop writes into the files you
     export, not about how Adobe handles your images. Check Adobe's own terms
     separately if your work is under NDA.
   usageRights: >-
-    known: The Times memo, as reported by The Verge, says contributors
+    Known: The Times memo, as reported by The Verge, says contributors
     working on assignment for the paper must avoid Photoshop 2027 (release
     28.0.0 and later updates). Not verified: whether other publications,
     stock agencies, or contests have issued similar rules. If you deliver to
     an editorial client, ask them directly.
   disclosure: >-
-    known: The Verge reports that Adobe began rolling out C2PA metadata
-    across its apps in August, and that it can indicate whether an image was
-    AI-generated or edited with AI features. Not verified: Adobe hasn't
-    published, in anything we could read, a full list of which Photoshop 2027
-    features add that label.
+    Known: Adobe's labeling FAQ (updated August 25, 2026) says C2PA metadata
+    is attached automatically when qualifying generative AI tools create or
+    modify content, that it doesn't apply to traditional AI-powered
+    features, and that it can't be turned off for qualifying content. Adobe
+    doesn't add a visible label itself; each platform decides how to show
+    the metadata. Not verified: Adobe doesn't list exactly which Photoshop
+    2027 features qualify.
   accessibility: >-
-    not applicable: the memo and the metadata label don't change any
+    Not applicable: the memo and the metadata label don't change any
     accessibility features in Photoshop.
   cost: >-
-    known: The Times restriction doesn't involve a price change. Not
+    Known: The Times restriction doesn't involve a price change. Not
     verified: whether staying on an older Photoshop version through Creative
     Cloud has any limits for your plan, so check the Creative Cloud app
     before you roll back.
@@ -61,11 +67,13 @@ The New York Times has asked its freelance photographers not to use the newest v
 
 ## What changed
 
-The email, from two of the Times' photography leaders, tells contributing photographers to avoid Photoshop 2027 (release 28.0.0 and any later updates) when working on assignment for the paper. It says features in the update use AI "in ways that may not be apparent to users," and that using them can result in metadata identifying a photo as AI-generated. A Times spokesperson confirmed the requirement to The Verge.
+The email, from two of the Times' photography leaders, tells contributing photographers to avoid Photoshop 2027 (release 28.0.0 and any later updates) when working on assignment for the paper. It says features in the update use AI "in ways that may not be apparent to users," and that using them can result in metadata identifying a photo as AI-generated. A Times spokesperson confirmed the requirement to The Verge. The paper has said it doesn't "retouch or digitally manipulate" its photos, which is why a stray AI label worries it.
 
 The Verge notes that the November update adds several new AI features, including an AI Assisted Editor view that gathers Photoshop's AI tools into one toolbar, an assistant that gives step-by-step editing help, prompt-based editing, new AI upscaling options, and a tool that recomposes images for different canvas sizes. It also points out that it isn't always clear which tools count as AI, and that even older options like automated selection may now be treated as part of the AI suite.
 
 The label comes from Content Credentials, the C2PA metadata standard that Adobe began rolling out across its apps in August. Neither the memo nor The Verge's report says exactly which features trigger the label, and Adobe hadn't responded to The Verge's request for more detail.
+
+Adobe's own labeling FAQ, updated in August, draws the line a little more narrowly than The Verge's report. It says the metadata is added automatically only when "qualifying generative AI tools" create or change content, not for traditional AI-powered features, and that you can't turn it off for qualifying content because new transparency laws require it. Adobe doesn't stamp a visible label on the image itself. Platforms that read the metadata decide whether and how to show it. What Adobe doesn't publish is a list of which Photoshop 2027 tools count as generative, and that's the gap the Times is worried about.
 
 ## Why it matters for designers
 
@@ -75,8 +83,8 @@ The Times' worry is the gap between what you think you did and what the file say
 
 ## What to watch out for
 
-Check a finished file before you send it. The Content Authenticity Initiative's Inspect tool (linked in the sources) lets you drop in an image and see what Content Credentials it carries, which is the most direct way to find out whether your export has picked up an AI label.
+Check a finished file before you send it. The Content Authenticity Initiative's Verify tool (linked in the sources) lets you drop in an image and see what Content Credentials it carries, which is the most direct way to find out whether your export has picked up an AI label. The tool itself notes that Content Credentials are still rolling out, so a file that shows nothing isn't proof that nothing was recorded.
 
-The history of a file can matter, not just your last edit. A long-running Adobe Community thread, started in June, has people reporting Content Credentials showing up on exports where they believed no AI was used. Replies there from other users suggest that a generative feature used at any point in a document's history can mark it, even if that layer was later deleted, and that templates or files from someone else may already carry the mark. That's community experience, not Adobe documentation, so treat it as a reason to check rather than a confirmed rule.
+The history of a file can matter, not just your last edit. A long-running Adobe Community thread, started in June, has people reporting Content Credentials showing up on exports where they believed no AI was used. Replies there from Adobe Community Experts say that a generative feature used at any point in a document's history can mark it, even if that layer was later deleted, and that templates or files from someone else may already carry the mark. The experts didn't fully agree, though: one said he could decline Content Credentials on export after using Generative Remove in Photoshop 27.8, while Adobe's FAQ, updated later in August, says the metadata can't be turned off for qualifying content. That's community experience, not Adobe documentation, so treat it as a reason to check rather than a confirmed rule.
 
-Rolling back is possible but not a long-term plan. Some coverage of the memo suggests staying on Photoshop 27 through the Creative Cloud app's other-versions option, and the memo itself frames the restriction as applying at this time, not forever. Older versions eventually stop getting fixes, so if this affects your work, keep an eye out for Adobe clarifying which features add the label, or adding a clearer way to see it before you export.
+Rolling back is possible but not a long-term plan. Some coverage of the memo suggests staying on Photoshop 27 through the Creative Cloud app's other-versions option, and the memo itself frames the restriction as applying at this time, not forever. Keep in mind that the labeling started in August, before Photoshop 2027, so an older version avoids the new features, not the label: use a generative tool in Photoshop 27 and the file can still be marked. Older versions eventually stop getting fixes, so if this affects your work, keep an eye out for Adobe clarifying which features add the label, or adding a clearer way to see it before you export.
