@@ -96,6 +96,7 @@ export const ART_MOTIFS = [
   'stamp',
   'stickies',
   'stopwatch',
+  'storyboard',
   'swatches',
   'timeline',
   'tshirt',
@@ -1017,6 +1018,28 @@ const MOTIFS: Record<ArtMotif, Motif> = {
     ),
     strokes: [],
     tones: [],
+  },
+  // Three storyboard panels above a timed bar for each shot, with a check
+  // mark below: approving a timed production plan before a video is made.
+  storyboard: {
+    fills: [],
+    strokes: [
+      frame(4, 10, 28, 40), frame(38, 10, 62, 40), frame(72, 10, 96, 40),
+      frame(11, 22, 21, 34),
+      poly([44, 34, 50, 18, 56, 34]),
+      ring(84, 25, 6),
+      poly([4, 60, 96, 60]),
+      ...[4, 30, 74, 96].map((x) => poly([x, 56, x, 64])),
+      poly([36, 80, 46, 90, 64, 72]),
+    ],
+    tones: [
+      region(box(4, 10, 28, 40), 0.3),
+      region(box(38, 10, 62, 40), 0.45),
+      region(box(72, 10, 96, 40), 0.6),
+      region(box(6, 50, 28, 54), 0.8),
+      region(box(32, 50, 72, 54), 0.5),
+      region(box(76, 50, 94, 54), 0.65),
+    ],
   },
   // An editing timeline: ruler ticks, three lanes of clips, and a playhead.
   timeline: {
