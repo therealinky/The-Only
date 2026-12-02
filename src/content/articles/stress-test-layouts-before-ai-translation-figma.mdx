@@ -1,0 +1,120 @@
+---
+title: "Stress-test a layout for translation before you let AI translate it"
+dek: >-
+  AI can translate a Figma frame in seconds, but it can't tell you your
+  button was never going to fit German. Drawing on internationalization
+  guidance and localization tools' docs, here's an order of operations
+  that catches overflow and right-to-left problems first.
+format: workflow
+evidence: researched
+difficulty: moderate
+status: draft
+example: false
+publishedAt: 2026-12-02
+updatedAt: 2026-12-02
+lastVerified: 2026-12-02
+disciplines:
+  - UI/UX
+art: textgrow
+tools:
+  - Figma
+  - Lokalise
+  - Transifex
+sources:
+  - title: "Text size in translation (W3C Internationalization)"
+    url: https://www.w3.org/International/articles/article-text-size
+    accessed: 2026-12-02
+  - title: "Right to left (Apple Human Interface Guidelines)"
+    url: https://developer.apple.com/design/human-interface-guidelines/right-to-left
+    accessed: 2026-12-02
+  - title: "AI design localization assistant (Figma solutions page)"
+    url: https://www.figma.com/solutions/ai-design-localization-assistant/
+    accessed: 2026-12-02
+  - title: "Lokalise for designers (Lokalise product page)"
+    url: https://lokalise.com/product/for-designers
+    accessed: 2026-12-02
+  - title: "Figma translation plugin (Transifex product page)"
+    url: https://www.transifex.com/figma-translation-plugin
+    accessed: 2026-12-02
+summary:
+  whatChanged: >-
+    Not a new release. A synthesis of W3C and Apple guidance on how text
+    and layouts change in translation, plus the localization features
+    Figma, Lokalise, and Transifex document, arranged so layout problems
+    surface before any real translation happens.
+  whyItMatters: >-
+    AI translation makes it cheap to produce a localized frame, which makes
+    it easy to skip the part where you check whether the design actually
+    holds up in another language. Short labels are where layouts break
+    first.
+  bestFor: >-
+    Product and UI designers working on interfaces that will ship in more
+    than one language, especially ones that include Arabic, Hebrew, or
+    other right-to-left languages.
+  timeToTry: >-
+    About an hour to set up a test frame and run one pass the first time.
+    After that, a quick check before each handoff.
+beforeYouUse:
+  clientData: >-
+    not verified: AI translation sends your copy to the tool's service, and
+    Lokalise and Transifex sync strings to their own platforms. Check each
+    tool's data terms, and your client's, before running unreleased product
+    copy through them.
+  usageRights: >-
+    not applicable: this workflow translates and rearranges your own
+    design, it doesn't generate new artwork.
+  disclosure: >-
+    not verified: whether a machine-translated string needs to be flagged
+    depends on your team and client. Most teams send AI translations to a
+    human translator or native speaker before shipping, and it's worth
+    saying which strings haven't had that review yet.
+  accessibility: >-
+    known: Apple's guidelines cover several right-to-left details that
+    affect readability, like aligning paragraphs by their language and
+    keeping digits in their original order. Not verified: whether Figma's
+    agent applies any of them on its own, so check by hand.
+  cost: >-
+    not verified: Figma's localization page says the agent doesn't use AI
+    credits during its open beta, but Figma moved the agent out of beta in
+    October and it now draws on AI credits, so the page may be out of date.
+    Lokalise and Transifex are paid platforms with free trials; check their
+    current pricing.
+---
+Translating a design used to be slow enough that layout problems showed up on their own, one string at a time. Now Figma's agent can translate a whole frame on the canvas, in several languages at once. That's useful, but it also makes it easy to skip the step where you check whether your layout could ever survive translation.
+
+This workflow is a synthesis, not one person's process. It pulls together guidance from the W3C and Apple on how text and layouts change in other languages, plus the localization features Figma, Lokalise, and Transifex describe in their own docs, and general Figma knowledge. We haven't run it end to end ourselves. The basic idea: test the layout with fake, longer text first, fix what breaks, and only then bring in real translations.
+
+1. **Find the short strings first.** The W3C's guidance has a counterintuitive point that changes where you look: the shorter the English text, the more it tends to grow. It cites IBM figures where strings of up to 10 characters can grow by 200 to 300 percent, while text over 70 characters grows by about 130 percent. So your button labels, tabs, badges, and nav items are where things break, not your paragraphs. List those components before you touch anything.
+
+2. **Make the containers flexible.** The W3C's advice is to keep layouts as flexible as you can and avoid small, fixed-width containers. In Figma, that means auto layout with hug or fill sizing, plus sensible minimum and maximum widths, so a button can grow instead of clipping. Decide now what should happen when text gets too long: wrap to two lines, truncate, or let the component grow. Don't leave it to chance.
+
+3. **Pseudo-localize before you translate.** Pseudo-localization fills your design with fake text that behaves like a translation. Lokalise describes its version as automatically lengthening text by a set percentage. Transifex describes swapping in expanded or accented characters. The two catch different things. Longer text shows overflow and wrapping. Accented characters show whether your font has the glyphs and whether accents above capital letters get clipped by tight line heights. If you don't use either platform, you can fake it by hand: duplicate the frame and pad your short labels to two or three times their length.
+
+4. **Check vertical space, not just width.** Some scripts need more height than Latin text. The W3C notes that Thai can take about 150 percent of the vertical space. If you're targeting scripts like that, test them separately, since padding English with extra characters won't show the problem.
+
+5. **Then translate with AI, on a copy.** Figma's localization page describes the flow: select a frame, component, or text layers, ask the agent for a target language and any layout changes, then review on the canvas and edit by hand. You can ask for several languages in the same prompt. The page says localized variants live in the same file but doesn't say whether the original is kept, so duplicate your frame first and translate the copy.
+
+6. **Handle right-to-left as its own pass.** Figma says its agent can mirror frames and reposition components for Arabic and Hebrew while keeping your spacing logic. Mirroring everything isn't right, though, and Apple's guidelines are a good checklist for what the agent might get wrong:
+   - **Flip** back and forward arrows, progress bars, sliders, and any ordered sequence, including the numbers that label a progress control.
+   - **Don't flip** logos, photos, illustrations, universal marks like a checkmark, or icons of real-world objects like a clock.
+   - **Don't reverse the digits** inside a number, like a phone number or a price.
+   - **Align paragraphs by their language.** A block of English text of three or more lines inside an Arabic interface should stay left-aligned so it's readable. Shorter labels follow the interface direction.
+   - **Balance mixed scripts.** Arabic and Hebrew have no capital letters, so they can look small next to all-caps Latin text. Apple suggests bumping the right-to-left text up by about 2 points.
+
+7. **Look for the opposite problem too.** The W3C points out that some translations come out shorter, like Korean in its example, and a layout sized for German can end up with awkward empty space. Check your shortest language as well as your longest.
+
+8. **Hand off with a note on what's machine-translated.** AI output is a draft. Mark which strings still need review by a translator or native speaker, so they don't ship by accident.
+
+## Why it matters for designers
+
+The real time saver here isn't the translation. It's finding layout problems while they're still a design decision instead of a bug report from another country. Lokalise and Transifex both pitch their plugins on the same idea: show overflow, line breaks, and direction problems in the design file instead of in production.
+
+The tools take different approaches, and they suit different teams. Figma's agent is the quickest way to see a real translation in your layout, and it does right-to-left restructuring as well. Lokalise and Transifex are built around a full translation pipeline, with strings pushed to translators and pulled back into Figma. That's more setup, but it means the approved translations, not an AI draft, end up in your file. Plenty of teams will use both: the agent for early checks, a localization platform for the real copy.
+
+## What to watch out for
+
+AI translation can sound fluent while getting terminology, tone, or context wrong, especially for short UI labels with no surrounding sentence. A one-word button can be translated several ways, and the AI has to guess which one you mean.
+
+Mirroring a whole frame is the easy part. Most right-to-left mistakes are in the exceptions, like a flipped logo, a reversed phone number, or a clock icon facing the wrong way. Check those by hand every time.
+
+Figma's localization page also has out-of-date details. It still describes the agent as an open beta that doesn't use AI credits, but the agent left beta in October and now draws on them. Running a frame through several languages at once could use more credits than you expect, so check your balance first. The sidebar has the details.

@@ -149,6 +149,8 @@ export const ART_MOTIFS = [
   'boardtodeck',
   'promptmesh',
   'mangapage',
+  'imagetomesh',
+  'textgrow',
 ] as const;
 export type ArtMotif = (typeof ART_MOTIFS)[number];
 
@@ -2009,6 +2011,45 @@ const MOTIFS: Record<ArtMotif, Motif> = {
       region(poly([60, 42, 90, 42, 90, 66, 50, 66]), 0.35),
       region(box(10, 74, 90, 96), 0.75),
     ],
+  },
+
+  // A framed reference picture of a figure on the left, an arrow, and a
+  // dense wireframe sphere on the right with one side shaded: one concept
+  // image turned into a high-poly, textured 3D model.
+  imagetomesh: {
+    fills: [outline(circle(21, 40, 6, 16), 0.9), outline(poly([11, 66, 15, 52, 27, 52, 31, 66]), 0.8)],
+    strokes: [
+      frame(4, 26, 38, 74),
+      poly([42, 50, 54, 50]),
+      poly([49, 45, 55, 50, 49, 55]),
+      ring(76, 50, 20),
+      closeLoop(ellipse(76, 50, 20, 7)),
+      closeLoop(ellipse(76, 50, 20, 15)),
+      closeLoop(ellipse(76, 50, 7, 20)),
+      closeLoop(ellipse(76, 50, 14, 20)),
+      poly([76, 30, 76, 70]),
+    ],
+    tones: [region(box(4, 26, 38, 74), 0.12), region(poly([76, 30, 90, 36, 96, 50, 90, 64, 76, 70]), 0.55)],
+  },
+
+  // Three identical buttons stacked: the top label fits, the middle label
+  // runs past the button's right edge, and the bottom one is mirrored, its
+  // label aligned right with an arrow pointing left: testing a layout for
+  // longer translations and right-to-left languages.
+  textgrow: {
+    fills: [
+      outline(box(14, 12, 44, 22), 0.95),
+      outline(box(14, 44, 86, 54), 0.95),
+      outline(box(36, 76, 62, 86), 0.95),
+    ],
+    strokes: [
+      frame(6, 6, 70, 28),
+      frame(6, 38, 70, 60),
+      frame(6, 70, 70, 92),
+      poly([22, 81, 12, 81]),
+      poly([16, 76, 11, 81, 16, 86]),
+    ],
+    tones: [region(box(70, 38, 96, 60), 0.25)],
   },
 };
 
