@@ -1,0 +1,88 @@
+---
+title: "Tencent's Hy3D 3.6 aims at production-ready 3D models, but only through its own services"
+dek: >-
+  Tencent's latest 3D generator promises cleaner high-poly geometry and
+  better PBR materials for characters, clothing, and props. Unlike some
+  earlier Hunyuan 3D releases, there are no downloadable weights, and the
+  usage terms aren't spelled out yet.
+format: brief
+evidence: announced
+difficulty: quick
+status: published
+reviewedBy: Ana M. Rivas
+example: false
+publishedAt: 2026-12-02
+updatedAt: 2026-12-02
+lastVerified: 2026-12-02
+disciplines:
+  - 3D
+art: imagetomesh
+tools:
+  - Tencent Hy3D
+sources:
+  - title: "Tencent Launches Hy3D 3.6 to Advance Professional 3D Asset Generation (PR Newswire, November 30, 2026)"
+    url: https://www.prnewswire.com/news-releases/tencent-launches-hy3d-3-6-to-advance-professional-3d-asset-generation-302952420.html
+    accessed: 2026-12-02
+  - title: "Tencent's Hy3D 3.6 Generates 3D Assets at 2 Million Faces (AlphaSignal, November 30, 2026)"
+    url: https://alphasignal.ai/news/tencent-s-hy3d-3-6-generates-3d-assets-at-2-million-faces
+    accessed: 2026-12-02
+  - title: "Tencent Hunyuan Launches Hy3D 3.6, Focused on PBR Textures (Cocoloop, November 2026)"
+    url: https://news.cocoloop.cn/en/2026/11/tencent-hunyuan-hy3d-36/
+    accessed: 2026-12-02
+  - title: "腾讯混元3D用户服务协议 (Tencent Hunyuan 3D User Service Agreement, updated May 26, 2025)"
+    url: https://rule.tencent.com/rule/202501080004
+    accessed: 2026-12-02
+beforeYouUse:
+  clientData: >-
+    Known: the Hunyuan 3D web app's service agreement says Tencent won't
+    use your uploads or generated models to improve its models without your
+    permission. Not verified: how long uploads are stored, and whether the
+    same applies to the Tencent Cloud API, which has its own terms.
+    Generation runs on Tencent's servers, since there's no local version of
+    3.6, so check with your client before uploading their concept art.
+  usageRights: >-
+    Known: the web app's service agreement says the content you upload and
+    the models you generate belong to you (or whoever holds the rights to
+    what you uploaded), and that you can't use the output to train a
+    competing model. Not verified: whether the Tencent Cloud API terms say
+    the same. The agreement is in Chinese, dates from May 2025, and doesn't
+    name 3.6 specifically.
+  disclosure: >-
+    Known: the web app's service agreement requires you to clearly label
+    anything you publish as AI-generated. Tencent also adds visible
+    watermarks and hidden labels in the file's metadata, and the agreement
+    says you can't remove them.
+  accessibility: >-
+    Not applicable: this covers a 3D model generator, not an interface or
+    a deliverable with accessibility requirements of its own.
+  cost: >-
+    Known: Tencent's release says the web app offers five free generations
+    per day and new Tencent Cloud API users get 100 free trial credits. Not
+    verified: paid pricing after that, which none of the coverage we read
+    lists.
+---
+Tencent has released Hy3D 3.6, the newest version of its Hunyuan 3D model, and it's pitched squarely at people who build 3D assets for a living: cleaner high-poly geometry, more convincing materials, and parts that stay separate instead of melting together. The catch is in how you get it. This one runs only on Tencent's own services.
+
+## What changed
+
+Tencent's announcement focuses on two things. On geometry, it says Hy3D 3.6 produces cleaner surfaces on flat props, curved garments, and hard-surface parts, with clearer boundaries between components, so layered equipment and armor read as separate pieces. It also claims more consistent faces, clothing folds, and accessories, and says the model is especially good at characters, creatures, clothing, and complex props.
+
+On materials, it generates PBR textures for skin, fabric, metal, wood, and leather, which Tencent says can be refined and used in a game engine.
+
+AlphaSignal's coverage adds more specifics: a default of up to 2 million faces (up from 500,000), textures at 2K, 4K, or 8K, input from text, one reference image, or multiple views, and export to GLB, OBJ, FBX, USDZ, and STL. It also mentions a choice between realistic and cartoon material styles. Tencent's own release doesn't list those numbers, so treat them as reported rather than confirmed.
+
+You can try it in the Hunyuan 3D web app, call it through the API on Tencent Cloud TokenHub, or use it inside Tencent tools such as Miora, LAP, and WorkRally.
+
+## Why it matters for designers
+
+The pitch here isn't "make a 3D thing from a picture," which plenty of tools already do. It's "make something you can actually keep working on." Separate parts, consistent detail, and proper PBR maps are exactly what tends to go wrong with generated models and eat up the time they were supposed to save. If those claims hold up, it could be a faster way to rough out props or block in a character from concept art.
+
+It's also worth noting what's different from before. Tencent released open weights for earlier Hunyuan 3D models, which meant you could run them on your own machine. AlphaSignal reports that Tencent hasn't announced downloadable weights for 3.6, and Tencent's release doesn't mention any. For now, every generation goes through Tencent's servers.
+
+## What to watch out for
+
+The quality claims come from Tencent's own blind test with what it calls hundreds of professional 3D artists. Tencent hasn't said which models it compared against or by how much 3.6 won, so there's no independent way to check it yet.
+
+High face counts aren't automatically good news. A 2-million-face mesh is heavy for real-time work, and AlphaSignal points out you'll still need retopology, UV checks, and LODs before using output in a game or interactive scene. If you need clean, low-poly topology, budget time for cleanup. Tencent says it's developing low-poly models for production art separately from the high-poly models, and 3.6 belongs to the high-poly line.
+
+Check the terms for the route you use. The web app's service agreement says you own what you generate, and Tencent won't train on your uploads without permission. It also requires you to label published output as AI-generated, and Tencent watermarks what it generates. That agreement is in Chinese and covers the web app, not the Tencent Cloud API, so read the API's terms separately if you go that way. The sidebar has the details.
