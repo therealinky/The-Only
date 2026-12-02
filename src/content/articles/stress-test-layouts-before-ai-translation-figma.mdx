@@ -8,7 +8,8 @@ dek: >-
 format: workflow
 evidence: researched
 difficulty: moderate
-status: draft
+status: published
+reviewedBy: Ana M. Rivas
 example: false
 publishedAt: 2026-12-02
 updatedAt: 2026-12-02
@@ -21,7 +22,7 @@ tools:
   - Lokalise
   - Transifex
 sources:
-  - title: "Text size in translation (W3C Internationalization)"
+  - title: "Text size in translation (Richard Ishida, W3C Internationalization, 2007, updated 2016)"
     url: https://www.w3.org/International/articles/article-text-size
     accessed: 2026-12-02
   - title: "Right to left (Apple Human Interface Guidelines)"
@@ -30,11 +31,14 @@ sources:
   - title: "AI design localization assistant (Figma solutions page)"
     url: https://www.figma.com/solutions/ai-design-localization-assistant/
     accessed: 2026-12-02
-  - title: "Lokalise for designers (Lokalise product page)"
-    url: https://lokalise.com/product/for-designers
+  - title: "Localization for Designers: Design in Figma, Ship Global (Lokalise)"
+    url: https://lokalise.com/solutions/for-designers/
     accessed: 2026-12-02
   - title: "Figma translation plugin (Transifex product page)"
     url: https://www.transifex.com/figma-translation-plugin
+    accessed: 2026-12-02
+  - title: "AI credit updates FAQ (Figma Help Center)"
+    url: https://help.figma.com/hc/en-us/articles/42614902212887-AI-credit-updates-FAQ
     accessed: 2026-12-02
 summary:
   whatChanged: >-
@@ -56,37 +60,38 @@ summary:
     After that, a quick check before each handoff.
 beforeYouUse:
   clientData: >-
-    not verified: AI translation sends your copy to the tool's service, and
+    Not verified: AI translation sends your copy to the tool's service, and
     Lokalise and Transifex sync strings to their own platforms. Check each
     tool's data terms, and your client's, before running unreleased product
     copy through them.
   usageRights: >-
-    not applicable: this workflow translates and rearranges your own
+    Not applicable: this workflow translates and rearranges your own
     design, it doesn't generate new artwork.
   disclosure: >-
-    not verified: whether a machine-translated string needs to be flagged
+    Not verified: whether a machine-translated string needs to be flagged
     depends on your team and client. Most teams send AI translations to a
     human translator or native speaker before shipping, and it's worth
     saying which strings haven't had that review yet.
   accessibility: >-
-    known: Apple's guidelines cover several right-to-left details that
+    Known: Apple's guidelines cover several right-to-left details that
     affect readability, like aligning paragraphs by their language and
     keeping digits in their original order. Not verified: whether Figma's
     agent applies any of them on its own, so check by hand.
   cost: >-
-    not verified: Figma's localization page says the agent doesn't use AI
-    credits during its open beta, but Figma moved the agent out of beta in
-    October and it now draws on AI credits, so the page may be out of date.
-    Lokalise and Transifex are paid platforms with free trials; check their
-    current pricing.
+    Known: Figma's agent is on all paid plans, and Figma's AI credit FAQ
+    says it left beta on October 6, 2026 and now draws on the same AI
+    credits as Figma Make. Its localization page still says it's free
+    during an open beta, which is out of date. Lokalise and Transifex are
+    paid platforms with free trials (14 days for Transifex). Not verified:
+    their current pricing.
 ---
 Translating a design used to be slow enough that layout problems showed up on their own, one string at a time. Now Figma's agent can translate a whole frame on the canvas, in several languages at once. That's useful, but it also makes it easy to skip the step where you check whether your layout could ever survive translation.
 
 This workflow is a synthesis, not one person's process. It pulls together guidance from the W3C and Apple on how text and layouts change in other languages, plus the localization features Figma, Lokalise, and Transifex describe in their own docs, and general Figma knowledge. We haven't run it end to end ourselves. The basic idea: test the layout with fake, longer text first, fix what breaks, and only then bring in real translations.
 
-1. **Find the short strings first.** The W3C's guidance has a counterintuitive point that changes where you look: the shorter the English text, the more it tends to grow. It cites IBM figures where strings of up to 10 characters can grow by 200 to 300 percent, while text over 70 characters grows by about 130 percent. So your button labels, tabs, badges, and nav items are where things break, not your paragraphs. List those components before you touch anything.
+1. **Find the short strings first.** The W3C's guidance has a counterintuitive point that changes where you look: the shorter the English text, the more it tends to grow. It cites older IBM figures where strings of up to 10 characters typically end up two to three times as long in translation, while text over 70 characters ends up about 30 percent longer. So your button labels, tabs, badges, and nav items are where things break, not your paragraphs. List those components before you touch anything.
 
-2. **Make the containers flexible.** The W3C's advice is to keep layouts as flexible as you can and avoid small, fixed-width containers. In Figma, that means auto layout with hug or fill sizing, plus sensible minimum and maximum widths, so a button can grow instead of clipping. Decide now what should happen when text gets too long: wrap to two lines, truncate, or let the component grow. Don't leave it to chance.
+2. **Make the containers flexible.** The W3C's advice is to keep layouts as flexible as you can and avoid small, fixed-width containers. In Figma, that means auto layout with hug or fill sizing, plus sensible minimum and maximum widths, so a button can grow instead of clipping. Decide now what should happen when text gets too long: wrap to two lines, truncate, or let the component grow. Don't leave it to chance. Keep in mind that languages like German and Finnish build long compound words, which won't wrap the way a two-word English label does.
 
 3. **Pseudo-localize before you translate.** Pseudo-localization fills your design with fake text that behaves like a translation. Lokalise describes its version as automatically lengthening text by a set percentage. Transifex describes swapping in expanded or accented characters. The two catch different things. Longer text shows overflow and wrapping. Accented characters show whether your font has the glyphs and whether accents above capital letters get clipped by tight line heights. If you don't use either platform, you can fake it by hand: duplicate the frame and pad your short labels to two or three times their length.
 
@@ -109,7 +114,7 @@ This workflow is a synthesis, not one person's process. It pulls together guidan
 
 The real time saver here isn't the translation. It's finding layout problems while they're still a design decision instead of a bug report from another country. Lokalise and Transifex both pitch their plugins on the same idea: show overflow, line breaks, and direction problems in the design file instead of in production.
 
-The tools take different approaches, and they suit different teams. Figma's agent is the quickest way to see a real translation in your layout, and it does right-to-left restructuring as well. Lokalise and Transifex are built around a full translation pipeline, with strings pushed to translators and pulled back into Figma. That's more setup, but it means the approved translations, not an AI draft, end up in your file. Plenty of teams will use both: the agent for early checks, a localization platform for the real copy.
+The tools take different approaches, and they suit different teams. Figma's agent is the quickest way to see a real translation in your layout, and it does right-to-left restructuring as well. Lokalise and Transifex are built around a full translation pipeline, with strings pushed to translators and pulled back into Figma. Both offer AI and machine translation too. They take more setup, but whichever translations your team approves are the ones that end up in your file. Plenty of teams will use both: the agent for early checks, a localization platform for the real copy.
 
 ## What to watch out for
 
@@ -117,4 +122,4 @@ AI translation can sound fluent while getting terminology, tone, or context wron
 
 Mirroring a whole frame is the easy part. Most right-to-left mistakes are in the exceptions, like a flipped logo, a reversed phone number, or a clock icon facing the wrong way. Check those by hand every time.
 
-Figma's localization page also has out-of-date details. It still describes the agent as an open beta that doesn't use AI credits, but the agent left beta in October and now draws on them. Running a frame through several languages at once could use more credits than you expect, so check your balance first. The sidebar has the details.
+Figma's localization page also has out-of-date details. It still describes the agent as an open beta that doesn't use AI credits, but the agent [left beta on October 6](/articles/figma-agent-out-of-beta-guidelines-ai-credits) and now draws on them. Running a frame through several languages at once could use more credits than you expect, so check your balance first. The sidebar has the details.
