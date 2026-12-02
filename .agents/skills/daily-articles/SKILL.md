@@ -72,6 +72,20 @@ Follow `src/content.config.ts` exactly, it's the schema's source of truth. For e
   - **Pulse**: short intro naming the actual pattern in the discussion (not just "people are talking about X"), then `## What designers are saying` (themes written in aggregate, no individual attribution, no usernames, no quotes, see "Writing a Pulse article" below), then `## Why it matters for designers`, then `## What to watch out for`.
 - **Filename/slug**: kebab-case, matches the article's `id`, descriptive of the specific development or technique (not just the tool name).
 
+### Visual quality control
+
+Treat The Only's Hypergraphy illustrations as an established visual identity, not an opportunity to introduce a new art direction.
+
+- Study existing successful motifs before authoring a new one.
+- Prioritize recognizable silhouettes, balanced negative space, and appropriate character density.
+- Keep visual complexity consistent with existing illustrations.
+- Ensure the subject remains recognizable at both hero and smaller article card sizes. Make fine details that convey the subject visible at card size.
+- Avoid motifs that are visually indistinguishable from existing ones.
+- Preview and refine new motifs before committing.
+- Use actual rendered previews when available. Do not claim visual verification based solely on ASCII previews.
+- Never modify the shared rendering engine, typography, gradients, or existing motif definitions during routine article production.
+- Flag any visual uncertainty in the draft PR for human review.
+
 ## Writing a researched Workflow (synthesized across sources, never one person's piece)
 
 A researched Workflow is never a write-up of any single person's specific published process, both because that's a real copyright and reputational risk (rewording one identifiable source's specific work, even honestly, is still centering their piece) and because it isn't as useful to a reader as the fuller picture several sources together can give. Follow all of these:
