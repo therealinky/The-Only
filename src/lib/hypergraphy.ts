@@ -151,6 +151,7 @@ export const ART_MOTIFS = [
   'mangapage',
   'imagetomesh',
   'textgrow',
+  'commentpin',
 ] as const;
 export type ArtMotif = (typeof ART_MOTIFS)[number];
 
@@ -2050,6 +2051,24 @@ const MOTIFS: Record<ArtMotif, Motif> = {
       poly([16, 76, 11, 81, 16, 86]),
     ],
     tones: [region(box(70, 38, 96, 60), 0.25)],
+  },
+
+  // A web page with a header bar, hero block, and text lines, a teardrop
+  // comment pin pointing at it from the upper right, and a small
+  // four-point spark below the pin: a review comment an agent applies.
+  commentpin: {
+    fills: [
+      outline(poly([68, 44, 67, 24, 70, 14, 77, 8, 86, 8, 93, 14, 94, 24, 89, 32, 80, 37]), 0.85),
+      outline(star4(84, 68, 11, 3), 0.9),
+    ],
+    strokes: [
+      frame(6, 18, 58, 94),
+      poly([6, 28, 58, 28]),
+      poly([14, 70, 50, 70]),
+      poly([14, 78, 44, 78]),
+      poly([14, 86, 36, 86]),
+    ],
+    tones: [region(box(14, 36, 50, 60), 0.4)],
   },
 };
 
