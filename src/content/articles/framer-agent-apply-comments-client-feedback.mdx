@@ -8,7 +8,8 @@ dek: >-
 format: brief
 evidence: announced
 difficulty: quick
-status: draft
+status: published
+reviewedBy: Ana M. Rivas
 example: false
 publishedAt: 2026-12-03
 updatedAt: 2026-12-03
@@ -32,20 +33,25 @@ sources:
   - title: "Pricing (Framer)"
     url: https://www.framer.com/pricing
     accessed: 2026-12-03
-  - title: "Collaborate (Framer)"
+  - title: "Collaboration with branches, reviews, and staging (Framer)"
     url: https://www.framer.com/collaborate/
+    accessed: 2026-12-03
+  - title: "AI agents for designing, updating, and improving sites (Framer)"
+    url: https://www.framer.com/agents/
     accessed: 2026-12-03
 beforeYouUse:
   clientData: >-
-    Not verified: Framer's update doesn't say what the Agent's underlying
-    model provider sees when it reads a comment and the page it points at.
-    If a comment includes a client's unreleased copy or an attached image,
-    assume it goes to the Agent along with the request, and check Framer's
-    terms before using this on confidential work.
+    Not verified: Framer's Agents page says you can choose GPT, Sonnet,
+    Opus, or Fable, so a comment and the page it points at go to an OpenAI
+    or Anthropic model. Framer's update doesn't say how long that data is
+    kept. If a comment includes a client's unreleased copy or an attached
+    image, assume it goes along with the request, and check Framer's terms
+    before using this on confidential work.
   usageRights: >-
     Not verified: the update doesn't address ownership of changes the Agent
     makes. Treat an applied comment like any other Agent edit, a draft you
-    review before it goes live.
+    review before it goes live. Framer says Agent edits go to a branch,
+    which makes that review step easier.
   disclosure: >-
     Not applicable: this is an editing shortcut inside your own project,
     not a generator with its own output labeling. If a client needs
@@ -57,7 +63,9 @@ beforeYouUse:
   cost: >-
     Known: Framer's help center says Agent chat runs on AI credits, a
     monthly allowance shared across the workspace, and that credit-using
-    features pause when the allowance runs out. Workspaces without a
+    features pause when the allowance runs out. Each site plan's credits
+    pool across the workspace, and you can buy a larger monthly allowance
+    on either paid plan. Workspaces without a
     subscription get 500 credits to try Agents. Not verified: how many
     credits applying a single comment uses, since Framer says cost depends
     on how complex the request is.
@@ -80,14 +88,14 @@ A lot of site work after launch is small feedback: tighten this gap, swap this h
 
 The design controls change matters for the same loop. "Make it a bit lighter" is a vague request for an agent. Getting a real slider back in the chat means you can dial in the result yourself instead of re-prompting until it lands.
 
-For teams that work in branches, comments that follow a branch when it merges should cut down on stray feedback getting lost between versions.
+For teams that work in branches, which Framer's pricing page lists as a Pro plan feature, comments that follow a branch when it merges should cut down on stray feedback getting lost between versions.
 
 ## What to watch out for
 
 Read the comment before you apply it. A client's note is written for a person who knows the brand, not for an agent that will take it literally. "Make the logo bigger" might come back bigger than anyone meant.
 
-It costs credits. Framer's help center says Agent chat uses AI credits, and its pricing page lists 1,000 credits a month on the Basic site plan and 3,000 on Pro. Framer warns admins at 80% of the allowance and pauses credit-using features at 100%. A long round of client comments applied one by one could eat into that, and Framer doesn't say what a typical comment costs.
+It costs credits. Framer's help center says Agent chat uses AI credits, and its pricing page lists 1,000 credits a month on the Basic site plan and 3,000 on Pro, with larger allowances available on both. Credits from each site plan pool across your workspace. Framer warns admins at 80% of the allowance and pauses credit-using features at 100%. A long round of client comments applied one by one could eat into that, and Framer doesn't say what a typical comment costs.
 
-The update doesn't say who can press the button. Viewers can comment for free, but it isn't stated whether a viewer can apply a comment with the Agent or whether that's limited to editors. If you share a project with a client, check that before assuming they can't change the live page.
+Applied comments shouldn't go straight to your live site. Framer says its Agent works in branches, and nothing reaches production until someone merges. The update doesn't confirm that for "Apply with agent" specifically, so check where the change landed before you publish. It also doesn't say who can press the button. Framer's pricing page lists viewers as able to view and comment, and its help center says only people with permission to use AI features can use them, so a client with a viewer seat probably can't apply comments. That isn't stated outright, though.
 
 The outside-agent part is vague for now. Comments working with Automations, the Slack Agent, and MCP clients could mean a lot or a little, and Framer's update doesn't spell it out. The sidebar covers what we couldn't confirm.
