@@ -1,0 +1,93 @@
+---
+title: "Framer's Agent can now apply a comment for you"
+dek: >-
+  A new "Apply with agent" button sends a comment straight to the Framer
+  Agent, which makes the change on the page. Comments also picked up images,
+  branch filtering, and better sync, and the Agent now shows real design
+  controls in chat when you ask for a visual tweak.
+format: brief
+evidence: announced
+difficulty: quick
+status: draft
+example: false
+publishedAt: 2026-12-03
+updatedAt: 2026-12-03
+lastVerified: 2026-12-03
+disciplines:
+  - Web
+  - UI/UX
+art: commentpin
+tools:
+  - Framer
+sources:
+  - title: "Agent-Friendly Comments (Framer Updates, December 2, 2026)"
+    url: https://www.framer.com/updates/agent-friendly-comments
+    accessed: 2026-12-03
+  - title: "Agents: Design Controls (Framer Updates, November 30, 2026)"
+    url: https://www.framer.com/updates/agents-design-controls
+    accessed: 2026-12-03
+  - title: "How AI credits and Agent pricing work (Framer Help)"
+    url: https://www.framer.com/help/articles/how-ai-credits-and-agents-pricing-work/
+    accessed: 2026-12-03
+  - title: "Pricing (Framer)"
+    url: https://www.framer.com/pricing
+    accessed: 2026-12-03
+  - title: "Collaborate (Framer)"
+    url: https://www.framer.com/collaborate/
+    accessed: 2026-12-03
+beforeYouUse:
+  clientData: >-
+    Not verified: Framer's update doesn't say what the Agent's underlying
+    model provider sees when it reads a comment and the page it points at.
+    If a comment includes a client's unreleased copy or an attached image,
+    assume it goes to the Agent along with the request, and check Framer's
+    terms before using this on confidential work.
+  usageRights: >-
+    Not verified: the update doesn't address ownership of changes the Agent
+    makes. Treat an applied comment like any other Agent edit, a draft you
+    review before it goes live.
+  disclosure: >-
+    Not applicable: this is an editing shortcut inside your own project,
+    not a generator with its own output labeling. If a client needs
+    AI-assisted work disclosed, track which changes the Agent made yourself.
+  accessibility: >-
+    Not verified: nothing in the update says the Agent checks contrast,
+    focus order, or text size when it applies a comment. A request like
+    "make this lighter" can quietly break contrast, so check the result.
+  cost: >-
+    Known: Framer's help center says Agent chat runs on AI credits, a
+    monthly allowance shared across the workspace, and that credit-using
+    features pause when the allowance runs out. Workspaces without a
+    subscription get 500 credits to try Agents. Not verified: how many
+    credits applying a single comment uses, since Framer says cost depends
+    on how complex the request is.
+---
+Framer has had comments for a while. You press C, drop a pin on the canvas, and someone else goes and makes the change. As of December 2, that someone can be the Framer Agent. Framer says you can now click "Apply with agent" on a comment, and the Agent makes the change directly.
+
+## What changed
+
+The comments update has a few parts:
+
+- **Apply with agent.** Any comment can be handed to the Framer Agent with one click, and the Agent edits the page to match it.
+- **Comments reach other agents too.** Framer says comments also work with its Automations, its Slack Agent, and MCP clients. The update doesn't go into detail on what each of those can do with a comment.
+- **Housekeeping.** You can attach images to comments, filter the Comments panel by branch, and choose which email notifications you get. Framer also says comments now sync in real time and move with a branch when it's merged.
+
+A related change landed two days earlier. When you ask the Agent for a visual change, it now shows interactive design controls in the chat, the same ones as the Properties panel, for things like spacing, colors, fonts, shadows, and transitions. You can also ask it for a custom control that adjusts several layers across the page at once, so they stay consistent.
+
+## Why it matters for designers
+
+A lot of site work after launch is small feedback: tighten this gap, swap this headline, make the button match the other one. Framer's own pitch for comments is that viewers, who are free seats, can comment and review without touching the project. Put those together and a client's pin on the page can become a finished edit with one click from you, rather than a to-do you work through later.
+
+The design controls change matters for the same loop. "Make it a bit lighter" is a vague request for an agent. Getting a real slider back in the chat means you can dial in the result yourself instead of re-prompting until it lands.
+
+For teams that work in branches, comments that follow a branch when it merges should cut down on stray feedback getting lost between versions.
+
+## What to watch out for
+
+Read the comment before you apply it. A client's note is written for a person who knows the brand, not for an agent that will take it literally. "Make the logo bigger" might come back bigger than anyone meant.
+
+It costs credits. Framer's help center says Agent chat uses AI credits, and its pricing page lists 1,000 credits a month on the Basic site plan and 3,000 on Pro. Framer warns admins at 80% of the allowance and pauses credit-using features at 100%. A long round of client comments applied one by one could eat into that, and Framer doesn't say what a typical comment costs.
+
+The update doesn't say who can press the button. Viewers can comment for free, but it isn't stated whether a viewer can apply a comment with the Agent or whether that's limited to editors. If you share a project with a client, check that before assuming they can't change the live page.
+
+The outside-agent part is vague for now. Comments working with Automations, the Slack Agent, and MCP clients could mean a lot or a little, and Framer's update doesn't spell it out. The sidebar covers what we couldn't confirm.
