@@ -152,6 +152,8 @@ export const ART_MOTIFS = [
   'imagetomesh',
   'textgrow',
   'commentpin',
+  'sharedcanvas',
+  'aibadges',
 ] as const;
 export type ArtMotif = (typeof ART_MOTIFS)[number];
 
@@ -2069,6 +2071,34 @@ const MOTIFS: Record<ArtMotif, Motif> = {
       poly([14, 86, 36, 86]),
     ],
     tones: [region(box(14, 36, 50, 60), 0.4)],
+  },
+  // A chat app window: a header bar, a column of chat bubbles on the left,
+  // and a design canvas on the right holding a shape, with two teammates'
+  // pointer arrows on it: a live, shared design file opened inside a chat.
+  sharedcanvas: {
+    fills: [
+      outline(box(10, 28, 28, 38), 0.3),
+      outline(box(10, 46, 28, 56), 0.45),
+      outline(box(10, 64, 28, 74), 0.3),
+      outline(box(44, 34, 66, 50), 0.55),
+      { points: poly([72, 54, 72, 78, 78, 72, 84, 82, 88, 80, 82, 70, 90, 70]), kind: 'solid' as const, tone: 0.9 },
+      { points: poly([48, 62, 48, 78, 52, 74, 56, 82, 59, 80, 55, 72, 61, 72]), kind: 'solid' as const, tone: 0.65 },
+    ],
+    strokes: [frame(4, 8, 96, 92), poly([4, 18, 96, 18]), frame(36, 26, 92, 86)],
+    tones: [],
+  },
+  // A forum post: a headline block, two lines of text, a short label line,
+  // and a row of four round badges shaded from light to dark: a self-reported
+  // AI-usage score shown on a shared add-on.
+  aibadges: {
+    fills: [
+      outline(circle(20, 74, 6), 0.25),
+      outline(circle(40, 74, 6), 0.4),
+      outline(circle(60, 74, 6), 0.65),
+      outline(circle(80, 74, 6), 0.9),
+    ],
+    strokes: [frame(6, 8, 94, 92), poly([16, 38, 84, 38]), poly([16, 46, 72, 46]), poly([16, 58, 36, 58])],
+    tones: [region(box(16, 16, 70, 28), 0.5)],
   },
 };
 
