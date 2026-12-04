@@ -2087,6 +2087,7 @@ const MOTIFS: Record<ArtMotif, Motif> = {
     strokes: [frame(4, 8, 96, 92), poly([4, 18, 96, 18]), frame(36, 26, 92, 86)],
     tones: [],
   },
+
   // A forum post: a headline block, two lines of text, a short label line,
   // and a row of four round badges shaded from light to dark: a self-reported
   // AI-usage score shown on a shared add-on.

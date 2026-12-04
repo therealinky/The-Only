@@ -4,11 +4,12 @@ dek: >-
   The updated Figma plugin for ChatGPT puts a real Figma Design file in the
   chat. Teammates can work on it together, you can point ChatGPT at a
   specific element, and the Figma agent can write frames, components, and
-  auto layout to the canvas. Plans and privacy details aren't spelled out yet.
+  auto layout to the canvas. Plans and regions aren't spelled out yet.
 format: brief
 evidence: announced
 difficulty: quick
-status: draft
+status: published
+reviewedBy: Ana M. Rivas
 example: false
 publishedAt: 2026-12-04
 updatedAt: 2026-12-04
@@ -30,17 +31,18 @@ sources:
   - title: "Figma plugin in ChatGPT (ChatGPT)"
     url: https://chatgpt.com/plugins/figma
     accessed: 2026-12-04
-  - title: "Turn your ChatGPT brainstorms into FigJam diagrams (Figma blog, October 6, 2025)"
+  - title: "Turn your ChatGPT brainstorms into FigJam diagrams (Luke Zhang, Figma blog, October 6, 2025)"
     url: https://www.figma.com/blog/turn-your-chatgpt-brainstorms-into-figjam-diagrams/
     accessed: 2026-12-04
 beforeYouUse:
   clientData: >-
-    Not verified: neither the release note nor the help article says how
-    file contents are shared between Figma and OpenAI when a design is
-    opened in ChatGPT, or how long either keeps it. Opening a client file
-    in a chat means it passes through both services, so check your
-    agreements and both companies' terms before trying it on confidential
-    work.
+    Known: ChatGPT's page for the Figma plugin says ChatGPT may share
+    relevant chats and memories with Figma, that Figma's use of that data
+    falls under Figma's terms and privacy policy, and that your ChatGPT
+    training data preferences apply to data from connected apps. It also
+    warns that apps "may come with elevated risk." Not verified: how long
+    either company keeps file contents. Check your client agreements before
+    opening confidential work in a chat.
   usageRights: >-
     Not verified: Figma's pages don't address ownership of what ChatGPT or
     the Figma agent adds to the canvas. Treat it like any other AI-assisted
@@ -68,12 +70,12 @@ A lot of early design thinking already happens in a chat window. You talk throug
 
 Figma's release note and help article describe a few pieces:
 
-- **The canvas lives in the chat.** You install the Figma plugin in ChatGPT, paste a link to a Figma file into a chat, and ask ChatGPT to open Figma Design. The file then opens in ChatGPT. Figma suggests pinning the plugin to the ChatGPT desktop sidebar, and you can exit full view to see the chat and canvas side by side.
+- **The canvas lives in the chat.** You install the Figma plugin in ChatGPT, paste a link to a Figma file into a chat, and ask ChatGPT to open Figma Design. The file then opens in ChatGPT. The plugin runs on Figma's MCP server, the same connection Figma offers other AI tools. Figma suggests pinning the plugin to the ChatGPT desktop sidebar, and you can exit full view to see the chat and canvas side by side.
 - **It's shared and live.** Figma says you can see teammates' edits as they happen and review feedback together in real time.
 - **You can point at what you mean.** Select any element to give ChatGPT that specific context to build from, or make your own edits directly, the way you would in Figma.
-- **The Figma agent comes along.** The help article says you get the Figma agent in ChatGPT, with tools that write to the canvas for frames, components, variants, variables, and auto layout. That's a step past Figma's earlier ChatGPT app from October 2025, which turned conversations into FigJam diagrams.
+- **ChatGPT can write to the canvas, and the Figma agent comes along.** The help article says chatting with ChatGPT can create and edit frames, components, variants, variables, and auto layout on the canvas, and that you also get the full Figma agent there. That's a step past Figma's earlier ChatGPT app from October 2025, which turned conversations into FigJam diagrams.
 
-A couple of things stay behind. The help article says the code editor for code layers and the file's access settings aren't available in ChatGPT, so for those you go back to Figma in the browser or desktop app. Sharing a file's link into a chat doesn't change who can access it.
+A couple of things stay behind. The help article says the code editor for code layers and the file's access settings aren't available in ChatGPT, so for those you go back to Figma in the browser or desktop app. Copying the file's link from Share > Copy link in the canvas doesn't change its access settings.
 
 ## Why it matters for designers
 
@@ -85,5 +87,5 @@ It also changes who's in the room. A PM or writer who lives in ChatGPT could now
 
 - **Plan details are missing.** Neither Figma page says which Figma or ChatGPT plans include this, whether it's region-limited, or whether Enterprise admins can turn it off. Figma's earlier FigJam app in ChatGPT launched outside the EU only, so don't assume the same reach here until Figma says so.
 - **Two bills, not one.** Most actions count against your OpenAI usage, but anything the Figma agent does still spends Figma AI credits, so heavy agent use in a chat can drain the same credit pool your team uses in Figma.
-- **Privacy isn't covered.** The announcement doesn't explain how file data moves between the two services. Ask before opening client files there (the sidebar has more).
-- **Agent edits land in a shared file.** Because the canvas is live and shared, anything the agent writes shows up for everyone in that file. Consider trying it on a duplicate or a branch first.
+- **Your chats can travel too.** ChatGPT says it may share relevant chats and memories with Figma when the plugin is connected, and Figma's terms then apply. Neither company says how long file contents are kept, so ask before opening client files there (the sidebar has more).
+- **Agent edits land in a shared file.** Because the canvas is live and shared, anything the agent writes shows up for everyone in that file. Consider trying it on a duplicate first.
