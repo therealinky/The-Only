@@ -154,6 +154,7 @@ export const ART_MOTIFS = [
   'commentpin',
   'sharedcanvas',
   'aibadges',
+  'videoref',
 ] as const;
 export type ArtMotif = (typeof ART_MOTIFS)[number];
 
@@ -2100,6 +2101,26 @@ const MOTIFS: Record<ArtMotif, Motif> = {
     ],
     strokes: [frame(6, 8, 94, 92), poly([16, 38, 84, 38]), poly([16, 46, 72, 46]), poly([16, 58, 36, 58])],
     tones: [region(box(16, 16, 70, 28), 0.5)],
+  },
+
+  // A video player with a play button and a scrub bar, and a curved arrow
+  // leading down to a design artboard holding two layout blocks: a video
+  // clip handed to the design agent as a visual reference.
+  videoref: {
+    fills: [
+      outline(poly([26, 15, 26, 37, 44, 26]), 0.9),
+      outline(circle(22, 54, 3.5), 0.85),
+      outline(box(48, 74, 88, 80), 0.5),
+      outline(box(48, 86, 72, 90), 0.35),
+    ],
+    strokes: [
+      frame(6, 6, 60, 46),
+      poly([6, 54, 60, 54]),
+      cubic({ x: 66, y: 24 }, { x: 82, y: 24 }, { x: 86, y: 38 }, { x: 82, y: 54 }),
+      poly([76, 48, 82, 56, 88, 48]),
+      frame(40, 66, 96, 96),
+    ],
+    tones: [],
   },
 };
 
