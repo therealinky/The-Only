@@ -155,6 +155,7 @@ export const ART_MOTIFS = [
   'sharedcanvas',
   'aibadges',
   'videoref',
+  'rowletter',
 ] as const;
 export type ArtMotif = (typeof ART_MOTIFS)[number];
 
@@ -2122,6 +2123,24 @@ const MOTIFS: Record<ArtMotif, Motif> = {
     ],
     tones: [],
   },
+
+  // A tall capital H built only from short horizontal bands, like rows of
+  // text: the letters of a page lining up to draw a bigger letter. The art
+  // system drawing itself.
+  rowletter: {
+    fills: [
+      ...[8, 16, 24, 32, 56, 64, 72, 80].flatMap((y) => [
+        { points: box(16, y, 36, y + 6), kind: 'solid' as const, tone: 1 },
+        { points: box(64, y, 84, y + 6), kind: 'solid' as const, tone: 1 },
+      ]),
+      { points: box(16, 40, 84, 46), kind: 'solid' as const, tone: 1 },
+      { points: box(16, 48, 84, 54), kind: 'solid' as const, tone: 1 },
+      { points: box(16, 88, 36, 94), kind: 'solid' as const, tone: 0.7 },
+      { points: box(64, 88, 76, 94), kind: 'solid' as const, tone: 0.7 },
+    ],
+    strokes: [],
+    tones: [],
+  },
 };
 
 
@@ -2399,6 +2418,9 @@ function createRandom(seed: number): () => number {
 function cleanArticleText(raw: string): string {
   return raw
     .replace(/^---[\s\S]*?---/, '')
+    // MDX components (like <Media ... />) and imports are markup, not prose.
+    .replace(/^import\s.*$/gm, '')
+    .replace(/<[A-Z][^>]*?\/>/g, '')
     .replace(/^#+\s*/gm, '')
     .replace(/\*\*(.*?)\*\*/g, '$1')
     .replace(/\*(.*?)\*/g, '$1')

@@ -1,0 +1,182 @@
+---
+title: "Why our article art is made of the article itself"
+dek: >-
+  Every banner on The Only is drawn with the words of the article you're
+  reading. Here's how that works, the versions we threw out, and an
+  accessibility lesson we learned the hard way.
+format: workflow
+evidence: tested
+difficulty: involved
+status: published
+reviewedBy: Ana M. Rivas
+example: false
+publishedAt: 2026-12-05
+updatedAt: 2026-12-05
+lastVerified: 2026-12-05
+disciplines:
+  - Illustration
+  - Brand & Graphic
+  - Web
+art: rowletter
+tools:
+  - Claude Code
+sources:
+  - title: "src/lib/hypergraphy.ts (The Only, GitHub)"
+    url: https://github.com/therealinky/The-Only/blob/main/src/lib/hypergraphy.ts
+    accessed: 2026-12-05
+  - title: "Signes fauves (Isidore Isou, 1961, Centre Pompidou)"
+    url: https://www.centrepompidou.fr/en/ressources/oeuvre/cynbn6a
+    accessed: 2026-12-05
+  - title: "Isidore Isou (Centre Pompidou)"
+    url: https://www.centrepompidou.fr/en/offer-to-professionals/scientific-research/isidore-isou
+    accessed: 2026-12-05
+  - title: "Understanding Success Criterion 2.3.3: Animation from Interactions (W3C WAI)"
+    url: https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html
+    accessed: 2026-12-05
+  - title: "JetBrains Mono (JetBrains, GitHub)"
+    url: https://github.com/JetBrains/JetBrainsMono
+    accessed: 2026-12-05
+summary:
+  whatChanged: >-
+    Not a product release. A look at how The Only's article art works,
+    drawn with each article's own text, and the week of versions it took
+    to get there.
+  whyItMatters: >-
+    It's a way to give every piece of content its own image without stock
+    photos or an image generator, and the dead ends we hit (and the one
+    that hurt) apply to any generative or interactive art on a website.
+  bestFor: >-
+    Designers curious about generative typography, and anyone who
+    publishes a lot and wants art that's distinctive, consistent, and
+    cheap to make.
+  timeToTry: >-
+    An afternoon for a rough version in your own tool. Making it hold up
+    across a hundred articles takes a lot longer.
+beforeYouUse:
+  clientData: >-
+    Not applicable: the art is made only from our own article text. If you
+    try this with a client's copy, treat the result like any other use of
+    their content.
+  usageRights: >-
+    Known: the text is ours, the motifs are our own drawings, and the
+    typeface, JetBrains Mono, is licensed under the SIL Open Font License,
+    which allows embedding it on a website. We looked at Lettrist work for
+    inspiration but didn't trace or copy any image.
+  disclosure: >-
+    Known: Claude wrote nearly all of the code, as this article says. Each
+    new motif is drafted with AI alongside its article, and a person checks
+    it before it's published.
+  accessibility: >-
+    Known: the art is hidden from screen readers, since the title and
+    summary already carry the information. With reduced motion turned on,
+    the fade-in and the slow color drift are both switched off.
+  cost: >-
+    Known: the art is generated when the site is built, so there's no image
+    service and no cost per visit. The only AI cost is drafting each new
+    motif, which happens as part of writing the article.
+---
+If you've read more than one article here, you've probably noticed the banners. They look like drawings from a distance, a camera, a cloud, a pair of sliders, and up close they turn out to be text. Not placeholder text, either. Every banner is drawn with the words of the article it sits on.
+
+This is the story of how that came together, written by the people who argued about it for a week. It's also a workflow you can borrow, and a warning about one idea we're glad we dropped.
+
+## What you're looking at
+
+The article's text runs in rows across the whole banner, left to right, like a page set in a monospace font. Then a shape decides which letters you get to see. Where the drawing is dark, the words show up whole and bold. Where it's lighter, you get broken fragments. Where it's blank, there's nothing at all, so the background shows through like paper.
+
+That's the whole trick. Nothing outlines the shapes. The drawing comes only from where the letters appear, and where they don't.
+
+Every article has its own drawing, picked for what it's about. No two share one, and that's a hard rule. The site refuses to build if two articles use the same motif.
+
+## Where the name comes from
+
+Inside our code the system is called "hypergraphy," a word we borrowed from Lettrism, the movement Isidore Isou founded in Paris in the 1940s. The Centre Pompidou describes one of his hypergraphic paintings, [*Signes fauves*](https://www.centrepompidou.fr/en/ressources/oeuvre/cynbn6a) from 1961, as filled with signs closer to graffiti or Egyptian glyphs than to ordinary writing: letters and marks that work as a picture.
+
+What we took from that is the idea that letters can be the image, not just the caption under it. Our version is much quieter than Isou's, and it isn't meant as a copy of his work. We looked at Lettrist paintings for inspiration and kept our own drawings simple on purpose.
+
+## How it works
+
+If you want the details, all of it is public in [the art code on GitHub](https://github.com/therealinky/The-Only/blob/main/src/lib/hypergraphy.ts). In plain terms:
+
+- **Each motif is a few simple shapes.** Polygons, circles, curves, and lines, drawn on a square from 0 to 100. Each shape gets a tone, from pale to dark.
+- **The text fills a grid.** The banner is 206 characters wide and 60 rows tall. We strip the article's Markdown down to plain prose and pour it in, wrapping back to the start if the article is short.
+- **Darkness picks the letters.** For every cell, the code measures how dark the drawing is at that spot and compares it with a threshold that changes along the row. Dark areas clear it almost everywhere, so you get long runs of words. Mid-tones clear it in places, so you get fragments. That's what makes the edges fade instead of stair-stepping.
+- **Three weights add depth.** The darkest cells are bold and fully opaque, the middle ones a little lighter, and the palest ones fainter still.
+- **Spaces become small middle dots.** Otherwise every gap between words would punch a hole in a dark area.
+- **A wash sits behind it.** Each article gets two of the site's hero colors, chosen from the article's URL, so the same article always looks the same. Faint registration crosses and crop marks around the drawing give it a print-proof feel.
+- **It's made once, at build time.** The banner on the article page and the small version on article cards are the same art, generated when the site builds. Nobody's browser is drawing it on the fly.
+
+## How we got here
+
+All of this took about a week, from September 27 to October 2, and most of what we tried got thrown out. Here's each version, shown on the same article: our piece on [Figma frames feeding into Weave](/articles/figma-frames-feed-weave-workflows/). We rebuilt these from the site's own history, so they're the real thing, not mockups.
+
+**Version one: line drawings.** We started with a simple line-art motif for each discipline, with a few invented glyphs scattered around it, and the lines drew themselves in as you scrolled. It was pleasant, and it was generic. It could have been on anyone's site.
+
+<Media type="image" image="/src/assets/articles/why-our-article-art-is-made-of-the-article-itself/hypergraphy-v1-sep27.jpg" alt="A pale banner with two interlocking line-drawn C shapes in the center and a few small, scattered marks near the edges." caption="September 27: line art with scattered glyphs." credit="Image: The Only" />
+
+**Shimmer and more marks.** Next came iridescent color and a lot more of those invented marks. The marks made it busier without making it better. The color stayed, and today it's the slow drift you see on every banner.
+
+<Media type="image" image="/src/assets/articles/why-our-article-art-is-made-of-the-article-itself/hypergraphy-v2-sep28-shimmer.jpg" alt="The same interlocking C shapes, now in shifting blue, green, and pink, with many more small squiggles and stars around them." caption="September 28: color and a crowd of marks." credit="Image: The Only" />
+
+**Text along the outline.** This was the turning point: the first time the article's own words became the drawing. It was also too thin. A single line of text around a shape is hard to read as a shape at all.
+
+<Media type="image" image="/src/assets/articles/why-our-article-art-is-made-of-the-article-itself/hypergraphy-v3-sep28-text-outline.jpg" alt="Two overlapping circles drawn entirely with a single line of the article's text running around each one." caption="September 28: the article's words trace the outline." credit="Image: The Only" />
+
+**Text filling the shape, and a bug.** So we filled the shapes with text instead. On paper that should have given us two circles made of words. In the browser, every motif came out as a solid rectangle. The cause took a while to find: each row's leading spaces are what push the text into position, and browsers quietly collapse those spaces in SVG text. One line of CSS, `white-space: pre`, fixed it, and it's still in the code with a comment explaining why.
+
+<Media type="image" image="/src/assets/articles/why-our-article-art-is-made-of-the-article-itself/hypergraphy-v4-sep28-text-fill.jpg" alt="A small, solid rectangle of article text in the middle of the banner, where two circles should have been." caption="September 28: two circles that rendered as a block." credit="Image: The Only" />
+
+**Line-drawing characters.** With the bug fixed, we tried drawing edges with box-drawing characters, the dashes, bars, and slashes from old terminal screens, with words inside. It worked, but curves and diagonals came out jagged, and the outlines fought with the text.
+
+<Media type="image" image="/src/assets/articles/why-our-article-art-is-made-of-the-article-itself/hypergraphy-v5-sep30-line-drawing.jpg" alt="Two joined circles outlined with dashes, bars, and slashes, with the article's text filling the inside." caption="September 30: box-drawing outlines with words inside." credit="Image: The Only" />
+
+**The typographic portrait.** The fix was to drop outlines entirely and let darkness decide which letters show, the way typewriter art portraits do. Suddenly the shapes had soft edges and real shading. That's the approach we still use.
+
+<Media type="image" image="/src/assets/articles/why-our-article-art-is-made-of-the-article-itself/hypergraphy-v7-oct1-portrait-pair.jpg" alt="Two rounded shapes made of article text, solid in the middle and breaking into fragments toward the edges." caption="October 1: darkness decides which letters show." credit="Image: The Only" />
+
+**One drawing per article.** The last big change was going from one motif per discipline to one per article. Before that, every Brand & Graphic article had the same banner, which defeated the point. Now each article gets its own, centered, on a bigger grid, and the build fails if two articles share a motif.
+
+<Media type="image" image="/src/assets/articles/why-our-article-art-is-made-of-the-article-itself/hypergraphy-v8-oct1-unique.jpg" alt="A banner with a motif made of article text: a block of text at the upper left, a block at the lower left, and a block at the right, joined by thin vertical lines of text." caption="October 1: each article gets its own motif. This is still how the banner looks today." credit="Image: The Only" />
+
+A few smaller lessons came along the way. We tried pairing two motifs per banner, and it felt cluttered. A face drawn in side profile didn't read at banner size, so we redrew it facing forward. And every time, the only test that mattered was looking at the real banner at the size readers see it.
+
+## The accessibility lesson
+
+In early October we tried making the art react to the cursor. One prototype was a brush that shrank the letters under your pointer. The other was a spotlight that shifted the colors wherever your cursor moved.
+
+Ana, who edits The Only, tells this part in her own words:
+
+I was the one testing the spotlight, and it triggered a migraine. That wasn't a matter of taste. Color shifting under my cursor is a physical trigger for me. I decided the art would stay exactly as it was, and we closed both prototypes and deleted them.
+
+Nothing about it looked risky on paper. It was a soft, pretty effect. I only found out because I happen to be someone it affects, and most readers it affects would never get the chance to tell us.
+
+Back to the rest of us. Here's what we took from it:
+
+- **Cursor-driven motion and color can hurt people.** The W3C's guidance on [animation from interactions](https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html) says motion triggered by an interaction should be something people can turn off, and lists nausea and migraine headaches among the reactions it can cause.
+- **Guidelines are a floor, not a finish line.** That same W3C definition of motion doesn't count changes of color. The shrinking brush would likely have been covered by it, and the spotlight that actually caused the problem wouldn't. Passing the checklist isn't the same as being safe.
+- **Respect reduced motion everywhere.** On this site, if your device asks for reduced motion, the art skips its fade-in and stops its color drift.
+- **Keep decorative art out of screen readers.** Our banners are marked as decorative, so a screen reader doesn't read out thousands of characters of scrambled text.
+- **Flag motion risks before you ship, not after.** We now treat any hover or motion effect as something to raise up front, and our default answer is to keep the art still.
+
+## Who did what
+
+Claude wrote nearly all of the code. The direction was ours: finding the references, looking at every version at real size, rejecting most of them, and setting the rules that hold now, like one motif per article and no cursor effects. That split is how we use AI across the site, and it's why we'd rather tell you than let you guess.
+
+New motifs are drafted with AI along with each new article, and a person checks every one at real size before it's published. This article's own banner is new too: a capital H built only from short bands of text, the system drawing a letter out of letters.
+
+## Try it yourself
+
+You don't need our code to try this. Any tool that can set monospaced text and check a value per character will do, whether that's a script, a creative coding sketch, or a patient afternoon in a layout app.
+
+1. **Pick your text.** Use something that belongs to the piece, like its own opening paragraphs. Strip out formatting so it's plain words.
+2. **Draw your shape simply.** A few filled shapes with different darkness levels work better than a detailed drawing. Fine detail disappears at this resolution.
+3. **Lay the text on a monospace grid.** Every character needs the same width, or the rows drift and the shape falls apart.
+4. **Let darkness decide.** For each character, check how dark the shape is at that spot. Show the letter if it's dark enough, and hide it if not. Varying the threshold a little along each row gives you soft edges instead of hard steps.
+5. **Check at real size.** Look at it where people will see it, on a phone and on a card, not zoomed in on your monitor.
+
+## What to watch out for
+
+**Fonts.** If the monospace font doesn't load and the browser falls back to another one, the character widths change and the drawing drifts. Load the font properly and give it a monospace fallback. If you're working in SVG, set `white-space: pre`, or you'll meet the same solid-rectangle bug we did.
+
+**Scale.** One banner is easy. A hundred is where the real work starts: every drawing has to read at small sizes, and they can't start repeating. We made repetition a build error because we knew we'd slip otherwise.
+
+**Motion.** If you want the art to move or react, ask who it might hurt before you ask how it looks. Read the section above, and test with reduced motion turned on.
