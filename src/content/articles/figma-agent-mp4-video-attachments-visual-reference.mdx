@@ -1,0 +1,100 @@
+---
+title: "The Figma agent now takes an MP4 as a visual reference"
+dek: >-
+  You can attach a video of up to 50 MB to a Figma agent chat in Figma Design
+  and use it as a reference for a design or for Figma Motion. The agent only
+  looks at the visuals. It can't hear the audio, and it can't see videos
+  already sitting on your canvas.
+format: brief
+evidence: announced
+difficulty: quick
+status: draft
+example: false
+publishedAt: 2026-12-05
+updatedAt: 2026-12-05
+lastVerified: 2026-12-05
+disciplines:
+  - UI/UX
+art: videoref
+tools:
+  - Figma
+  - Figma Motion
+sources:
+  - title: "Attach videos to the Figma agent (Figma release notes, December 4, 2026)"
+    url: https://www.figma.com/release-notes/
+    accessed: 2026-12-05
+  - title: "Attach files to a prompt in the Figma agent and Figma Make (Figma Help Center)"
+    url: https://help.figma.com/hc/en-us/articles/31304529835671-Attach-files-to-a-prompt-in-the-Figma-agent-and-Figma-Make
+    accessed: 2026-12-05
+  - title: "Work with the Figma agent in design files (Figma Help Center)"
+    url: https://help.figma.com/hc/en-us/articles/37998629035799-Work-with-the-Figma-agent-in-design-files
+    accessed: 2026-12-05
+  - title: "Explore Figma Motion (Figma Help Center)"
+    url: https://help.figma.com/hc/en-us/articles/41274629073303-Explore-Figma-Motion
+    accessed: 2026-12-05
+  - title: "How Figma AI credits work (Figma Help Center)"
+    url: https://help.figma.com/hc/en-us/articles/33459875669015-How-Figma-AI-credits-work
+    accessed: 2026-12-05
+  - title: "Manage AI settings and content training for your team or organization (Figma Help Center)"
+    url: https://help.figma.com/hc/en-us/articles/17725942479127-Manage-AI-settings-and-content-training-for-your-team-or-organization
+    accessed: 2026-12-05
+beforeYouUse:
+  clientData: >-
+    Known: Figma's AI settings article says content training is on by default
+    for Starter and Professional teams, and off for Organization and
+    Enterprise plans, where it currently can't be turned on. Admins on the
+    other plans can switch it off. Not verified: the article talks about
+    "content" in general and doesn't say how attached videos specifically are
+    stored or used. Check your plan's setting before attaching unreleased
+    client footage or screen recordings of a client's product.
+  usageRights: >-
+    Not verified: Figma's pages don't address using someone else's video as a
+    reference. A screen recording of a competitor's app or a clip you found
+    online is still someone else's work, so treat it the way you'd treat any
+    reference you didn't make.
+  disclosure: >-
+    Not applicable: the video is a reference for the agent, not something
+    Figma generates or places in your file. If a client wants AI-assisted
+    work disclosed, keep track of which frames or animations came from a
+    prompt.
+  accessibility: >-
+    Not verified: nothing in Figma's announcement covers accessibility. Since
+    the agent ignores audio, anything a video says out loud won't reach it,
+    and it's on you to check that motion it builds from a reference works
+    for people who prefer reduced motion.
+  cost: >-
+    Known: the agent uses Figma AI credits, and Figma's help center says
+    attaching a file can increase the credits a prompt uses, with usage
+    growing as attachments get bigger or more complex. As of November 25,
+    2026, a Professional full seat gets 3,000 credits a month, and Starter
+    gets 500 with a daily limit of 150. Not verified: what a video costs,
+    since Figma doesn't give a figure for video attachments.
+---
+Describing motion in words is hard. "Make it feel springy, but not bouncy" rarely lands the way you meant it. As of December 4, you can skip some of that with the Figma agent: attach a short video and point at it instead.
+
+## What changed
+
+You can now attach MP4 videos of up to 50 MB to a chat with the Figma agent in Figma Design. In the prompt box, you add them the same way as images and other files, through **Add images and files**. Figma says you can use a video as a visual reference to create or update a design, or as a reference for Figma Motion, its animation tool. Motion is still in open beta, and its help page says you can describe the motion you want and the agent adds keyframes to the timeline.
+
+There are a few limits worth knowing up front, all from Figma's release note and help center:
+
+- Video attachments only work in Figma Design, not in FigJam or Slides.
+- The agent uses the visuals in the video but not the audio.
+- You can't edit the original footage or place the video in your design.
+- The agent can't view a video that's already on your canvas. You have to attach it to the chat.
+
+Figma Make also takes video, and the help page lists both .mp4 and .webm there. In Figma Design it's .mp4 only. Attaching files to the agent is listed for Starter, Professional, Education (not K-12), Organization, Government, and Enterprise plans, and it requires edit access to the file.
+
+## Why it matters for designers
+
+A lot of design references already live as video. There's the screen recording of a flow a PM liked in another app, the prototype capture from last quarter, or the clip of a transition someone wants matched. Until now, getting any of that into an agent prompt meant pulling stills or writing it all out. A video can carry timing and sequence that a pile of screenshots can't, which is exactly the part that's hard to describe.
+
+For interface motion in particular, this could make Figma Motion's agent a lot easier to steer. Showing a transition and asking for "something like this, in our components" is closer to how designers already brief each other. Figma doesn't say how faithfully the agent picks up timing or easing from a clip, though, so treat the result as a starting point you tune on the timeline, not a match.
+
+## What to watch out for
+
+The audio limit matters more than it sounds. If the reference is a walkthrough where someone explains what's happening, the agent misses all of it, so put the important context in your prompt.
+
+Videos also cost credits, and Figma doesn't say how many. Its help center only says attachments can raise a prompt's credit use, more so as they get larger. On a Starter plan, with its 150-credit daily limit, it may not take many large clips to reach it. Trimming a reference down to the few seconds that matter is probably the cheapest habit to build.
+
+And think about what's in the clip before you attach it. A screen recording can catch notifications, other client work, or someone else's product. Check your team's content training setting, covered in the sidebar, before attaching anything confidential.
