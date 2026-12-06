@@ -2147,7 +2147,7 @@ const MOTIFS: Record<ArtMotif, Motif> = {
   // place: projects moving house to a new home.
   movebox: {
     fills: [
-      outline(box(8, 46, 62, 92), 0.5),
+      outline(box(8, 46, 62, 92), 0.35),
       outline(poly([8, 46, 2, 30, 28, 30, 35, 46]), 0.3),
       outline(poly([35, 46, 42, 30, 68, 30, 62, 46]), 0.3),
       outline(poly([72, 62, 84, 62, 84, 54, 98, 69, 84, 84, 84, 76, 72, 76]), 0.9),
