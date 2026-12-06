@@ -156,6 +156,7 @@ export const ART_MOTIFS = [
   'aibadges',
   'videoref',
   'rowletter',
+  'movebox',
 ] as const;
 export type ArtMotif = (typeof ART_MOTIFS)[number];
 
@@ -2139,6 +2140,19 @@ const MOTIFS: Record<ArtMotif, Motif> = {
       { points: box(64, 88, 76, 94), kind: 'solid' as const, tone: 0.7 },
     ],
     strokes: [],
+    tones: [],
+  },
+  // A packed moving box with its two top flaps folded open and a taped
+  // seam down the front, and an arrow beside it pointing on to the next
+  // place: projects moving house to a new home.
+  movebox: {
+    fills: [
+      outline(box(8, 46, 62, 92), 0.35),
+      outline(poly([8, 46, 2, 30, 28, 30, 35, 46]), 0.3),
+      outline(poly([35, 46, 42, 30, 68, 30, 62, 46]), 0.3),
+      outline(poly([72, 62, 84, 62, 84, 54, 98, 69, 84, 84, 84, 76, 72, 76]), 0.9),
+    ],
+    strokes: [poly([35, 46, 35, 92]), poly([16, 82, 28, 82])],
     tones: [],
   },
 };
