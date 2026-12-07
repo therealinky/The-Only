@@ -157,6 +157,7 @@ export const ART_MOTIFS = [
   'videoref',
   'rowletter',
   'movebox',
+  'resizeset',
 ] as const;
 export type ArtMotif = (typeof ART_MOTIFS)[number];
 
@@ -1858,6 +1859,32 @@ const MOTIFS: Record<ArtMotif, Motif> = {
       region(box(14, 50, 40, 56), 0.5),
       region(box(14, 66, 46, 72), 0.5),
       region(box(14, 82, 34, 88), 0.5),
+    ],
+  },
+
+  // A square design with a headline bar and a logo dot, an arrow, and the
+  // same design re-laid out as a tall story and a wide banner: one design
+  // resized into a set of formats.
+  resizeset: {
+    fills: [
+      { points: box(10, 36, 32, 42), kind: 'solid', tone: 0.9 },
+      { points: box(64, 14, 74, 19), kind: 'solid', tone: 0.9 },
+      { points: box(65, 75, 81, 80), kind: 'solid', tone: 0.9 },
+      outline(circle(21, 54, 4, 20), 0.85),
+      outline(circle(69, 46, 4, 20), 0.85),
+      outline(circle(88, 80, 4, 20), 0.85),
+    ],
+    strokes: [
+      frame(4, 30, 38, 64),
+      poly([44, 47, 53, 47]),
+      poly([49, 43, 53, 47, 49, 51]),
+      frame(60, 6, 78, 58),
+      frame(60, 68, 96, 92),
+    ],
+    tones: [
+      region(box(4, 30, 38, 64), 0.15),
+      region(box(60, 6, 78, 58), 0.12),
+      region(box(60, 68, 96, 92), 0.12),
     ],
   },
 
