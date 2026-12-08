@@ -158,6 +158,8 @@ export const ART_MOTIFS = [
   'rowletter',
   'movebox',
   'resizeset',
+  'soundbed',
+  'sharedskill',
 ] as const;
 export type ArtMotif = (typeof ART_MOTIFS)[number];
 
@@ -2180,6 +2182,46 @@ const MOTIFS: Record<ArtMotif, Motif> = {
       outline(poly([72, 62, 84, 62, 84, 54, 98, 69, 84, 84, 84, 76, 72, 76]), 0.9),
     ],
     strokes: [poly([35, 46, 35, 92]), poly([16, 82, 28, 82])],
+    tones: [],
+  },
+  // A video frame showing a hill and a sun, with four audio lanes stacked
+  // under it: two long ambience beds and two short effect blips, the
+  // layered tracks Premiere's Generate Soundscape lays under a clip.
+  soundbed: {
+    fills: [
+      outline(circle(70, 22, 6), 0.55),
+      outline(box(10, 58, 90, 64), 0.45),
+      outline(box(10, 70, 90, 76), 0.3),
+      outline(box(22, 82, 36, 88), 0.7),
+      outline(box(60, 82, 74, 88), 0.7),
+      outline(box(42, 92, 52, 98), 0.7),
+    ],
+    strokes: [frame(10, 6, 90, 46), cubic({ x: 10, y: 40 }, { x: 30, y: 22 }, { x: 50, y: 24 }, { x: 90, y: 40 })],
+    tones: [region(poly([10, 40, 30, 30, 50, 28, 70, 32, 90, 40, 90, 46, 10, 46]), 0.3)],
+  },
+  // One skill page at the top, its lines branching down to three separate
+  // project windows: a single set of instructions shared across every
+  // project in a workspace.
+  sharedskill: {
+    fills: [
+      outline(poly([34, 4, 60, 4, 68, 12, 68, 36, 34, 36]), 0.35),
+      outline(frame(4, 66, 30, 92), 0.2),
+      outline(frame(37, 66, 63, 92), 0.2),
+      outline(frame(70, 66, 96, 92), 0.2),
+    ],
+    strokes: [
+      poly([40, 14, 56, 14]),
+      poly([40, 21, 62, 21]),
+      poly([40, 28, 58, 28]),
+      poly([51, 36, 51, 50]),
+      poly([17, 50, 83, 50]),
+      poly([17, 50, 17, 66]),
+      poly([50, 50, 50, 66]),
+      poly([83, 50, 83, 66]),
+      poly([4, 73, 30, 73]),
+      poly([37, 73, 63, 73]),
+      poly([70, 73, 96, 73]),
+    ],
     tones: [],
   },
 };
