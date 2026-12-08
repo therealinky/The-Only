@@ -2189,7 +2189,7 @@ const MOTIFS: Record<ArtMotif, Motif> = {
   // layered tracks Premiere's Generate Soundscape lays under a clip.
   soundbed: {
     fills: [
-      outline(circle(70, 22, 6), 0.55),
+      { points: circle(70, 22, 6), kind: 'solid', tone: 0.8 },
       outline(box(10, 58, 90, 64), 0.45),
       outline(box(10, 70, 90, 76), 0.3),
       outline(box(22, 82, 36, 88), 0.7),
