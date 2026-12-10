@@ -160,6 +160,7 @@ export const ART_MOTIFS = [
   'resizeset',
   'soundbed',
   'sharedskill',
+  'oneagent',
 ] as const;
 export type ArtMotif = (typeof ART_MOTIFS)[number];
 
@@ -2221,6 +2222,27 @@ const MOTIFS: Record<ArtMotif, Motif> = {
       poly([4, 73, 30, 73]),
       poly([37, 73, 63, 73]),
       poly([70, 73, 96, 73]),
+    ],
+    tones: [],
+  },
+  // Five small separate agents along the top, their lines converging on one
+  // large agent below: many single-task helpers merged into a single one.
+  oneagent: {
+    fills: [
+      outline(circle(10, 10, 6), 0.25),
+      outline(circle(30, 10, 6), 0.25),
+      outline(circle(50, 10, 6), 0.25),
+      outline(circle(70, 10, 6), 0.25),
+      outline(circle(90, 10, 6), 0.25),
+      outline(circle(50, 74, 22), 0.3),
+      { points: star4(50, 74, 14, 4), kind: 'solid' as const, tone: 0.85 },
+    ],
+    strokes: [
+      poly([10, 16, 50, 52]),
+      poly([30, 16, 50, 52]),
+      poly([50, 16, 50, 52]),
+      poly([70, 16, 50, 52]),
+      poly([90, 16, 50, 52]),
     ],
     tones: [],
   },
