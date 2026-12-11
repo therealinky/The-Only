@@ -1,0 +1,90 @@
+---
+title: "Google's Nano Banana 3 can split a flat image into separate layers"
+dek: >-
+  Google's new image model, released December 8, can pull a flat picture
+  apart into background, objects, and text, make backgrounds transparent,
+  and edit one object while leaving the rest of the scene alone. It's in the
+  Gemini app for everyone, with more tools for paid subscribers.
+format: brief
+evidence: announced
+difficulty: quick
+status: published
+example: false
+reviewedBy: Ana M. Rivas
+publishedAt: 2026-12-11
+updatedAt: 2026-12-11
+lastVerified: 2026-12-11
+disciplines:
+  - Photo & Imaging
+  - Brand & Graphic
+art: imagesplit
+tools:
+  - Gemini
+  - Google Flow
+sources:
+  - title: "Nano Banana 3 brings precise creative control to your images (Google Blog, December 8, 2026)"
+    url: https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/
+    accessed: 2026-12-11
+  - title: "Nano Banana 3 (Google DeepMind model page)"
+    url: https://deepmind.google/models/nano-banana/nano-banana-3/
+    accessed: 2026-12-11
+  - title: "SynthID Detector"
+    url: https://synthid.com/
+    accessed: 2026-12-11
+beforeYouUse:
+  clientData: >-
+    Not verified: Google's announcement doesn't cover how images you upload
+    for editing are stored or whether they're used for training, and that
+    likely differs between the free Gemini app, paid subscriptions, Workspace
+    accounts, and the API. Check the terms for the specific product you use
+    before uploading a client's unreleased artwork or photos.
+  usageRights: >-
+    Not verified: the announcement doesn't address ownership of generated or
+    edited images. Splitting an image you didn't make into layers doesn't
+    change who owns it, and the hidden areas the model fills in are generated,
+    not recovered.
+  disclosure: >-
+    Known: Google says every image generated or edited with Nano Banana 3
+    carries its invisible SynthID watermark and C2PA Content Credentials, and
+    that you can check images in the Gemini app, Google Search, Gemini in
+    Chrome, or SynthID Detector. Not verified: whether that provenance
+    survives once you export layers and rebuild the image in another app.
+  accessibility: >-
+    Not verified: nothing in the announcement covers accessibility. If you
+    use the text layer or SVG output for real copy, check contrast and keep
+    the text live in your final file rather than flattened into an image.
+  cost: >-
+    Known: Google lists the Gemini app, Google Search, and Gemini Notebook as
+    available to everyone (18 and over in some products), while Google Pics, Docs, Slides, and Drive need a
+    Google AI Pro, Ultra, or AI Pro for Education subscription. Developer
+    access is through the Gemini API paid tier. Not verified: usage limits
+    and prices, which the announcement doesn't state, and Google says
+    availability and features vary by product.
+---
+A lot of image work starts with a flat file: a client's old poster with no source file, a product shot with the logo baked in, a screenshot someone wants "just slightly changed." Google's new image model, Nano Banana 3, is aimed squarely at that problem.
+
+## What changed
+
+Google released Nano Banana 3 on December 8. The headline features, per Google's announcement, are about editing control rather than raw generation:
+
+- **Split an image into layers.** You can prompt a flat image into separate layers for the background, the objects, and the text. Google says the model fills in what was hidden behind each piece, and its DeepMind page says each piece can be moved, removed, or exported on a transparent background.
+- **Transparent backgrounds.** Generate stickers, icons, and assets on a transparent background, or pull a subject out of an existing image.
+- **Object-level edits.** Pick out one object and edit it while the rest of the scene stays put.
+- **Consistency across edits.** Refine a scene step by step, and keep characters and products recognizable from one image to the next.
+- **SVG output, in some places.** Through the API or Google Flow, you can request SVG files that Google describes as layered and customizable, with live, editable text.
+
+Google says outputs are natively 1K and 2K, with options to upscale up to 4K and 8K. It's in the Gemini app, Google Search, and Gemini Notebook for everyone, though Google notes some products are limited to users 18 and over. Paid subscribers also get it in Google Pics, Docs, Slides, and Drive, plus extra tools in Google Flow. Google also says integrations are rolling out in platforms like Adobe, Figma Weave, Comfy, and Unreal Engine, but doesn't say which Adobe apps or features. Adobe already used the earlier Nano Banana model for [Lightroom's Prompt to Edit](/articles/lightroom-prompt-to-edit-nano-banana-early-access/).
+
+## Why it matters for designers
+
+Layer separation is the part worth paying attention to. Reconstructing a flat image so you can move a headline or swap a product has always meant masking, cloning, and patching what was behind it. If the model gets that close enough, it turns a rebuild into an edit. That's useful for resizing old campaign art, salvaging a client file with no source, or pulling a logo off a background.
+
+The SVG option is interesting for brand and graphic work too, since live text and separate shapes are far more useful in a layout than a single raster. It's limited to the API and Google Flow, though, so most designers trying it in the Gemini app will get raster results.
+
+## What to watch out for
+
+The "hidden" parts of an image aren't recovered. They're generated. Anything the model paints in behind a removed object or a moved line of text is its best guess, so check it closely, especially on product shots where details matter.
+
+Google doesn't say what file you actually get when you split an image in the Gemini app. Its pages describe exporting pieces on transparent backgrounds, but never mention a layered PSD or similar. Expect to reassemble the pieces yourself in Photoshop, Affinity, or whatever you use.
+
+And the details vary by product. Google's own wording is that availability and specific features will vary by product. Try it where you actually plan to use it, and check the data and cost questions in the sidebar before uploading client work.

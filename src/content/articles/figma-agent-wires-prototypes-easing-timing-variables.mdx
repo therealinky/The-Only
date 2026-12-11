@@ -1,0 +1,87 @@
+---
+title: "The Figma agent can now wire up your prototypes"
+dek: >-
+  Figma's December 10 release lets the agent build and edit prototype
+  connections between frames, lets outside agents work on prototypes through
+  Figma's MCP, and adds easing and timing variables plus autoplay and
+  looping for motion in prototypes.
+format: brief
+evidence: announced
+difficulty: quick
+status: published
+example: false
+reviewedBy: Ana M. Rivas
+publishedAt: 2026-12-11
+updatedAt: 2026-12-11
+lastVerified: 2026-12-11
+disciplines:
+  - UI/UX
+art: protowire
+tools:
+  - Figma
+sources:
+  - title: "Prototype with more creative control (Figma release notes, December 10, 2026)"
+    url: https://www.figma.com/release-notes/
+    accessed: 2026-12-11
+  - title: "Prototype with the Figma agent (Figma Help Center)"
+    url: https://help.figma.com/hc/en-us/articles/24004778051479-Make-interactions-with-AI
+    accessed: 2026-12-11
+  - title: "How Figma AI credits work (Figma Help Center)"
+    url: https://help.figma.com/hc/en-us/articles/33459875669015-How-Figma-AI-credits-work
+    accessed: 2026-12-11
+beforeYouUse:
+  clientData: >-
+    Not verified: Figma's release note and help article don't say anything
+    new about data handling for prototyping. The agent works on what's in
+    your file, so your team's existing Figma AI settings apply. Check them
+    before using it on a confidential client project.
+  usageRights: >-
+    Not applicable: the agent wires up interactions between frames you
+    already made. It doesn't generate outside imagery or content.
+  disclosure: >-
+    Not applicable: prototype connections are working files, not something
+    you'd usually need to disclose. If a client asks about AI use, note which
+    flows the agent built.
+  accessibility: >-
+    Not verified: Figma doesn't mention reduced motion or other
+    accessibility settings for these features. Autoplaying, looping motion
+    is exactly the kind of thing to check against reduced-motion needs
+    before it reaches a developer.
+  cost: >-
+    Known: Figma's help article says prompting the agent uses AI credits and
+    that it's available on Starter, Professional, Education (not K-12),
+    Organization, and Enterprise plans. A Professional full seat gets 3,000
+    credits a month and a Starter full seat gets 500, and Starter plans and
+    View seats have a daily limit of 150, per Figma's credits page as of
+    November 25, 2026. Not verified: what prototyping
+    costs in credits, which Figma doesn't say, or whether the easing, timing,
+    autoplay, and looping controls use credits at all.
+---
+Wiring a prototype is the part of a flow nobody enjoys: dragging noodles from every button to every frame, then doing it again after the screens change. Figma's December 10 release hands some of that to its agent, and gives motion in prototypes a few more controls along the way.
+
+## What changed
+
+Figma's release note lists four features:
+
+- **The agent builds prototypes.** You can ask the Figma agent to create connections between frames, edit a prototype that's already wired, or create an interactive component set. Figma's help article adds that it can apply your team's motion variables too.
+- **Prototypes through Figma's MCP.** External agents such as Codex and Cursor can create, read, and edit wired prototypes, then translate the interactions into code in your codebase.
+- **Easing and timing variables.** You can apply motion variables to an interaction to control its duration, easing, and delay.
+- **Autoplay and looping.** A motion instance dropped into a prototype now plays and repeats on its own, without needing a trigger.
+
+The agent prototyping works on Starter, Professional, Education (not K-12), Organization, and Enterprise plans, and uses AI credits. Figma doesn't label any of this as beta, but it doesn't say it's generally available either.
+
+## Why it matters for designers
+
+The motion variables may matter more day to day than the agent. Earlier this fall, [Figma Motion added saved styles](/articles/figma-motion-custom-styles-audio-lottie-export/) with custom easing and duration. Now prototype interactions can point at variables for the same decisions, which means a team can set "standard" and "emphasized" transitions once instead of each designer picking a curve per connection. That's a real step toward treating motion like color and type tokens.
+
+The agent side is most useful for the repetitive part. Connecting a ten-screen flow, or reworking connections after a restructure, is tedious and easy to get slightly wrong. Asking the agent to do the first pass and then checking it is a reasonable trade, as long as you actually check it.
+
+The MCP piece is for teams where prototypes go straight to engineering. If a developer's agent can read the wired interactions, the handoff carries timing and behavior along with the layout, instead of a separate note that says "it slides in, kind of fast."
+
+## What to watch out for
+
+Figma doesn't say how many credits prototyping uses. Its credits page lists rough costs for other agent tasks, but nothing for prototypes, so on a Starter plan or a View seat with a daily limit, test on a small flow first.
+
+Autoplay and looping are easy to overuse. Motion that repeats forever on screen is distracting at best, and a problem for people sensitive to motion at worst. Use it where looping is the point, like a loading state, and check how it behaves with reduced motion before handing it off.
+
+And the agent's connections are a draft. It doesn't know which flows a user should never reach, or where a back button should really go. Click through the whole prototype yourself before showing it to anyone.
