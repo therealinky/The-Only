@@ -161,6 +161,8 @@ export const ART_MOTIFS = [
   'soundbed',
   'sharedskill',
   'oneagent',
+  'imagesplit',
+  'protowire',
 ] as const;
 export type ArtMotif = (typeof ART_MOTIFS)[number];
 
@@ -2245,6 +2247,44 @@ const MOTIFS: Record<ArtMotif, Motif> = {
       poly([90, 16, 50, 52]),
     ],
     tones: [],
+  },
+  // A flat picture on the left (a sun, a hill, and a caption bar), an
+  // arrow, then the same picture pulled apart into three separate layers
+  // on the right: background, object, and text.
+  imagesplit: {
+    fills: [
+      { points: circle(26, 40, 5, 20), kind: 'solid', tone: 0.85 },
+      { points: box(8, 60, 30, 65), kind: 'solid', tone: 0.9 },
+      { points: circle(77, 51, 7, 20), kind: 'solid', tone: 0.85 },
+      { points: box(64, 82, 90, 88), kind: 'solid', tone: 0.9 },
+      { points: box(40, 48, 47, 52), kind: 'solid', tone: 0.9 },
+      { points: poly([46, 44, 52, 50, 46, 56]), kind: 'solid', tone: 0.9 },
+    ],
+    strokes: [frame(4, 28, 36, 72), frame(58, 4, 96, 30), frame(58, 38, 96, 64), frame(58, 72, 96, 96)],
+    tones: [
+      region(poly([4, 56, 14, 46, 24, 54, 36, 44, 36, 72, 4, 72]), 0.45),
+      region(poly([58, 24, 70, 14, 82, 22, 96, 12, 96, 30, 58, 30]), 0.45),
+    ],
+  },
+  // Two phone screens side by side, a button on the first wired by a
+  // curved, arrowed connector to the second: a prototype interaction
+  // linking one frame to the next.
+  protowire: {
+    fills: [
+      { points: box(10, 66, 32, 74), kind: 'solid', tone: 0.9 },
+      { points: box(68, 26, 90, 32), kind: 'solid', tone: 0.85 },
+      outline(poly([62, 6, 70, 12, 62, 16]), 0.9),
+    ],
+    strokes: [
+      frame(4, 18, 38, 92),
+      frame(62, 18, 96, 92),
+      poly([10, 30, 30, 30]),
+      poly([10, 40, 26, 40]),
+      poly([68, 44, 88, 44]),
+      poly([68, 54, 84, 54]),
+      cubic({ x: 32, y: 70 }, { x: 52, y: 60 }, { x: 44, y: 10 }, { x: 66, y: 11 }),
+    ],
+    tones: [region(box(4, 18, 38, 92), 0.12), region(box(62, 18, 96, 92), 0.12)],
   },
 };
 
