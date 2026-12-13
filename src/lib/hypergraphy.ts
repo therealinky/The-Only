@@ -163,6 +163,8 @@ export const ART_MOTIFS = [
   'oneagent',
   'imagesplit',
   'protowire',
+  'livepreview',
+  'pathtrace',
 ] as const;
 export type ArtMotif = (typeof ART_MOTIFS)[number];
 
@@ -2285,6 +2287,31 @@ const MOTIFS: Record<ArtMotif, Motif> = {
       cubic({ x: 32, y: 70 }, { x: 52, y: 60 }, { x: 44, y: 10 }, { x: 66, y: 11 }),
     ],
     tones: [region(box(4, 18, 38, 92), 0.12), region(box(62, 18, 96, 92), 0.12)],
+  },
+  // A picture forming above a prompt bar, with a text cursor blinking in
+  // the bar: an image that renders live as you type the prompt.
+  livepreview: {
+    fills: [
+      { points: circle(66, 22, 6, 20), kind: 'solid', tone: 0.85 },
+      { points: box(70, 76, 73, 90), kind: 'solid', tone: 1 },
+    ],
+    strokes: [frame(14, 6, 86, 60), frame(6, 72, 94, 94), poly([14, 83, 34, 83]), poly([42, 83, 62, 83])],
+    tones: [
+      region(poly([14, 50, 30, 34, 44, 46, 60, 30, 86, 52, 86, 60, 14, 60]), 0.5),
+      region(box(14, 6, 86, 60), 0.1),
+    ],
+  },
+  // A light at the top left, a ray that bounces off the floor and then off
+  // a shaded sphere toward the viewer, and the sphere's soft shadow: path
+  // tracing, light followed bounce by bounce.
+  pathtrace: {
+    fills: [
+      outline(star4(16, 14, 11, 3.5), 1),
+      outline(circle(68, 50, 17), 0.85),
+      { points: ellipse(70, 74, 20, 4, 24), kind: 'solid', tone: 0.55 },
+    ],
+    strokes: [poly([4, 80, 96, 80]), poly([22, 22, 40, 80, 54, 42, 92, 14])],
+    tones: [region(circle(62, 44, 8), 0.2)],
   },
 };
 
