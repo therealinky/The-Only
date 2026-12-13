@@ -1,0 +1,93 @@
+---
+title: "Spline 2.5 adds a path-traced Render tab, and its agents can render too"
+dek: >-
+  Spline's December 9 release renders 3D scenes with physical light in the
+  browser or the cloud, exports stills and video up to 4K, and lets its own
+  assistant and any tool connected through Spline MCP change render settings
+  and render on their own.
+format: brief
+evidence: announced
+difficulty: moderate
+status: published
+example: false
+reviewedBy: Ana M. Rivas
+publishedAt: 2026-12-13
+updatedAt: 2026-12-13
+lastVerified: 2026-12-13
+disciplines:
+  - 3D
+  - Motion & Video
+art: pathtrace
+tools:
+  - Spline
+sources:
+  - title: "Introducing Spline 2.5 (Spline blog, December 9, 2026)"
+    url: https://spline.design/blog/introducing-spline-2-5
+    accessed: 2026-12-13
+  - title: "Spline RT"
+    url: https://spline.design/spline-rt
+    accessed: 2026-12-13
+  - title: "Spline Pricing"
+    url: https://spline.design/pricing
+    accessed: 2026-12-13
+beforeYouUse:
+  clientData: >-
+    Not verified: Spline's post doesn't say how scenes are handled when you
+    render in the cloud rather than in your browser, or how photos you give
+    the assistant to recreate in 3D are stored. If a scene contains an
+    unreleased product, check Spline's terms first, and remember that any AI
+    tool you connect through MCP has its own data terms too.
+  usageRights: >-
+    Not verified: the post doesn't cover rights. Rendering your own scene
+    doesn't raise new questions, but recreating someone else's photo as a 3D
+    scene might. Spline says the result is a real scene, not a copy of the
+    image, which doesn't settle who owns the look you rebuilt.
+  disclosure: >-
+    Not verified: Spline doesn't mention labeling scenes or renders made by
+    its agents. If an agent built or rendered the piece, your usual AI
+    disclosure practice applies.
+  accessibility: >-
+    Not applicable: this is a rendering feature. Stills and videos you export
+    still need alt text, captions, or descriptions wherever you publish them.
+  cost: >-
+    Known: rendering in your browser runs on your own GPU and needs a browser
+    with WebGPU, which Spline says its editor already uses by default. Spline's
+    pricing page says cloud rendering draws from your plan's credits and isn't
+    on the Free plan (Hobby and up). Video export is listed as a Pro and up
+    feature, and MCP tool calls are capped per day by plan (20 Free, 100
+    Hobby, 200 Pro, 400 Max). Not verified: Spline doesn't say whether the
+    plan-wide video export limit covers Render tab video, or how many credits
+    a cloud render or an agent render uses.
+---
+Spline has mostly been a tool for interactive 3D on the web, where real-time looks good but not photographic. Version 2.5, released December 9, adds a path tracer, so you can get physically lit renders without exporting to another app.
+
+## What changed
+
+There's a new **Render tab**, next to Preview, Edit, and Code, powered by a path tracer Spline calls **Spline RT**. Spline says the scene is drawn with physical light, rendered either in your browser or in the cloud. The picture appears as soon as you open the tab and cleans up while you watch, and you can still select things, move them, or hide lights while it renders.
+
+The headline pieces, per Spline's post:
+
+- **Stills and video.** Render one frame or a whole timeline, at sizes from 720p up to 4K. Video exports as MP4, WebM, or an image sequence in a ZIP, and stills as PNG, JPG, or WebP, including transparent backgrounds. Finished renders are saved with the file.
+- **Lighting that behaves physically.** Bounced light, area lights, light size, IES profiles, and light linking.
+- **Materials.** Caustics, dispersion through solid glass, and a new subsurface scattering layer for materials that let light in below the surface.
+- **Volumes.** You can drop in OpenVDB files, and numbered files load as animated frames.
+- **Camera and finishing.** Depth of field with autofocus, motion blur, a GPU denoiser, and a Color tab with tone mapping, white balance, glare, film grain, and vignette.
+- **Faster clean images.** Adaptive sampling keeps working only on the parts of the picture that are still noisy, and every finished render is kept with the file in an Output tab.
+
+The intro also mentions shader nodes, but the post doesn't describe them.
+
+The AI side is about agents finishing the job. Spline says its assistant now renders its own work to check it, and that agents can read and change every render setting and render stills and video. A new **recreate a picture in 3D** feature has the assistant rebuild a photo as a 3D scene, rendering and comparing until it matches. And it isn't limited to Spline's own assistant: the post says the same tools work for Claude, ChatGPT, Cursor, and any other client connected through Spline MCP, which [moved to the cloud in October](/articles/spline-remote-mcp-cloud-chatgpt-claude-build-3d-scenes/).
+
+## Why it matters for designers
+
+Until now, a polished product shot or hero video from a Spline scene usually meant exporting to Blender, Cinema 4D, or another renderer and rebuilding the lighting there. If the Render tab holds up, a designer who mostly builds web 3D can now produce stills and short clips for a launch page or a social post in the same file. Being able to keep editing while it renders also makes lighting less of a guess-and-wait loop.
+
+The agent piece is worth watching with some skepticism. An assistant that renders its own work to check it should catch obvious misses, but "it looked right to the model" isn't the same as "it's right for the brief." The photo-to-3D feature is a fast way to block out a scene from a reference. Treat it as a starting point you art direct, not a finished asset.
+
+## What to watch out for
+
+Check your plan before you promise anything. Rendering in your browser uses your own GPU, but Spline's pricing page says cloud rendering draws from your credits and starts on the Hobby plan, and video export is listed as a Pro and up feature. If an agent is doing the rendering over Spline MCP, the daily tool-call cap on your plan applies too. Spline doesn't say how many credits a render uses, so test a short clip before promising a client 4K video.
+
+Path tracing starts grainy. Spline says the image clears up as it collects samples, and its speed example, a clean 1080p frame in about a second, is on a recent MacBook. Older machines will take longer, and long 4K timelines will take a lot longer, whichever way you render.
+
+Colors may not match what you're used to. Physical Colors is on by default, and Spline says to turn it off if you want the render to match the viewport. If you've already shipped a scene on the web, check that the render and the live version look like the same brand.
