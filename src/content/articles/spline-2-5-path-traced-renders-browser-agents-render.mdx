@@ -8,8 +8,9 @@ dek: >-
 format: brief
 evidence: announced
 difficulty: moderate
-status: draft
+status: published
 example: false
+reviewedBy: Ana M. Rivas
 publishedAt: 2026-12-13
 updatedAt: 2026-12-13
 lastVerified: 2026-12-13
@@ -22,6 +23,12 @@ tools:
 sources:
   - title: "Introducing Spline 2.5 (Spline blog, December 9, 2026)"
     url: https://spline.design/blog/introducing-spline-2-5
+    accessed: 2026-12-13
+  - title: "Spline RT"
+    url: https://spline.design/spline-rt
+    accessed: 2026-12-13
+  - title: "Spline Pricing"
+    url: https://spline.design/pricing
     accessed: 2026-12-13
 beforeYouUse:
   clientData: >-
@@ -43,16 +50,20 @@ beforeYouUse:
     Not applicable: this is a rendering feature. Stills and videos you export
     still need alt text, captions, or descriptions wherever you publish them.
   cost: >-
-    Not verified: the post doesn't say which plans get the Render tab, what
-    cloud rendering costs, or whether agent renders use AI credits. Known:
-    it needs a browser with WebGPU, which Spline says its editor already uses
-    by default.
+    Known: rendering in your browser runs on your own GPU and needs a browser
+    with WebGPU, which Spline says its editor already uses by default. Spline's
+    pricing page says cloud rendering draws from your plan's credits and isn't
+    on the Free plan (Hobby and up). Video export is listed as a Pro and up
+    feature, and MCP tool calls are capped per day by plan (20 Free, 100
+    Hobby, 200 Pro, 400 Max). Not verified: Spline doesn't say whether the
+    plan-wide video export limit covers Render tab video, or how many credits
+    a cloud render or an agent render uses.
 ---
 Spline has mostly been a tool for interactive 3D on the web, where real-time looks good but not photographic. Version 2.5, released December 9, adds a path tracer, so you can get physically lit renders without exporting to another app.
 
 ## What changed
 
-There's a new **Render tab**, next to Preview, Edit, and Code. Spline says the scene is drawn with physical light, rendered either in your browser or in the cloud. The picture appears as soon as you open the tab and cleans up while you watch, and you can still select things, move them, or hide lights while it renders.
+There's a new **Render tab**, next to Preview, Edit, and Code, powered by a path tracer Spline calls **Spline RT**. Spline says the scene is drawn with physical light, rendered either in your browser or in the cloud. The picture appears as soon as you open the tab and cleans up while you watch, and you can still select things, move them, or hide lights while it renders.
 
 The headline pieces, per Spline's post:
 
@@ -61,6 +72,7 @@ The headline pieces, per Spline's post:
 - **Materials.** Caustics, dispersion through solid glass, and a new subsurface scattering layer for materials that let light in below the surface.
 - **Volumes.** You can drop in OpenVDB files, and numbered files load as animated frames.
 - **Camera and finishing.** Depth of field with autofocus, motion blur, a GPU denoiser, and a Color tab with tone mapping, white balance, glare, film grain, and vignette.
+- **Faster clean images.** Adaptive sampling keeps working only on the parts of the picture that are still noisy, and every finished render is kept with the file in an Output tab.
 
 The intro also mentions shader nodes, but the post doesn't describe them.
 
@@ -74,7 +86,7 @@ The agent piece is worth watching with some skepticism. An assistant that render
 
 ## What to watch out for
 
-Spline doesn't say what it costs. The post doesn't mention which plans get the Render tab, how cloud rendering is priced, or whether agent renders use credits. Check the pricing page before promising a client 4K video out of it.
+Check your plan before you promise anything. Rendering in your browser uses your own GPU, but Spline's pricing page says cloud rendering draws from your credits and starts on the Hobby plan, and video export is listed as a Pro and up feature. If an agent is doing the rendering over Spline MCP, the daily tool-call cap on your plan applies too. Spline doesn't say how many credits a render uses, so test a short clip before promising a client 4K video.
 
 Path tracing starts grainy. Spline says the image clears up as it collects samples, and its speed example, a clean 1080p frame in about a second, is on a recent MacBook. Older machines will take longer, and long 4K timelines will take a lot longer, whichever way you render.
 

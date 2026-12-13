@@ -2306,8 +2306,8 @@ const MOTIFS: Record<ArtMotif, Motif> = {
   // tracing, light followed bounce by bounce.
   pathtrace: {
     fills: [
-      outline(star4(16, 14, 11, 3.5), 1),
-      outline(circle(68, 50, 17), 0.85),
+      { points: star4(16, 14, 11, 3.5), kind: 'solid', tone: 1 },
+      { points: circle(68, 50, 17), kind: 'solid', tone: 0.85 },
       { points: ellipse(70, 74, 20, 4, 24), kind: 'solid', tone: 0.55 },
     ],
     strokes: [poly([4, 80, 96, 80]), poly([22, 22, 40, 80, 54, 42, 92, 14])],
