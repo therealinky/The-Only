@@ -7,8 +7,9 @@ dek: >-
 format: brief
 evidence: announced
 difficulty: quick
-status: draft
+status: published
 example: false
+reviewedBy: Ana M. Rivas
 publishedAt: 2026-12-14
 updatedAt: 2026-12-14
 lastVerified: 2026-12-14
@@ -33,7 +34,16 @@ sources:
   - title: "FLORA (homepage, Enterprise section)"
     url: https://flora.ai/
     accessed: 2026-12-14
-  - title: "Flora's Ivy AI agent ditches chat for creative whiteboard (TechBuzz, December 10, 2026)"
+  - title: "Ivy pricing and usage FAQ (FLORA Docs)"
+    url: https://docs.flora.ai/ivy/pricing-and-usage
+    accessed: 2026-12-14
+  - title: "Ivy FAQ and troubleshooting (FLORA Docs)"
+    url: https://docs.flora.ai/ivy/faq
+    accessed: 2026-12-14
+  - title: "Connect your tools to Ivy (FLORA Docs)"
+    url: https://docs.flora.ai/ivy/connected-tools
+    accessed: 2026-12-14
+  - title: "Flora's Ivy AI Agent Ditches Chat for Creative Whiteboard (TechBuzz, December 10, 2026)"
     url: https://www.techbuzz.ai/articles/flora-s-ivy-ai-agent-ditches-chat-for-creative-whiteboard
     accessed: 2026-12-14
   - title: "Ivy by FLORA: creative AI assistant inside design tools (Agent Playbox, December 11, 2026)"
@@ -41,13 +51,16 @@ sources:
     accessed: 2026-12-14
 beforeYouUse:
   clientData: >-
-    Not verified: Ivy opens and edits files in apps on your own Mac, so it
-    can see whatever client work those files hold. FLORA's homepage says
-    nothing you make trains a model, at FLORA or any provider, but that line
-    sits in its Enterprise section, and the Ivy launch post doesn't say
-    whether it covers every plan. The launch post also doesn't describe a
-    permission model for which apps or files Ivy can touch. Check both before
-    pointing it at a confidential project.
+    Known: per FLORA's docs, project files live in an Ivy folder on your
+    Mac, and Ivy asks before saving to Desktop, Documents, or Downloads.
+    Your messages go to the model you pick, so a chat on your own Claude or
+    ChatGPT plan falls under that provider's terms. An optional Include
+    conversations setting (Settings, then Preferences, then Privacy) sends
+    FLORA your messages and what Ivy sends to and receives from your apps to
+    improve the product. Not verified: the docs don't say whether that
+    setting is on by default, and FLORA's promise that nothing you make
+    trains a model is stated in its Enterprise section, not for every plan.
+    Check both before pointing Ivy at a confidential project.
   usageRights: >-
     Not verified: none of FLORA's Ivy pages we read say who owns or can
     license what Ivy generates. When it generates images, video, or 3D, it
@@ -62,15 +75,19 @@ beforeYouUse:
     those apps build layouts or interfaces. Anything it makes still needs the
     usual checks.
   cost: >-
-    Known: FLORA's launch post says Ivy is free to use and is a Mac app for
-    Apple silicon. Its FAQ says it needs an M1 or later Mac on macOS 15
-    Sequoia or newer, and Intel Macs aren't supported. Windows, web, and
-    mobile are listed as coming soon. FLORA's homepage says you can use your
-    existing Claude or ChatGPT account. Not verified: what generating images,
-    video, or 3D through FLORA's models costs once you go past the free app
-    itself, which the launch post doesn't spell out.
+    Known: the app is free, but you need a FLORA account, and your FLORA
+    workspace pays for Ivy's AI models and generations at FLORA's published
+    rates, with no markup for Ivy. A Claude plan (Pro, Max, Team, or
+    Enterprise) or a ChatGPT plan (Plus, Pro, Business, or Enterprise) can
+    cover the conversation instead, and then FLORA charges only for
+    generations. A Free FLORA account includes some usage, but video, 3D,
+    and more generation models need a paid plan, starting with Starter at $18
+    of usage a month per seat. By default Ivy asks before starting more than
+    10 generations at once or spending more than $5 in a conversation. It
+    needs an M1 or later Mac on macOS 15 Sequoia or newer; the launch post
+    lists Windows, web, and mobile as coming soon.
 ---
-FLORA, the New York startup behind an infinite-canvas tool for AI image and video work, launched Ivy on December 10. It's an agent, but instead of giving you files to import, it opens Photoshop, Figma, After Effects, or Blender on your Mac and does the work there. Every change lands on its own layer, so you can keep it, tweak it, or delete it.
+FLORA, the startup behind an infinite-canvas tool for AI image and video work, launched Ivy on December 10. It's an agent, but instead of giving you files to import, it opens Photoshop, Figma, After Effects, or Blender on your Mac and does the work there. Every change lands on its own layer, so you can keep it, tweak it, or delete it.
 
 ## What changed
 
@@ -82,11 +99,11 @@ FLORA's launch post describes Ivy like this: you tell it what you're making, sha
 - **Generation when needed.** When a piece needs generating, Ivy uses the image, video, 3D, and audio models available through FLORA's canvas.
 - **Shareable process.** You can share a project so someone else can run the same process.
 
-Ivy is free, available now, and Mac only for the moment, on Apple silicon running macOS 15 or later. FLORA's homepage says it can run on your existing Claude or ChatGPT account.
+Ivy is free to download, available now, and Mac only for the moment, on Apple silicon running macOS 15 or later. You sign in with a FLORA account, and FLORA says Ivy can run on your existing Claude or ChatGPT account.
 
 ## Why it matters for designers
 
-Most AI tools so far have asked you to come to them: generate in one place, then export, import, and rebuild in your real app. Ivy goes the other way and edits your Photoshop or Figma file directly. Layered, editable output in the tool you already finish work in is what a lot of designers have been asking for, and it's a big part of why many have kept generated images out of production work.
+Most AI tools so far have asked you to come to them: generate in one place, then export, import, and rebuild in your real app. Ivy goes the other way and edits your Photoshop or Figma file directly. Layered, editable output in the tool you already finish work in is a different proposition from a flat image you have to rebuild.
 
 The layer-per-change approach matters too. It keeps you in charge of the final pass, since you can see exactly what the agent touched and switch it off. FLORA itself frames it that way: the work comes back in layers so you can finish the last part by hand.
 
@@ -94,8 +111,8 @@ It also fits a pattern we've been tracking. Adobe has [previewed local MCP suppo
 
 ## What to watch out for
 
-- **The app list depends on which page you read.** The launch post puts Slack under coming soon, while the product page's FAQ lists it as working. Launch coverage from TechBuzz mentions only Photoshop and Figma. If you need a specific app, check it before you plan around it.
+- **The app list depends on which page you read.** The launch post puts Unity, Unreal Engine, and Slack under coming soon, while FLORA's docs already list all three as tools you can connect, with setup steps (Unity 6 or later, Unreal Engine 5.8 or later). TechBuzz names only Photoshop and Figma, as examples. If you need a specific app, check it before you plan around it.
 - **No reviews yet.** Everything so far comes from FLORA and launch-week coverage. How well Ivy handles a messy, real file, with odd layer structures, linked assets, and a component library, is still unknown.
-- **Data and permissions aren't spelled out.** An agent that drives apps on your machine can reach whatever those apps can open. The launch post doesn't explain how you limit that, and FLORA's no-training promise is stated for Enterprise. The sidebar has the details.
-- **Generation costs are unclear.** The app is free, but the post doesn't explain what using FLORA's generative models through it costs.
+- **Know what you're allowing.** Photoshop and Illustrator ask once for macOS permission to let Ivy control them. An optional Use entire computer mode lets Ivy read and use any app on your Mac through macOS Accessibility, though it asks before using each app in each conversation. FLORA says Ivy doesn't watch your screen and takes screenshots only when you annotate or send feedback. Its no-training promise is stated for Enterprise. The sidebar has the details.
+- **Free app, paid generations.** Your FLORA workspace pays for what Ivy generates, and video and 3D need a paid FLORA plan. Ivy asks before bigger jobs by default, but keep an eye on usage, especially if you turn those approvals off.
 - **Mac and Apple silicon only.** Windows users can join a waitlist for now.

@@ -2329,16 +2329,16 @@ const MOTIFS: Record<ArtMotif, Motif> = {
   // growing through the apps you already use, leaving its work in layers.
   ivyvine: {
     fills: [
-      { points: ivyLeaf(14, 62, 7), kind: 'solid', tone: 0.85 },
-      { points: ivyLeaf(40, 40, 7), kind: 'solid', tone: 0.85 },
-      { points: ivyLeaf(64, 62, 7), kind: 'solid', tone: 0.85 },
-      { points: ivyLeaf(90, 40, 7), kind: 'solid', tone: 0.85 },
-      outline(box(10, 14, 26, 18), 0.6),
-      outline(box(10, 22, 26, 26), 0.4),
-      outline(box(42, 80, 58, 84), 0.6),
-      outline(box(42, 88, 58, 92), 0.4),
-      outline(box(74, 14, 90, 18), 0.6),
-      outline(box(74, 22, 90, 26), 0.4),
+      { points: ivyLeaf(14, 62, 10), kind: 'solid', tone: 0.85 },
+      { points: ivyLeaf(36, 42, 10), kind: 'solid', tone: 0.85 },
+      { points: ivyLeaf(64, 60, 10), kind: 'solid', tone: 0.85 },
+      { points: ivyLeaf(88, 42, 10), kind: 'solid', tone: 0.85 },
+      { points: box(10, 14, 26, 18), kind: 'solid', tone: 0.6 },
+      { points: box(10, 22, 26, 26), kind: 'solid', tone: 0.4 },
+      { points: box(42, 80, 58, 84), kind: 'solid', tone: 0.6 },
+      { points: box(42, 88, 58, 92), kind: 'solid', tone: 0.4 },
+      { points: box(74, 14, 90, 18), kind: 'solid', tone: 0.6 },
+      { points: box(74, 22, 90, 26), kind: 'solid', tone: 0.4 },
     ],
     strokes: [
       cubic({ x: 2, y: 54 }, { x: 26, y: 30 }, { x: 34, y: 72 }, { x: 50, y: 50 }),
