@@ -165,6 +165,7 @@ export const ART_MOTIFS = [
   'protowire',
   'livepreview',
   'pathtrace',
+  'ivyvine',
 ] as const;
 export type ArtMotif = (typeof ART_MOTIFS)[number];
 
@@ -278,6 +279,16 @@ function closeLoop(points: Pt[]): Pt[] {
 const outline = (points: Pt[], tone: number) => ({ points, kind: 'outline' as const, tone });
 const dot = (cx: number, cy: number, r = 2.2) => ({ points: circle(cx, cy, r, 12), kind: 'dot' as const, tone: 1 });
 const region = (points: Pt[], tone: number) => ({ points, tone });
+
+// A three-lobed ivy leaf centered on (cx, cy), `s` units from the center to
+// each lobe tip, pointing up.
+function ivyLeaf(cx: number, cy: number, s: number): Pt[] {
+  return poly([
+    cx, cy - s, cx + s * 0.35, cy - s * 0.4, cx + s, cy - s * 0.45, cx + s * 0.6, cy + s * 0.15,
+    cx + s * 0.7, cy + s * 0.8, cx, cy + s * 0.5, cx - s * 0.7, cy + s * 0.8, cx - s * 0.6, cy + s * 0.15,
+    cx - s, cy - s * 0.45, cx - s * 0.35, cy - s * 0.4,
+  ]);
+}
 
 // A front-facing adult head: longer than it is wide, with a defined jaw and
 // chin rather than a round, childlike oval.
@@ -2312,6 +2323,34 @@ const MOTIFS: Record<ArtMotif, Motif> = {
     ],
     strokes: [poly([4, 80, 96, 80]), poly([22, 22, 40, 80, 54, 42, 92, 14])],
     tones: [region(circle(62, 44, 8), 0.2)],
+  },
+  // A winding ivy stem across the middle with leaves along it, reaching out
+  // to three small app windows, each holding a stack of layers: one agent
+  // growing through the apps you already use, leaving its work in layers.
+  ivyvine: {
+    fills: [
+      { points: ivyLeaf(14, 62, 7), kind: 'solid', tone: 0.85 },
+      { points: ivyLeaf(40, 40, 7), kind: 'solid', tone: 0.85 },
+      { points: ivyLeaf(64, 62, 7), kind: 'solid', tone: 0.85 },
+      { points: ivyLeaf(90, 40, 7), kind: 'solid', tone: 0.85 },
+      outline(box(10, 14, 26, 18), 0.6),
+      outline(box(10, 22, 26, 26), 0.4),
+      outline(box(42, 80, 58, 84), 0.6),
+      outline(box(42, 88, 58, 92), 0.4),
+      outline(box(74, 14, 90, 18), 0.6),
+      outline(box(74, 22, 90, 26), 0.4),
+    ],
+    strokes: [
+      cubic({ x: 2, y: 54 }, { x: 26, y: 30 }, { x: 34, y: 72 }, { x: 50, y: 50 }),
+      cubic({ x: 50, y: 50 }, { x: 66, y: 28 }, { x: 74, y: 72 }, { x: 98, y: 48 }),
+      frame(4, 6, 32, 32),
+      frame(36, 72, 64, 98),
+      frame(68, 6, 96, 32),
+      poly([20, 32, 22, 46]),
+      poly([50, 50, 50, 72]),
+      poly([82, 32, 80, 46]),
+    ],
+    tones: [],
   },
 };
 
