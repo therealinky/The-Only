@@ -1,0 +1,113 @@
+---
+title: "Making Lightroom's Lens Blur look like a real lens, not a cutout"
+dek: >-
+  Lens Blur in Adobe Lightroom fakes shallow depth of field from an AI depth
+  map, and it's easy to overdo. Pulling together Adobe's own explainer and
+  help page with two independent guides, here's an order of operations that keeps the
+  blur believable, plus the spots where the depth map usually gets it wrong.
+format: workflow
+evidence: researched
+difficulty: quick
+status: published
+reviewedBy: Ana M. Rivas
+example: false
+publishedAt: 2026-12-15
+updatedAt: 2026-12-15
+lastVerified: 2026-12-15
+disciplines:
+  - Photo & Imaging
+art: aperture
+tools:
+  - Adobe Lightroom
+sources:
+  - title: "Lens Blur in Lightroom Classic (Adobe Lightroom Classic Help, updated October 10, 2025)"
+    url: https://helpx.adobe.com/lightroom-classic/desktop/process-and-develop-photos/lens-blur.html
+    accessed: 2026-12-15
+  - title: "Inside Lens Blur, by Joshua Bury (Adobe Blog, June 26, 2024)"
+    url: https://blog.adobe.com/en/publish/2024/06/26/inside-lens-blur
+    accessed: 2026-12-15
+  - title: "Blur Background in Lightroom Classic With Lens Blur, by Aaron Nace (PHLEARN, June 21, 2024)"
+    url: https://phlearn.com/tutorial/how-to-use-the-new-lens-blur-tool-in-lightroom-classic/
+    accessed: 2026-12-15
+  - title: "Exploring the New Lens Blur Panel, by Rob Sylvan (Lightroom Killer Tips, December 27, 2023)"
+    url: https://lightroomkillertips.com/exploring-the-new-lens-blur-panel/
+    accessed: 2026-12-15
+summary:
+  whatChanged: >-
+    Not a new release. A synthesis of Adobe's own explainer and help page
+    on Lens Blur and two independent tutorials from 2023 and 2024, plus
+    general Lightroom technique.
+  whyItMatters: >-
+    Lens Blur can turn a flat, everything-in-focus photo into something with
+    real subject separation, but pushed too far it looks like a sticker on a
+    smeared background. Most bad results come from the order you do things
+    in and how hard you push the Blur Amount.
+  bestFor: >-
+    Designers and photographers working with product shots, portraits, and
+    client-supplied photos that were shot at small apertures or on phones and
+    need the background to step back.
+  timeToTry: >-
+    Fifteen to twenty minutes on two or three photos: one easy portrait, one
+    with messy hair or foliage, and one with something in the foreground.
+beforeYouUse:
+  clientData: >-
+    Not verified: none of the sources say whether Lens Blur's depth estimation
+    runs on your device or in Adobe's cloud. If your files are under NDA,
+    check Adobe's terms before relying on it.
+  usageRights: >-
+    Not applicable: Lens Blur blurs your own photo based on estimated depth.
+    It doesn't generate new image content.
+  disclosure: >-
+    Not verified: we didn't confirm whether Lightroom records Lens Blur in
+    Content Credentials. If a client or publication has rules about AI-assisted
+    edits to photos, check what your export actually includes.
+  accessibility: >-
+    Not applicable: this is a photo editing technique, not a published
+    interface or document.
+  cost: >-
+    Known: Adobe describes Lens Blur as part of Lightroom, Lightroom Classic,
+    and Adobe Camera Raw. Not verified: which plans include it, including
+    the free tier of the mobile app, and whether it uses generative credits.
+    None of the sources say, so check Adobe's current plan details.
+---
+Lens Blur is Lightroom's way of adding background blur after the fact. It estimates how far away each part of the photo is, builds a depth map, then blurs by distance, so the background softens while your subject stays sharp. It's available in Lightroom Classic, Lightroom on desktop, mobile, and web, and Adobe Camera Raw. This workflow pulls together Adobe's own explainer and help page with two independent guides, plus general Lightroom technique. It's synthesized from published sources, not something we've tested end to end. The sources date from 2023 to 2025, starting in the feature's early access days, and labels differ a little between apps and versions, so trust what's on your screen.
+
+1. **Start with the right photo.** Lens Blur can't remove blur that's already there or sharpen something that was out of focus, so it works best on a photo that's mostly sharp to begin with. If it's a phone portrait-mode shot, Adobe's advice is to turn off the phone's portrait blur before importing. If the file already carries a depth map, like some HEIC photos, Adobe's help page says Lens Blur can use that Device Depth instead of estimating its own. One guide also notes that good separation between subject and background gives the depth model an easier job.
+
+2. **Do your main edits first, then turn on Lens Blur.** In Lightroom Classic it's in the Develop module; on desktop you check Apply, and on mobile you start by dragging the blur slider. There's a short pause while Lightroom estimates depth, then default settings kick in. Lens Blur is slower to adjust than something like Exposure, and Adobe notes it gets heavier with larger images, so it's easier to save it for near the end.
+
+3. **Check what it decided to keep sharp.** By default it picks the subject for you, and the Subject Focus icon does the same thing again if you've changed it. If that isn't what you wanted, use the Point/Area Focus target and click or drag over the area that should stay sharp. One guide calls this the single step that improves results most. With two people at different distances, try dragging over each one, since the target only covers one area at a time.
+
+4. **Turn on Visualize Depth and set the Focus Range.** This overlays a color-coded depth map; as you drag the Focus Range, the in-focus band shows up in white. (One guide describes it as yellow, and an older guide calls the control Focal Range, so the look and label may vary by version.) Pull the far end in for more background blur, and widen the range if part of your subject, like an ear or a shoulder, starts going soft. This is where most problems become obvious, before you've added any blur at all.
+
+5. **Set the Blur Amount low, then creep up.** This is where the independent guides line up most clearly: too much blur is what makes the result look fake. One notes that a setting of 100 looks fake; the other warns that pushing it reads like a cutout. Start well below where you think you want it and raise it in small steps. Turn Visualize Depth off while you judge this, so you're looking at the photo, not the map.
+
+6. **Pick a bokeh style and go easy on Boost.** Adobe's blog lists five bokeh styles: modern circular, bubble, 5-blade, ring, and cat eye. Adobe's current Lightroom Classic help page names Circle, Bubble, 5-blade, Ring, and Anamorphic, and mentions Cat Eye separately, so the exact set may depend on your version. They mostly change how points of light look in the blurred background. The Boost slider (Bokeh Boost in Adobe's blog) brightens those blurred highlights; the help page describes it as setting the intensity of the chosen bokeh. It can look lovely on string lights or city backgrounds, but it gets artificial fast, so keep it restrained. On a plain wall or sky, it barely matters.
+
+7. **Fix edges at 100% with the refinement brushes.** Zoom to 66% or 100% and look at hair, edges, and anything thin. The refinement brushes come in two flavors: Focus pulls a brushed area into the in-focus range, and Blur pushes it back to the background's depth. Adobe's help page lists Amount, Size, Feather, and Flow for them, and Adobe's blog and Lightroom Killer Tips also describe an Auto Mask option. The guides differ on technique: one suggests low Flow with several gentle passes to build the blur up, while another suggests Feather down and Flow up for crisp edge fixes.
+
+8. **Watch the foreground, not just the background.** Real lenses blur things in front of the subject too, so check there as well as behind it. Objects at the same distance as your subject, or touching it, like a chair or a column, stay sharp because the depth map sees them as part of the subject. Glass is another trap: one guide found the background showing through car windows needed brushing. Use the Blur brush on anything that should fall away.
+
+9. **Finish with a little grain, then check at final size.** Blurred areas can look unnaturally smooth next to the sharp, textured subject. Adobe suggests a hint of Grain, masked to the blurred areas if needed. Then look at the photo again at the size it'll actually be used. A small social crop hides a lot; a print or a large hero image doesn't.
+
+10. **Reuse it across a shoot.** For a set of similar photos, Lightroom Classic can copy and paste Lens Blur settings to other photos, which Adobe says arrived in version 13.3 in May 2024. When you copy, choose Focus on Subject so Lightroom finds the subject in each photo, rather than reusing the first photo's focus area. The Adaptive: Blur Background presets are another quick starting point, applying Lens Blur in one click. Either way, check each photo, since the depth map is worked out per image.
+
+## Why it matters for designers
+
+A lot of design work runs on photos you didn't shoot: a client's product photo taken on a phone, a team headshot against a busy office, a stock image that's a little too flat. Being able to push the background back, without a round trip to Photoshop or a reshoot, is genuinely useful for making the subject read clearly in a layout.
+
+The sources agree on the basics: start from a sharp photo, check the depth map before you trust it, and keep the blur modest. Where they differ is mostly in how much effort they expect you to spend. Adobe's explainer covers how the model works and is upfront about its limits on fine detail, while the independent guides spend much of their time on the hands-on cleanup around hair, edges, and foreground objects. Both are fair. A clean portrait might need nothing but a sensible Blur Amount; a busy scene can take real brush work.
+
+If you're skeptical of AI editing in general, Lens Blur is a fairly contained example: it doesn't invent new content, it just decides where to blur. That's also why its mistakes are easy to spot once you know to look for them.
+
+## What to watch out for
+
+The depth map is an estimate. Adobe itself says fine detail like flyaway hair, rope, and foliage is hard for it. Always check edges at 100% before you deliver.
+
+Overdoing the Blur Amount is the most common way to make it look fake.
+
+Things at the same distance as the subject, or touching it, can stay sharp when they shouldn't. A real lens wouldn't do that, and viewers notice even when they can't say why.
+
+Tools differ by platform. Adobe's explainer describes the refinement brushes for Lightroom on desktop, Lightroom Classic, and Camera Raw, and doesn't mention them for the mobile apps. For precise edge cleanup, use one of those.
+
+The independent guides here date from 2023 and 2024, partly from the feature's early access period, and Adobe has changed labels since. If a step doesn't match your version, trust your version over this guide.

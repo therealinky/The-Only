@@ -166,6 +166,7 @@ export const ART_MOTIFS = [
   'livepreview',
   'pathtrace',
   'ivyvine',
+  'aperture',
 ] as const;
 export type ArtMotif = (typeof ART_MOTIFS)[number];
 
@@ -2352,6 +2353,47 @@ const MOTIFS: Record<ArtMotif, Motif> = {
     ],
     tones: [],
   },
+  // A six-blade lens aperture seen head-on: each blade edge runs on from a
+  // side of the hexagonal opening out to the lens ring, so the blades
+  // pinwheel around an empty center. Alternate blades are shaded lighter
+  // and darker so each one reads on its own.
+  aperture: (() => {
+    const R = 44;
+    const r = 20;
+    const at = (a: number, rad: number) => ({ x: 50 + Math.cos(a) * rad, y: 50 + Math.sin(a) * rad });
+    const angle = (i: number) => ((i % 6) * Math.PI) / 3 - Math.PI / 2;
+    const hex = (i: number) => at(angle(i), r);
+    // Where the line from hex(i) through hex(i + 1) meets the lens ring.
+    const edgeEnd = (i: number) => {
+      const a = hex(i);
+      const b = hex(i + 1);
+      const len = Math.hypot(b.x - a.x, b.y - a.y);
+      const d = { x: (b.x - a.x) / len, y: (b.y - a.y) / len };
+      const o = { x: b.x - 50, y: b.y - 50 };
+      const dot = o.x * d.x + o.y * d.y;
+      const t = -dot + Math.sqrt(dot * dot - (o.x * o.x + o.y * o.y - R * R));
+      return { x: b.x + d.x * t, y: b.y + d.y * t };
+    };
+    const ringAngle = (p: Pt) => Math.atan2(p.y - 50, p.x - 50);
+    const blades = Array.from({ length: 6 }, (_, i) => {
+      const p0 = edgeEnd(i);
+      const p1 = edgeEnd(i + 1);
+      const a0 = ringAngle(p0);
+      let a1 = ringAngle(p1);
+      if (a1 < a0) a1 += Math.PI * 2;
+      const arc = Array.from({ length: 9 }, (_, k) => at(a0 + ((a1 - a0) * k) / 8, R));
+      return region([hex(i + 1), ...arc, hex(i + 2)], i % 2 ? 0.28 : 0.95);
+    });
+    return {
+      fills: [],
+      strokes: [
+        ring(50, 50, R),
+        ...Array.from({ length: 6 }, (_, i) => [hex(i), edgeEnd(i)]),
+      ],
+      tones: blades,
+      strokeTone: 0.9,
+    };
+  })(),
 };
 
 
