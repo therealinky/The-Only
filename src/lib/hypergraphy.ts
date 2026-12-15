@@ -166,6 +166,7 @@ export const ART_MOTIFS = [
   'livepreview',
   'pathtrace',
   'ivyvine',
+  'aperture',
 ] as const;
 export type ArtMotif = (typeof ART_MOTIFS)[number];
 
@@ -2352,6 +2353,23 @@ const MOTIFS: Record<ArtMotif, Motif> = {
     ],
     tones: [],
   },
+  // A six-blade lens aperture seen head-on: pinwheel blades in alternating
+  // shades inside the lens ring, closing around an empty hexagonal opening.
+  aperture: (() => {
+    const at = (a: number, r: number) => ({ x: 50 + Math.cos(a) * r, y: 50 + Math.sin(a) * r });
+    const step = Math.PI / 3;
+    const blades = Array.from({ length: 6 }, (_, i) => {
+      const a0 = i * step - Math.PI / 2;
+      const a1 = a0 + step;
+      const arc = Array.from({ length: 7 }, (_, k) => at(a1 + 0.9 - (k / 6) * step, 42));
+      return { points: [at(a0, 14), at(a1, 14), ...arc], kind: 'solid' as const, tone: i % 2 ? 0.5 : 0.85 };
+    });
+    return {
+      fills: blades,
+      strokes: [ring(50, 50, 44)],
+      tones: [],
+    };
+  })(),
 };
 
 
