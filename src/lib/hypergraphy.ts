@@ -2396,33 +2396,32 @@ const MOTIFS: Record<ArtMotif, Motif> = {
     };
   })(),
 
-  // A comment thread of two speech bubbles with text lines, stacked at the
-  // upper left, and a large @ sign at the lower right: tagging an agent in a
-  // comment thread so it acts on the discussion.
+  // One comment bubble with its tail at the lower left and a large @ sign
+  // centered inside it: tagging the agent in a comment thread so it acts on
+  // the discussion.
   atthread: (() => {
-    const cx = 72;
-    const cy = 72;
-    const R = 20;
-    // The @'s outer stroke runs most of the way round, open at the lower right,
-    // and joins the stem that rises beside the inner disc.
-    const outer = Array.from({ length: 31 }, (_, k) => {
-      const a = (25 + (300 * k) / 30) * (Math.PI / 180);
-      return { x: cx + R * Math.cos(-a), y: cy + R * Math.sin(-a) };
+    const cx = 50;
+    const cy = 42;
+    const R = 23;
+    const deg = Math.PI / 180;
+    // The @'s outer stroke starts at the lower right, runs up and over the
+    // top, round the left and bottom, and stops short of where it began.
+    const outer = Array.from({ length: 41 }, (_, k) => {
+      const a = (20 - (300 * k) / 40) * deg;
+      return { x: cx + R * Math.cos(a), y: cy + R * Math.sin(a) };
     });
+    const start = outer[0];
     return {
-      fills: [outline(circle(cx - 1, cy, 7), 0.95)],
+      fills: [],
       strokes: [
-        frame(4, 8, 64, 30),
-        poly([12, 30, 10, 38, 20, 30]),
-        poly([12, 16, 54, 16]),
-        poly([12, 23, 40, 23]),
-        frame(4, 38, 46, 58),
-        poly([12, 58, 10, 66, 20, 58]),
-        poly([11, 48, 38, 48]),
-        [...outer, { x: cx + 12, y: cy + 10 }, { x: cx + 9, y: cy + 4 }, { x: cx + 9, y: cy - 9 }],
+        closeLoop(poly([8, 8, 92, 8, 92, 76, 42, 76, 24, 94, 28, 76, 8, 76])),
+        ring(cx - 2, cy, 9),
+        poly([cx + 7, cy - 10, cx + 7, cy + 5]),
+        cubic({ x: cx + 7, y: cy + 5 }, { x: cx + 8, y: cy + 14 }, { x: start.x - 4, y: start.y + 6 }, start),
+        outer,
       ],
-      tones: [],
-      strokeTone: 0.9,
+      tones: [region(circle(cx, cy, R + 2), 0.12)],
+      strokeTone: 1,
     };
   })(),
 };
