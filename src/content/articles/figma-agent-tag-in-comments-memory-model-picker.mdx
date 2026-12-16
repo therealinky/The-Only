@@ -1,0 +1,98 @@
+---
+title: "Figma is rolling out @Figma tagging in comment threads"
+dek: >-
+  Figma's December 15 agent update starts letting you type @Figma in a
+  comment thread to act on the discussion, alongside per-file memory, a model
+  and effort picker, prompt queuing, and glass effects. The comment, memory,
+  and model features arrive gradually through January 2027.
+format: brief
+evidence: announced
+difficulty: quick
+status: published
+reviewedBy: Ana M. Rivas
+example: false
+publishedAt: 2026-12-16
+updatedAt: 2026-12-16
+lastVerified: 2026-12-16
+disciplines:
+  - UI/UX
+art: atthread
+tools:
+  - Figma
+sources:
+  - title: "December updates to the Figma agent (Figma release notes, December 15, 2026)"
+    url: https://www.figma.com/release-notes/
+    accessed: 2026-12-16
+  - title: "9 updates that change how you work with the Figma agent (Figma blog, December 15, 2026)"
+    url: https://www.figma.com/blog/9-figma-agent-updates/
+    accessed: 2026-12-16
+  - title: "Work with the Figma agent in design files (Figma Help Center)"
+    url: https://help.figma.com/hc/en-us/articles/37998629035799
+    accessed: 2026-12-16
+  - title: "How Figma AI credits work (Figma Help Center)"
+    url: https://help.figma.com/hc/en-us/articles/33459875669015-How-Figma-AI-credits-work
+    accessed: 2026-12-16
+beforeYouUse:
+  clientData: >-
+    Not verified: Figma's announcement doesn't say where memory is stored,
+    who on a file can see what the agent remembers, or how to clear it. The
+    comment feature has the agent read whole discussion threads, so check
+    your team's Figma AI settings before using it on a confidential client
+    file.
+  usageRights: >-
+    Not applicable: these features edit designs already in your file. The
+    update doesn't add new image or content generation.
+  disclosure: >-
+    Not verified: none of Figma's announcement or help pages we checked say
+    whether edits the agent makes from a comment are marked as AI-made in the
+    file or its version history. If a client asks how a direction was
+    produced, or your contract covers AI-assisted work, say the agent laid it
+    out from the comment thread.
+  accessibility: >-
+    Not verified: Figma doesn't mention contrast or legibility for the new
+    glass effect. Text over frosted, refracting glass is a classic contrast
+    problem, so check it rather than trusting the agent's result.
+  cost: >-
+    Known: Figma's credits page says the agent's credit use varies, that it
+    can vary by model, and that a higher effort level can use more credits.
+    The blog says tagging the agent in comments is rolling out to
+    Professional, Organization, and Enterprise users. Not verified: how many
+    credits any of the new features use, or whether a comment-triggered task
+    is charged to the person who tagged the agent.
+---
+Most design feedback already lives in comment threads, and most of it sits there until someone reads the whole back-and-forth and makes the change. Figma's December 15 update starts handing that step to the agent: once the feature reaches your account, you type @Figma in the thread, and it reads the discussion and acts on it.
+
+That's the headline, but the update bundles several other changes too. Figma's release note lists eight, and its blog post counts nine.
+
+## What changed
+
+- **@Figma in comments.** Tag the agent in a comment thread and it reads the conversation, asks questions when it needs to, and makes changes. Figma's blog example is a thread debating two directions, where you ask it to try both and it lays them out on the canvas. You can also ask the agent to review a design and leave comments, then reply to one of its comments to have it make that change.
+- **Memory.** The agent carries design preferences, project goals, and decisions across chats in the same file. The blog says memory is limited to a single file for now.
+- **Model and effort controls.** You pick which model the agent uses and how much effort it puts in, to balance quality, speed, and credit use. The blog says you can choose from OpenAI and Anthropic models today.
+- **Prompt queuing.** Add follow-up prompts while the agent is working. They run in order, and you can drag them to reorder.
+- **Glass effects.** Ask the agent to apply glass to interface elements or shapes, then adjust the frosting and how much it refracts the image underneath.
+- **Skill, plugin, and connector search.** Ask the agent to find Community skills, plugins, or connectors for what you're doing.
+- **Importing skills.** Bring skills from other agents into Figma through the Figma MCP server, and keep them private or share them with your team. The blog notes a 65K size limit for skills.
+- **Video.** The blog says the agent can now watch and listen to videos, and that you can embed a video on the canvas, select it, and prompt the agent. That goes further than Figma's December 4 note, which said audio wasn't supported and the agent couldn't view videos placed on the canvas. We covered [the original video attachments](/articles/figma-agent-mp4-video-attachments-visual-reference/) earlier this month.
+
+The blog also counts the agent turning frames into a prototype, which Figma shipped on December 10 and we covered then.
+
+Not everything is live yet. The release note says memory, the model and effort controls, and the agent in comments are rolling out over the coming weeks, and Figma's help center is more specific: those three are rolling out gradually through January 2027. The blog's list of what's still rolling out also includes video attachments and Community search, though Figma's December 14 release note already describes browsing and searching featured connectors in the Community. Everything is in Figma Design, for people with Figma agent access.
+
+## Why it matters for designers
+
+The comment feature changes who can move a design forward. A product manager or reviewer who already leaves comments can now trigger an edit from the thread, not just request one. That's handy for small, clear fixes. It also means changes can land in a file from a conversation, so it's worth agreeing as a team on when tagging the agent is fine and when a designer should make the call.
+
+Memory goes after one of the most tiring parts of working with any AI tool: explaining the same constraints every time you start a chat. If the agent really remembers that a file uses a specific component for every toast, or a limited palette, that's less repetition and fewer results that ignore your system.
+
+The model picker is about cost as much as quality. Figma's own suggestion is a faster model at low effort for chores like bulk renaming, and a more capable one at higher effort for exploring directions. On a plan with a tight credit allowance, that choice now matters.
+
+## What to watch out for
+
+Know what the agent remembers. Figma doesn't explain in its announcement how to see, edit, or clear a file's memory, or who on a shared file it applies to. An old decision the agent still remembers can quietly shape new work long after the team moved on.
+
+A comment thread isn't a spec. Threads are full of half-agreed ideas and jokes, and the agent is reading all of it. Check what it changed against what the team actually decided, especially in files other people are working in.
+
+Watch the glass. It's a popular look, and it's easy to end up with text that's hard to read over a busy image. Check contrast on the real background, not a flat preview.
+
+And treat the rollout dates loosely. The comment, memory, and model features are arriving gradually through January 2027, and Figma's announcements don't list exactly the same features as still rolling out. If you don't see something yet, it's probably not on your account yet.

@@ -167,6 +167,7 @@ export const ART_MOTIFS = [
   'pathtrace',
   'ivyvine',
   'aperture',
+  'atthread',
 ] as const;
 export type ArtMotif = (typeof ART_MOTIFS)[number];
 
@@ -2392,6 +2393,35 @@ const MOTIFS: Record<ArtMotif, Motif> = {
       ],
       tones: blades,
       strokeTone: 0.9,
+    };
+  })(),
+
+  // One comment bubble with its tail at the lower left and a large @ sign
+  // centered inside it: tagging the agent in a comment thread so it acts on
+  // the discussion.
+  atthread: (() => {
+    const cx = 50;
+    const cy = 42;
+    const R = 23;
+    const deg = Math.PI / 180;
+    // The @'s outer stroke starts at the lower right, runs up and over the
+    // top, round the left and bottom, and stops short of where it began.
+    const outer = Array.from({ length: 41 }, (_, k) => {
+      const a = (20 - (300 * k) / 40) * deg;
+      return { x: cx + R * Math.cos(a), y: cy + R * Math.sin(a) };
+    });
+    const start = outer[0];
+    return {
+      fills: [],
+      strokes: [
+        closeLoop(poly([8, 8, 92, 8, 92, 76, 42, 76, 24, 94, 28, 76, 8, 76])),
+        ring(cx - 2, cy, 9),
+        poly([cx + 7, cy - 10, cx + 7, cy + 5]),
+        cubic({ x: cx + 7, y: cy + 5 }, { x: cx + 8, y: cy + 14 }, { x: start.x - 4, y: start.y + 6 }, start),
+        outer,
+      ],
+      tones: [region(circle(cx, cy, R + 2), 0.12)],
+      strokeTone: 1,
     };
   })(),
 };
