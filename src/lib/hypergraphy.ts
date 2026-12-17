@@ -168,6 +168,7 @@ export const ART_MOTIFS = [
   'ivyvine',
   'aperture',
   'atthread',
+  'uncheckai',
 ] as const;
 export type ArtMotif = (typeof ART_MOTIFS)[number];
 
@@ -2424,6 +2425,19 @@ const MOTIFS: Record<ArtMotif, Motif> = {
       strokeTone: 1,
     };
   })(),
+
+  // A preferences row: an empty, unchecked checkbox beside a solid label
+  // line, with a greyed-out AI sparkle above the label: the "Enable
+  // generative AI features" setting switched off.
+  uncheckai: {
+    fills: [
+      outline(box(50, 52, 94, 64), 0.95),
+      outline(star4(72, 24, 17, 4.5), 0.28),
+    ],
+    strokes: [frame(6, 42, 40, 76)],
+    tones: [],
+    strokeTone: 1,
+  },
 };
 
 

@@ -1,0 +1,89 @@
+---
+title: "Photoshop and Lightroom now have a setting that turns off generative AI"
+dek: >-
+  Update to Photoshop 28.1 or Lightroom 10.1 and you can uncheck one box to
+  switch off generative features. Adobe's help pages finally list what goes
+  dark, and the Photoshop list reaches further than Generative Fill.
+format: brief
+evidence: announced
+difficulty: quick
+status: published
+reviewedBy: Ana M. Rivas
+example: false
+publishedAt: 2026-12-17
+updatedAt: 2026-12-17
+lastVerified: 2026-12-17
+disciplines:
+  - Photo & Imaging
+art: uncheckai
+tools:
+  - Adobe Photoshop
+  - Adobe Lightroom
+sources:
+  - title: "Expanding choice, control and transparency over Generative AI across Creative Cloud, by Deepa Subramaniam (Adobe Blog, December 16, 2026)"
+    url: https://blog.adobe.com/en/publish/2026/12/16/expanding-choice-control-transparency-over-generative-ai-across-creative-cloud
+    accessed: 2026-12-17
+  - title: "Turn generative AI features off or on (Adobe Photoshop Help, updated December 16, 2026)"
+    url: https://helpx.adobe.com/photoshop/desktop/generative-ai/turn-generative-ai-features-off-or-on.html
+    accessed: 2026-12-17
+  - title: "Turn generative AI features off or on (Adobe Lightroom Help, updated December 16, 2026)"
+    url: https://helpx.adobe.com/lightroom/desktop/edit-photos/turn-generative-ai-features-off-or-on.html
+    accessed: 2026-12-17
+beforeYouUse:
+  clientData: >-
+    Not verified: neither Adobe's post nor its help pages say whether turning
+    the setting off changes how your files or edits are handled on Adobe's
+    side. Treat it as a switch for which tools you can use, not as a privacy
+    setting.
+  usageRights: >-
+    Known: Adobe's Lightroom help page says photos you edited with
+    generative features before switching off keep those edits, exports still
+    include them, and copying settings from such a photo carries the
+    generative edits to the new one. Not verified: whether the same holds for
+    every Photoshop feature, since Photoshop's page doesn't spell it out.
+  disclosure: >-
+    Known: Adobe says the setting doesn't remove generative AI metadata
+    already in a file or in content you import, and doesn't turn off
+    generative features in third-party plugins. Adobe's post says C2PA
+    metadata, the standard behind Content Credentials, is still attached
+    automatically to content made or changed with its generative tools, to
+    meet AI disclosure laws. Not verified: whether the list of features this setting
+    turns off matches the list of features that add that metadata. Adobe
+    doesn't say they're the same.
+  accessibility: >-
+    Not verified: Adobe doesn't discuss accessibility. Photoshop's list of
+    disabled features includes Markup and the AI Assisted Editor, so if you
+    rely on either, check what changes before you switch off.
+  cost: >-
+    Known: Adobe says you need Photoshop 28.1, Lightroom Classic 16.1, or
+    Lightroom 10.1, and its post doesn't describe any extra charge for the
+    setting. Not verified: whether it behaves the same on every Creative
+    Cloud plan.
+---
+If you've wanted to use Photoshop or Lightroom without generative AI in the way, there's now a setting for it. Adobe announced on December 16 that the latest versions have a single checkbox, Enable Generative AI features, that switches those tools off. It's on by default, so you have to go and find it.
+
+This is the kind of control designers were asking for in the threads we covered in [our November look at the Figma and Adobe forums](/articles/ai-prompts-off-switch-figma-photoshop-forums/). Adobe's own post admits it "addresses only part of what you've asked for."
+
+## What changed
+
+You'll need Photoshop 28.1, Lightroom Classic 16.1, or Lightroom 10.1. Adobe says the setting works in Photoshop on desktop and the web, and in Lightroom on desktop, Classic, and the web. Mobile isn't covered yet.
+
+- **Photoshop:** Open Preferences, go to the Generative AI settings, and uncheck Enable Generative AI features. Check it again to turn them back on. Adobe's help page says the setting is only in "the Photoshop GA desktop app and Photoshop on the web" for now, GA meaning the generally available release, so not the beta. Switched-off tools stay visible but grayed out.
+- **Lightroom (desktop):** Go to Adobe Lightroom > Preferences > General and uncheck the same box, then restart the app. Adobe says the tools then disappear from the app, except Prompt to Edit, which stays grayed out. The Lightroom page also says this setting doesn't carry over to Lightroom on mobile, web, iPad, or Lightroom Classic, so set it in each one where it's offered.
+
+Adobe's post says AI tools that don't generate content, like Select Subject in Photoshop and Masking in Lightroom, keep working. The setting comes to Illustrator and InDesign in January, and to Premiere, After Effects, and other Creative Cloud apps in the spring.
+
+## Why it matters for designers
+
+The most useful part might be the lists. Each help page names the features the setting turns off. In Lightroom, it's what you'd guess: Generative Remove, Generative Expand, Distraction Removal for people, Generative Upscale, Prompt to Edit, Open Eyes, and Generate Video.
+
+Photoshop's list goes further. Alongside Generative Fill, Generative Expand, and Generate Image, it includes Harmonize, Relight, Enhance edge, Rotate Object, the AI Assisted Editor, Markup, AI Denoise, AI Sharpen, and Neural Filters. If you thought of denoising or sharpening as everyday cleanup rather than generative AI, switching off will take those away too. The list also includes the Remove tool, with a note that it can still be used in "Generative AI off" mode, while its Related elements option is listed as off.
+
+That's also relevant to the question raised when [the New York Times told photographers to skip Photoshop 2027](/articles/nyt-photoshop-2027-ai-metadata-photographers-avoid-update/) over AI labels. Adobe's post names photojournalists working to editorial requirements as one reason for the setting. For anyone with a "no generative AI" clause in a contract, a single checkbox is a much simpler way to stay inside it than remembering which tools to avoid.
+
+## What to watch out for
+
+- **It doesn't clean up old files.** Adobe's post and Photoshop help page say switching off doesn't remove generative AI metadata already in a file or in content you import. Separately, Lightroom's help page says earlier generative edits stay in the photo and in its exports.
+- **Plugins aren't covered.** Generative features in third-party plugins keep working.
+- **It's per app, for now.** Lightroom's desktop setting doesn't change Lightroom Classic or the mobile and web apps, and Illustrator and InDesign don't have it until January.
+- **More is promised, not shipped.** Adobe says it's working on finer control over which generative features you keep, more consistent naming, and a version of the setting enterprise admins can manage across apps. None of that has a date yet.
