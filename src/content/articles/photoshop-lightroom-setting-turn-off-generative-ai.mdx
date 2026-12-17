@@ -28,9 +28,6 @@ sources:
   - title: "Turn generative AI features off or on (Adobe Lightroom Help, updated December 16, 2026)"
     url: https://helpx.adobe.com/lightroom/desktop/edit-photos/turn-generative-ai-features-off-or-on.html
     accessed: 2026-12-17
-  - title: "Adobe gives creative pros an 'off switch' for generative AI, by Katy Cowan (Creative Boom, December 16, 2026)"
-    url: https://www.creativeboom.com/news/adobe-gives-creative-pros-an-off-switch-for-generative-ai/
-    accessed: 2026-12-17
 beforeYouUse:
   clientData: >-
     Not verified: neither Adobe's post nor its help pages say whether turning
@@ -46,9 +43,10 @@ beforeYouUse:
   disclosure: >-
     Known: Adobe says the setting doesn't remove generative AI metadata
     already in a file or in content you import, and doesn't turn off
-    generative features in third-party plugins. Adobe's post says Content
-    Credentials are still attached automatically when you do use its
-    generative tools. Not verified: whether the list of features this setting
+    generative features in third-party plugins. Adobe's post says C2PA
+    metadata, the standard behind Content Credentials, is still attached
+    automatically to content made or changed with its generative tools, to
+    meet AI disclosure laws. Not verified: whether the list of features this setting
     turns off matches the list of features that add that metadata. Adobe
     doesn't say they're the same.
   accessibility: >-
@@ -69,7 +67,7 @@ This is the kind of control designers were asking for in the threads we covered 
 
 You'll need Photoshop 28.1, Lightroom Classic 16.1, or Lightroom 10.1. Adobe says the setting works in Photoshop on desktop and the web, and in Lightroom on desktop, Classic, and the web. Mobile isn't covered yet.
 
-- **Photoshop:** Open Preferences, go to the Generative AI settings, and uncheck Enable Generative AI features. Check it again to turn them back on. Adobe's help page says the setting is only in the regular release of Photoshop for now, not the beta. Switched-off tools stay visible but grayed out.
+- **Photoshop:** Open Preferences, go to the Generative AI settings, and uncheck Enable Generative AI features. Check it again to turn them back on. Adobe's help page says the setting is only in "the Photoshop GA desktop app and Photoshop on the web" for now, GA meaning the generally available release, so not the beta. Switched-off tools stay visible but grayed out.
 - **Lightroom (desktop):** Go to Adobe Lightroom > Preferences > General and uncheck the same box, then restart the app. Adobe says the tools then disappear from the app, except Prompt to Edit, which stays grayed out. The Lightroom page also says this setting doesn't carry over to Lightroom on mobile, web, iPad, or Lightroom Classic, so set it in each one where it's offered.
 
 Adobe's post says AI tools that don't generate content, like Select Subject in Photoshop and Masking in Lightroom, keep working. The setting comes to Illustrator and InDesign in January, and to Premiere, After Effects, and other Creative Cloud apps in the spring.
@@ -84,7 +82,7 @@ That's also relevant to the question raised when [the New York Times told photog
 
 ## What to watch out for
 
-- **It doesn't clean up old files.** Adobe says switching off doesn't remove generative AI metadata already in a file or in content you import. In Lightroom, earlier generative edits stay in the photo and in its exports.
+- **It doesn't clean up old files.** Adobe's post and Photoshop help page say switching off doesn't remove generative AI metadata already in a file or in content you import. Separately, Lightroom's help page says earlier generative edits stay in the photo and in its exports.
 - **Plugins aren't covered.** Generative features in third-party plugins keep working.
 - **It's per app, for now.** Lightroom's desktop setting doesn't change Lightroom Classic or the mobile and web apps, and Illustrator and InDesign don't have it until January.
 - **More is promised, not shipped.** Adobe says it's working on finer control over which generative features you keep, more consistent naming, and a version of the setting enterprise admins can manage across apps. None of that has a date yet.
