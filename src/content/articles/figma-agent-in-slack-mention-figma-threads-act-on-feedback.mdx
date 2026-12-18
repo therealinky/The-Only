@@ -1,0 +1,96 @@
+---
+title: "You can now @Figma in Slack to act on a thread's feedback"
+dek: >-
+  Since December 16, mentioning @Figma in a Slack channel or thread can apply
+  feedback to a linked file, build a prototype, or turn the conversation into
+  a FigJam board. A Slack admin has to install or re-approve the Figma app
+  first, and every request uses Figma AI credits.
+format: brief
+evidence: announced
+difficulty: quick
+status: draft
+example: false
+publishedAt: 2026-12-18
+updatedAt: 2026-12-18
+lastVerified: 2026-12-18
+disciplines:
+  - UI/UX
+art: chattocanvas
+tools:
+  - Figma
+  - FigJam
+  - Slack
+sources:
+  - title: "Figma's agent is now in Slack (Figma release notes, December 16, 2026)"
+    url: https://www.figma.com/release-notes/
+    accessed: 2026-12-18
+  - title: "Work with the Figma agent in Slack (Figma Help Center)"
+    url: https://help.figma.com/hc/en-us/articles/41842203241623
+    accessed: 2026-12-18
+  - title: "Add the Figma app to Slack (Figma Help Center)"
+    url: https://help.figma.com/hc/en-us/articles/45482664579095
+    accessed: 2026-12-18
+beforeYouUse:
+  clientData: >-
+    Known: Figma's help center says the agent can only read messages in
+    channels, or direct messages with several people, where the Figma app has
+    been added, and that it doesn't join channels on its own or search
+    conversations it isn't in. It also says each Slack request creates an
+    agent chat thread in the Figma file that anyone with access to the file
+    can see. Not verified: how long Figma keeps the Slack messages it reads.
+    If client work is discussed in a channel with the app, assume the thread
+    can end up visible in the file.
+  usageRights: >-
+    Not verified: the agent can search the web for images, and Figma's Slack
+    help pages don't say what license or source those images come with. Check
+    any image it pulls in before it goes into client work.
+  disclosure: >-
+    Not verified: Figma's help pages say the app replies under its own
+    identity in Slack and logs a chat thread in the file, but don't say
+    whether edits it makes are marked as AI-made in version history. If your
+    contract covers AI-assisted work, keep that file chat thread as your
+    record.
+  accessibility: >-
+    Not applicable: this is a new place to ask the agent for work, not a new
+    kind of output. Anything it builds from Slack still needs the same
+    contrast and accessibility checks as work done in the file.
+  cost: >-
+    Known: Figma says agent interactions in Slack use Figma AI credits, and
+    the agent only works on plans where AI is enabled and you have credits
+    left. The help center lists the Starter, Professional, Education,
+    Organization, and Enterprise plans. Not verified: how many credits a
+    typical Slack request uses.
+---
+A lot of design feedback never makes it into the file. It lives in a Slack thread, gets half-agreed, and waits for someone to go do it. Figma's December 16 release moves the agent into that conversation: mention @Figma in a channel or thread, and it can act on what the team said.
+
+## What changed
+
+Figma's release note lists four kinds of request you can make from Slack: apply feedback to a linked design file, build an interactive prototype from an idea being discussed, summarize the conversation into a FigJam board with the decisions and next steps, and find Figma files and components to share. The agent posts updates in the thread as it works and shares links so the team can review the result together.
+
+The help center fills in more detail:
+
+- **Where it works.** Public and private channels, and direct messages with more than one person, as long as the Figma app has been added. It doesn't work in a direct message to yourself.
+- **What it can make.** It can create or edit work in Figma Design, FigJam, Slides, and Specs. It can create a new Make file but can't read or edit an existing one.
+- **What it can use.** The thread itself, supported attachments, your Figma files, components, and comments, plus web searches for information or images. It can use an existing file as a reference but can't copy a whole file exactly.
+- **What it can't do from Slack.** Connectors, custom skills, generative plugins, shaders, and file exports aren't available there.
+- **Your permissions still apply.** Your Figma seat and file access decide what it can do. Editing an existing file needs edit access to that file, and with a View seat it can still create a file in your drafts.
+
+Setup takes two steps. A Slack workspace owner or admin installs the Figma app, or upgrades it and approves its new permissions if it's already there for notifications. Then each person connects their own Figma account. Figma's two help pages disagree on the cutoff for existing installs (one says apps added before December 2026, the other before November 2026), so if your workspace already had the Figma app, expect to need an admin before anyone can use the agent.
+
+## Why it matters for designers
+
+This changes who starts design work. Anyone in the thread with a connected Figma account and the right access can ask for a change, not just describe one. A product manager can ask for a prototype of the idea everyone's discussing, or a lead can turn a long feedback thread into a FigJam board before the next critique.
+
+The FigJam summary may be the most immediately useful part. Turning a messy thread into a board of decisions and open questions is tedious, and it's work where you can easily check the result against the thread it came from.
+
+It also gives design teams a way to answer requests without switching tools. If your company runs on Slack and Figma, a small, clear change can go from request to linked result in the same thread.
+
+## What to watch out for
+
+A Slack thread isn't a brief. Threads mix decisions with jokes, maybes, and ideas that got shot down three messages later, and the agent is reading all of it. Check what it changed against what was actually decided, and review the link before anyone treats it as done.
+
+Agree on ground rules first. If anyone with edit access can trigger edits from chat, decide as a team which files the agent may change from Slack and which need a designer to make the call, especially shared library and production files.
+
+Think about who can see what. Replies in a thread are visible to everyone who can read it, and Figma notes that sharing search results doesn't change file permissions but can reveal file names and links. Each Slack request also leaves a chat thread in the Figma file for anyone with file access to read.
+
+And watch credits. Every request draws on Figma AI credits, and it's easy for a busy channel to spend them on quick asks. You can change which plan's credits the agent uses with Figma's settings command in Slack, and you can stop a running request from the thread.
