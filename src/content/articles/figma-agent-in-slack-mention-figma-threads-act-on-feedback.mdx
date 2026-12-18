@@ -3,8 +3,9 @@ title: "You can now @Figma in Slack to act on a thread's feedback"
 dek: >-
   Since December 16, mentioning @Figma in a Slack channel or thread can apply
   feedback to a linked file, build a prototype, or turn the conversation into
-  a FigJam board. A Slack admin has to install or re-approve the Figma app
-  first, and every request uses Figma AI credits.
+  a FigJam board. The Figma app has to be in the channel, older installs
+  need a workspace owner to re-approve it, and every request uses Figma AI
+  credits.
 format: brief
 evidence: announced
 difficulty: quick
@@ -71,11 +72,11 @@ The help center fills in more detail:
 
 - **Where it works.** Public and private channels, and direct messages with more than one person, as long as the Figma app has been added. It doesn't work in a direct message to yourself.
 - **What it can make.** It can create or edit work in Figma Design, FigJam, Slides, and Specs. It can create a new Make file but can't read or edit an existing one.
-- **What it can use.** The thread itself, supported attachments, your Figma files, components, and comments, plus web searches for information or images. It can use an existing file as a reference but can't copy a whole file exactly.
+- **What it can use.** The thread itself, supported attachments, Figma files, components, and comments you've seen, plus web searches for information or images. It can use an existing file as a reference but can't copy a whole file exactly.
 - **What it can't do from Slack.** Connectors, custom skills, generative plugins, shaders, and file exports aren't available there.
 - **Your permissions still apply.** Your Figma seat and file access decide what it can do. Editing an existing file needs edit access to that file, and with a View seat it can still create a file in your drafts.
 
-Setup takes two steps. A Slack workspace owner or admin installs the Figma app, or upgrades it and approves its new permissions if it's already there for notifications. Then each person connects their own Figma account. Figma's two help pages disagree on the cutoff for existing installs (one says apps added before December 2026, the other before November 2026), so if your workspace already had the Figma app, expect to need an admin before anyone can use the agent.
+Setup takes two steps. First, the Figma app has to be in your Slack workspace. Figma's release note says to ask your workspace admin to install it, and its help center says you only need a workspace owner or admin to add it if your workspace restricts app installs. If the app was already there for notifications, a workspace owner has to approve its new permissions and re-authorize it. Then each person connects their own Figma account. Figma's two help pages disagree on which older installs need that re-approval (one says apps added before December 2026, the other before November 2026), so if your workspace already had the Figma app, expect to need a workspace owner before anyone can use the agent.
 
 ## Why it matters for designers
 

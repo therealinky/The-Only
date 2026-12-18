@@ -2440,29 +2440,26 @@ const MOTIFS: Record<ArtMotif, Motif> = {
     strokeTone: 1,
   },
 
-  // A chat channel on the left (three messages, each an avatar square beside
-  // a faint text bar) with a curved arrow from the conversation into a design
-  // frame on the right: a team chat thread handed to the agent, which acts on
-  // it in a file.
-  chattocanvas: {
-    fills: [
-      outline(box(4, 8, 14, 18), 0.95),
-      outline(box(20, 10, 44, 16), 0.28),
-      outline(box(4, 28, 14, 38), 0.95),
-      outline(box(20, 30, 40, 36), 0.28),
-      outline(box(4, 48, 14, 58), 0.95),
-      outline(box(20, 50, 46, 56), 0.28),
-      outline(box(68, 22, 88, 46), 0.95),
-      outline(box(68, 56, 88, 70), 0.28),
-    ],
-    strokes: [
-      frame(60, 12, 96, 80),
-      cubic({ x: 12, y: 68 }, { x: 12, y: 94 }, { x: 44, y: 96 }, { x: 50, y: 64 }),
-      poly([42, 70, 50, 62, 54, 72]),
-    ],
-    tones: [],
-    strokeTone: 1,
-  },
+  // Three chat bubbles stacked on the left, a straight arrow, and an open
+  // design frame on the right with one solid shape inside: a team chat
+  // thread handed to the agent, which acts on it in a file.
+  chattocanvas: (() => {
+    const bubble = (y: number) =>
+      closeLoop(poly([4, y, 36, y, 36, y + 14, 14, y + 14, 8, y + 20, 9, y + 14, 4, y + 14]));
+    return {
+      fills: [outline(box(72, 32, 88, 56), 0.95)],
+      strokes: [
+        bubble(8),
+        bubble(36),
+        bubble(64),
+        poly([44, 46, 58, 46]),
+        poly([53, 41, 58, 46, 53, 51]),
+        frame(64, 16, 96, 72),
+      ],
+      tones: [],
+      strokeTone: 1,
+    };
+  })(),
 };
 
 
