@@ -169,6 +169,7 @@ export const ART_MOTIFS = [
   'aperture',
   'atthread',
   'uncheckai',
+  'chattocanvas',
 ] as const;
 export type ArtMotif = (typeof ART_MOTIFS)[number];
 
@@ -2438,6 +2439,27 @@ const MOTIFS: Record<ArtMotif, Motif> = {
     tones: [],
     strokeTone: 1,
   },
+
+  // Three chat bubbles stacked on the left, a straight arrow, and an open
+  // design frame on the right with one solid shape inside: a team chat
+  // thread handed to the agent, which acts on it in a file.
+  chattocanvas: (() => {
+    const bubble = (y: number) =>
+      closeLoop(poly([4, y, 36, y, 36, y + 14, 14, y + 14, 8, y + 20, 9, y + 14, 4, y + 14]));
+    return {
+      fills: [outline(box(72, 32, 88, 56), 0.95)],
+      strokes: [
+        bubble(8),
+        bubble(36),
+        bubble(64),
+        poly([44, 46, 58, 46]),
+        poly([53, 41, 58, 46, 53, 51]),
+        frame(64, 16, 96, 72),
+      ],
+      tones: [],
+      strokeTone: 1,
+    };
+  })(),
 };
 
 
