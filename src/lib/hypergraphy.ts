@@ -170,6 +170,7 @@ export const ART_MOTIFS = [
   'atthread',
   'uncheckai',
   'chattocanvas',
+  'shotsearch',
 ] as const;
 export type ArtMotif = (typeof ART_MOTIFS)[number];
 
@@ -2460,6 +2461,28 @@ const MOTIFS: Record<ArtMotif, Motif> = {
       strokeTone: 1,
     };
   })(),
+
+  // A search bar with a magnifying glass above a grid of six video
+  // thumbnails: five drawn as empty outlines and one shaded solid as the
+  // match. Premiere's Search panel finding a shot by describing it.
+  shotsearch: {
+    fills: [outline(box(38, 38, 62, 60), 0.95)],
+    strokes: [
+      frame(6, 6, 94, 26),
+      ring(17, 16, 6),
+      poly([21, 20, 27, 26]),
+      poly([34, 16, 74, 16]),
+      ...[
+        [6, 38],
+        [70, 38],
+        [6, 70],
+        [38, 70],
+        [70, 70],
+      ].map(([x, y]) => frame(x, y, x + 24, y + 22)),
+    ],
+    tones: [],
+    strokeTone: 1,
+  },
 };
 
 
