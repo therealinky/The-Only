@@ -2,8 +2,8 @@
 title: "Finding the shot you need with Premiere's Search panel, by describing it"
 dek: >-
   Adobe Premiere Pro can now search your footage by what's in it, not what
-  the files are called. Pulling together Adobe's help pages with two
-  independent guides and a long community thread, here's how to set it up,
+  the files are called. Pulling together Adobe's help pages with two outside
+  guides and a long community thread, here's how to set it up,
   how to phrase searches it understands, and where it still comes up empty.
 format: workflow
 evidence: researched
@@ -40,8 +40,8 @@ sources:
 summary:
   whatChanged: >-
     Not a new release. A synthesis of Adobe's current help pages on media
-    intelligence and the Search panel, two independent guides from 2025, and
-    an Adobe Community thread, plus general Premiere technique.
+    intelligence and the Search panel, two outside guides from 2025, and an
+    Adobe Community thread, plus general Premiere technique.
   whyItMatters: >-
     Most of the time lost in an edit goes to finding things: the one wide
     shot with good light, the take where someone said the right line. Search
@@ -76,17 +76,17 @@ beforeYouUse:
     or whether it touches generative credits, though Adobe says it isn't
     generative and runs on your own machine.
 ---
-Premiere Pro's Search panel lets you find footage by describing what's in it, like "two people walking on a beach at sunset", instead of relying on file names or bins you labeled months ago. Adobe calls the analysis behind it media intelligence. It also searches transcripts, sounds, metadata, and markers from the same box. This workflow pulls together Adobe's current help pages, two independent guides from 2025, and an Adobe Community thread where editors and Adobe staff traded notes on what works. It's synthesized from published sources plus general Premiere technique, not something we've tested end to end, and Adobe has added to the panel since the older guides were written, so trust what's on your screen.
+Premiere Pro's Search panel lets you find footage by describing what's in it, like "two people walking on a beach at sunset", instead of relying on file names or bins you labeled months ago. Adobe calls the analysis behind it media intelligence. It also searches transcripts, sounds, metadata, and markers from the same box. This workflow pulls together Adobe's current help pages, two outside guides from 2025 (one from a tips series Adobe sponsors), and an Adobe Community thread where editors and Adobe staff traded notes on what works. It's synthesized from published sources plus general Premiere technique, not something we've tested end to end, and Adobe has added to the panel since the older guides were written, so trust what's on your screen.
 
 1. **Decide what gets analyzed before you import.** Analysis is controlled in the Media Analysis & Transcription preferences, by a setting Adobe's FAQ names "Analyze all imported media to visually search your projects." When it's on, every clip with video gets analyzed as it comes in. If you only want some media searchable, the FAQ's approach is to import those clips with the setting on, then switch it off and import the rest. One guide's warning is worth repeating here: once it's on, everything you bring in gets analyzed, so turn it on deliberately.
 
 2. **If you share media with a team, write sidecar files.** In the same preferences, the FAQ describes an option called "Cache analysis results for re-use" that you can set to save the analysis next to the media as a sidecar file. Each video file then gets a .prmi file beside it, and when someone else imports that media, Premiere picks up the sidecar and skips analysis. Adobe's FAQ says to change this before you import any media.
 
-3. **Import, then start working while it runs.** Analysis runs in the background, and you can follow it in the Progress panel in the upper-right corner of the main window. Adobe says you can keep working normally and Premiere puts playback ahead of analysis. Adobe's FAQ says that on most modern computers made for video editing, hours of footage are analyzed in minutes, though it depends on your machine and the footage. One guide notes you can start searching before the whole analysis finishes, so you don't have to wait to try it.
+3. **Import, then start working while it runs.** Analysis runs in the background, and you can follow it in the Progress panel in the upper-right corner of the main window. Adobe says you can keep working normally and Premiere puts playback ahead of analysis. Adobe's FAQ says that on most modern computers made for video editing, hours of footage are analyzed in minutes, though it depends on your machine and the footage. One guide notes you can start searching before the whole analysis finishes, though Adobe's own steps say to let it finish, and its FAQ says only clips that have been analyzed show up in visual results.
 
 4. **Set your scope before you search.** Open the panel with the magnifying glass in the upper-right corner. One guide points out that this isn't the same as the older Find command. Two scope settings matter. First, the panel searches every open project, so close the ones you don't want in the results. Second, you can search all imported clips (Source), only what's in your sequences (Sequence), or both. Searching Source while you're hunting for new material keeps clips you've already cut from cluttering things up.
 
-5. **Write searches like you're describing the shot to someone who hasn't seen it.** This is the part the sources agree on most strongly, and the part that trips people up. Visual search doesn't match tags; Adobe's FAQ explains that it maps your footage and your words into the same semantic space and returns the closest matches. So single words do poorly, and longer descriptions do better. Instead of "bike," try something like "low angle of a red bicycle leaning on a brick wall in late afternoon light." Adobe suggests including lighting and camera angle, and trying different phrasings if the first one misses. In the community thread, Adobe staff also suggested dropping filler like "a frame where," which can confuse it, and describing what's visible rather than naming a shot type in one word.
+5. **Write searches like you're describing the shot to someone who hasn't seen it.** This is the part the sources agree on most strongly, and the part that trips people up. Visual search doesn't match tags; Adobe's FAQ explains that it maps your footage and your words into the same semantic space and returns the closest matches. So single words do poorly, and longer descriptions do better. Instead of "bike," try something like "low angle of a red bicycle leaning on a brick wall in late afternoon light." Adobe suggests including lighting and camera angle, and trying different phrasings if the first one misses. In the community thread, an Adobe employee suggested describing what you see instead of naming a shot type in one word, like "person speaking into the camera" instead of "interview," and a longtime community expert added that filler like "frame where" can confuse it.
 
 6. **Pick the right kind of result for the job.** The panel shows Visuals, Audio, Text, and Metadata results together, and a dropdown narrows it to one. They behave differently. Visual search is the natural-language part. Text and metadata searches use exact matches, and there's no Boolean syntax, so for a line of dialogue, search the exact words someone said; transcript results only cover clips that have been transcribed. Audio search looks for sounds you describe. Adobe's FAQ still describes media intelligence as visuals only, but a separate help page updated the day before covers searching for sounds, so check what your version offers. One guide recommends switching the dropdown to Visuals when you're looking for imagery, so speech matches don't crowd the list.
 
@@ -102,7 +102,7 @@ Premiere Pro's Search panel lets you find footage by describing what's in it, li
 
 A lot of motion and video work starts with somebody else's footage: a client's shoot, a stock library, or a folder of files named only by camera numbers. Finding the right shot is often slower than cutting it. Being able to type what you remember seeing and land on the right few seconds is a real change to that part of the job, and it's the kind of AI that helps without making anything for you.
 
-The sources differ mostly in where they put the emphasis. Adobe's pages are thorough on settings, privacy, and limits. The independent guides are both upbeat about speed and accuracy, and the more useful details in them are practical: closing projects to control scope, and searching inside stringouts. The community thread is where the friction shows. Single-word searches disappoint, results can be broad, and people want features the panel doesn't have yet, like searching a single bin or a whole footage library on a shared drive. Adobe staff in that thread said search currently covers clips in open projects only.
+The sources differ mostly in where they put the emphasis. Adobe's pages are thorough on settings, privacy, and limits. The outside guides are both upbeat about speed and accuracy, and the more useful details in them are practical: closing projects to control scope, and searching inside stringouts. The community thread is where the friction shows. Single-word searches disappoint, results can be broad, and people want features the panel doesn't have yet, like searching a single bin or a whole footage library on a shared drive. Adobe staff in that thread said search currently covers clips in open projects only.
 
 If you're wary of AI in your edit, this is one of the more contained uses. Adobe says it's not generative, it runs on your own machine, and the worst it can do is miss a shot or show you the wrong one.
 
@@ -116,4 +116,4 @@ It won't find people by name or read on-screen text, and it's weaker on small or
 
 The index and sidecar files describe your footage. They stay on your machine, but if you share a project or media drive, they go along with it.
 
-The independent guides date from 2025, and Adobe's current help pages cover features neither of them mentions, like advanced filters and marker search. Adobe's own FAQ hasn't fully caught up either, since it still calls the feature visuals only. If a step doesn't match your version, go with what you see in the app.
+The outside guides date from 2025, and Adobe's current help pages cover features neither of them mentions, like advanced filters and marker search. Adobe's own FAQ hasn't fully caught up either, since it still calls the feature visuals only. If a step doesn't match your version, go with what you see in the app.

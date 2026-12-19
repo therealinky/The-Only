@@ -2463,20 +2463,23 @@ const MOTIFS: Record<ArtMotif, Motif> = {
   })(),
 
   // A search bar with a magnifying glass above a grid of six video
-  // thumbnails, one shaded solid as the match: Premiere's Search panel
-  // finding a shot by describing it.
+  // thumbnails: five drawn as empty outlines and one shaded solid as the
+  // match. Premiere's Search panel finding a shot by describing it.
   shotsearch: {
-    fills: [
-      outline(box(38, 38, 62, 60), 0.95),
+    fills: [outline(box(38, 38, 62, 60), 0.95)],
+    strokes: [
+      frame(6, 6, 94, 26),
+      ring(17, 16, 6),
+      poly([21, 20, 27, 26]),
+      poly([34, 16, 74, 16]),
       ...[
         [6, 38],
         [70, 38],
         [6, 70],
         [38, 70],
         [70, 70],
-      ].map(([x, y]) => outline(box(x, y, x + 24, y + 22), 0.28)),
+      ].map(([x, y]) => frame(x, y, x + 24, y + 22)),
     ],
-    strokes: [frame(6, 6, 94, 24), ring(17, 14, 4), poly([20, 17, 24, 21]), poly([32, 15, 70, 15])],
     tones: [],
     strokeTone: 1,
   },
