@@ -42,7 +42,8 @@ beforeYouUse:
     Not applicable: this is a generation feature for making assets, and
     neither source covers accessibility of the tool itself.
   cost: >-
-    Known: the changelog lists it under Paid Plans, and the help article
+    Known: the changelog lists it under Paid Plans, and lists the earlier 3D
+    generation in Tool mode, from October 28, under Pro+ Plans. The help article
     gives credit ranges for 3D models made in Tool mode, from 10 to 50
     credits for Tripo H3.1 up to 17 to 262 credits for Runway's default
     3D model, depending on settings. Not verified: what a model costs when
@@ -52,7 +53,7 @@ Runway added 3D modeling to Runway Agent, its creative agent, on December 15, 20
 
 ## What changed
 
-Runway already had 3D generation in Tool mode, its more hands-on, pick-a-model interface. What's new is that the agent can now do it for you as part of a larger job. Runway's changelog calls the model reusable, with its generated sides feeding new generations as references, so the same object can anchor a whole series of images instead of each one starting from a flat photo. It also says you can download the model for games, 3D printing, and other 3D tools.
+Runway already had 3D generation in Tool mode, its more hands-on, pick-a-model interface, since October 28, and on November 18 it added 3D generation to its MCP server, so you could make models from inside ChatGPT or Claude. Both of those are listed for Pro+ plans. What's new is that the agent can now do it for you as part of a larger job. Runway's changelog calls the model reusable, with its generated sides feeding new generations as references, so the same object can anchor a whole series of images instead of each one starting from a flat photo. It also says you can download the model for games, 3D printing, and other 3D tools.
 
 Runway's help article on 3D models fills in how the underlying feature works. Models come out as .glb files. You can generate from photos or a prompt with one of several models (Runway's default model, two Tripo versions, and Hunyuan 3D 3.1 Pro), with settings for geometry detail, textures, PBR materials, and polygon count. You can also upload a .glb you already have, as long as it's a single file with embedded textures and isn't rigged or animated. Once a model is in your assets, you can turn it to an exact angle and capture that view as a reference image. In Workflows, a 3D Turnaround node renders a model into seven standard views.
 
@@ -60,11 +61,11 @@ Runway's help article on 3D models fills in how the underlying feature works. Mo
 
 The hard part of AI product imagery has always been consistency: the bottle's label drifts, the proportions shift, the logo comes out slightly wrong from one shot to the next. Starting every generation from the same model is a sturdier fix than piling on reference photos and hoping. Runway's help article suggests exactly this for campaigns, saving the model and a few captured views and reusing them in every session.
 
-For 3D artists, the download is the interesting part. A quick .glb from a sketch won't replace modeling a hero asset, but as a blockout, a stand-in for previz, or a starting mesh to retopologize, it could save time. The help article shows a triangle count for each model, which helps you judge whether it's usable before you export.
+For 3D artists, the download is the interesting part. A quick .glb from a sketch won't replace modeling a hero asset, but as a blockout, a stand-in for previz, or a starting mesh to clean up and retopologize, it could save time. Our [Blender cleanup workflow](/articles/ai-generated-3d-model-cleanup-blender/) covers that part. The help article shows a triangle count for each model, which helps you judge whether it's usable before you export.
 
 ## What to watch out for
 
-Runway's own documentation doesn't agree with itself yet. The help article's FAQ still says Agent doesn't support 3D models and points you to Tool mode or the Workflow Editor instead, even though the same article mentions a 3D view in the Agent canvas and the changelog announces the feature. If Agent doesn't offer it on your account yet, Tool mode is the documented route.
+Runway's own documentation doesn't agree with itself yet. The help article's FAQ still says Agent doesn't support 3D models and points you to Tool mode or the Workflow Editor instead, even though the same article mentions a 3D view in the Agent canvas and the changelog announces the feature. If Agent doesn't offer it on your account yet, Tool mode is the documented route, though Runway's changelog lists Tool mode 3D for Pro+ plans while the Agent feature is listed for paid plans in general, so check which one your plan includes.
 
 Photo input is picky. The help article says to shoot the object from several sides with nothing else in frame, because a hand holding it or another item next to it can end up built into the mesh. It also notes that a captured view carries the object's shape, proportions, and angle but not its lighting, so you'll need to describe the lighting in your prompt or the result can look like a plain render.
 
