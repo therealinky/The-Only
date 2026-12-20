@@ -82,6 +82,7 @@ export const ART_MOTIFS = [
   'pilcrow',
   'plan',
   'plug',
+  'productbox',
   'ratios',
   'reel',
   'relight',
@@ -560,6 +561,25 @@ const MOTIFS: Record<ArtMotif, Motif> = {
   },
   // A cut-out figure standing on a ground line under a sun, casting a
   // shadow away from the light: a subject blended into a new scene.
+  // A shaded product box with a solid label band on its front face, framed
+  // by four viewfinder corner marks: one 3D product model shot from any angle.
+  productbox: {
+    fills: [outline(poly([54, 53, 70, 44, 70, 54, 54, 63]), 0.95)],
+    strokes: [
+      poly([50, 22, 74, 35, 74, 63, 50, 76, 26, 63, 26, 35, 50, 22]),
+      poly([26, 35, 50, 48, 74, 35]),
+      poly([50, 48, 50, 76]),
+      poly([8, 24, 8, 8, 24, 8]),
+      poly([76, 8, 92, 8, 92, 24]),
+      poly([8, 76, 8, 92, 24, 92]),
+      poly([76, 92, 92, 92, 92, 76]),
+    ],
+    tones: [
+      region(poly([50, 22, 74, 35, 50, 48, 26, 35]), 0.28),
+      region(poly([26, 35, 50, 48, 50, 76, 26, 63]), 0.95),
+      region(poly([50, 48, 74, 35, 74, 63, 50, 76]), 0.22),
+    ],
+  },
   cutout: {
     fills: [outline(circle(40, 26, 9), 0.5), outline(poly([30, 44, 50, 44, 56, 80, 24, 80]), 0.5), outline(circle(82, 18, 9), 0.2)],
     strokes: [poly([4, 80, 96, 80])],
