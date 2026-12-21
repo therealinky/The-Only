@@ -172,6 +172,7 @@ export const ART_MOTIFS = [
   'uncheckai',
   'chattocanvas',
   'shotsearch',
+  'flask',
 ] as const;
 export type ArtMotif = (typeof ART_MOTIFS)[number];
 
@@ -2499,6 +2500,21 @@ const MOTIFS: Record<ArtMotif, Motif> = {
         [38, 70],
         [70, 70],
       ].map(([x, y]) => frame(x, y, x + 24, y + 22)),
+    ],
+    tones: [],
+    strokeTone: 1,
+  },
+
+  // A lab flask drawn in outline with a rim at its neck, its lower half
+  // filled solid with liquid and two small bubbles rising above it:
+  // Adobe Labs, Firefly's corner for experimental, beta tools.
+  flask: {
+    fills: [outline(poly([29, 62, 71, 62, 86, 90, 14, 90]), 0.95)],
+    strokes: [
+      closeLoop(poly([42, 12, 42, 38, 14, 90, 86, 90, 58, 38, 58, 12])),
+      poly([34, 12, 66, 12]),
+      ring(45, 51, 4.5),
+      ring(56, 40, 2.5),
     ],
     tones: [],
     strokeTone: 1,
