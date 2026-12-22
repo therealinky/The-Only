@@ -173,6 +173,8 @@ export const ART_MOTIFS = [
   'chattocanvas',
   'shotsearch',
   'flask',
+  'sitebackup',
+  'mocapwalk',
 ] as const;
 export type ArtMotif = (typeof ART_MOTIFS)[number];
 
@@ -2505,6 +2507,58 @@ const MOTIFS: Record<ArtMotif, Motif> = {
     strokeTone: 1,
   },
 
+// A browser window with a solid title bar and, on its page, a thick
+  // counterclockwise arrow circling back on itself around a center dot:
+  // rolling a website back to an earlier backup.
+  sitebackup: {
+    fills: [
+      outline(box(6, 12, 94, 26), 0.95),
+      outline(wedge(50, 59, 15, 22, -Math.PI * 0.72, Math.PI * 0.95, 28), 0.95),
+      outline(poly([24, 49, 45, 49, 34, 32]), 0.95),
+      outline(circle(50, 59, 5), 0.95),
+    ],
+    strokes: [frame(6, 12, 94, 90)],
+    tones: [],
+    strokeTone: 1,
+  },
+  // A walking figure built from thick limbs with round joint markers, both
+  // feet meeting a floor line: motion captured from video onto a skeleton.
+  mocapwalk: {
+    fills: [
+      outline(circle(53, 14, 8), 0.95),
+      ...[
+        [51, 30, 48, 54],
+        [51, 31, 35, 40],
+        [35, 40, 28, 53],
+        [51, 31, 66, 42],
+        [66, 42, 78, 36],
+        [48, 54, 63, 68],
+        [63, 68, 69, 88],
+        [48, 54, 41, 71],
+        [41, 71, 24, 84],
+      ].map(([x1, y1, x2, y2]) => {
+        const length = Math.hypot(x2 - x1, y2 - y1);
+        const nx = (-(y2 - y1) / length) * 2.2;
+        const ny = ((x2 - x1) / length) * 2.2;
+        return outline(poly([x1 + nx, y1 + ny, x2 + nx, y2 + ny, x2 - nx, y2 - ny, x1 - nx, y1 - ny]), 0.6);
+      }),
+      ...[
+        [51, 30],
+        [35, 40],
+        [28, 53],
+        [66, 42],
+        [78, 36],
+        [48, 54],
+        [63, 68],
+        [69, 88],
+        [41, 71],
+        [24, 84],
+      ].map(([x, y]) => outline(circle(x, y, 4), 0.95)),
+    ],
+    strokes: [poly([8, 95, 92, 95])],
+    tones: [],
+    strokeTone: 1,
+  },
   // A lab flask drawn in outline with a rim at its neck, its lower half
   // filled solid with liquid and two small bubbles rising above it:
   // Adobe Labs, Firefly's corner for experimental, beta tools.

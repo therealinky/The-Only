@@ -1,0 +1,135 @@
+---
+title: "Turning a phone video into character animation in Blender, without the sliding feet"
+dek: >-
+  AI motion capture can pull a performance out of ordinary video, but the raw
+  result often jitters and skates across the floor. Here's a cleanup order
+  that covers the filming, the export settings, and the fixes in Blender.
+format: workflow
+evidence: researched
+difficulty: involved
+status: draft
+example: false
+publishedAt: 2026-12-22
+updatedAt: 2026-12-22
+lastVerified: 2026-12-22
+disciplines:
+  - 3D
+  - Motion & Video
+art: mocapwalk
+tools:
+  - Blender
+  - Rokoko Vision
+  - DeepMotion Animate 3D
+sources:
+  - title: "Best Practices for Video Capture - Rokoko Vision 3.0 (Rokoko Support)"
+    url: https://support.rokoko.com/hc/en-us/articles/48823622640785-Best-Practices-for-Video-Capture-Rokoko-Vision-3-0
+    accessed: 2026-12-22
+  - title: "Rokoko Vision: AI motion capture from video, start for free (Rokoko)"
+    url: https://www.rokoko.com/products/vision
+    accessed: 2026-12-22
+  - title: "Capture Guidelines - Quick Guide (DeepMotion)"
+    url: https://deepmotion.com/article/capture-guidelines-quick-guide
+    accessed: 2026-12-22
+  - title: "Foot Locking (DeepMotion)"
+    url: https://deepmotion.com/article/foot-locking
+    accessed: 2026-12-22
+  - title: "Motion Smoothing (DeepMotion)"
+    url: https://deepmotion.com/article/motion-smoothing
+    accessed: 2026-12-22
+  - title: "How to Fix Foot Sliding in Mocap: AI vs Manual Cleanup (2026) (QuickMagic, October 16, 2026)"
+    url: https://www.quickmagic.ai/Learning/motion-cleanup/How-to-Fix-Foot-Sliding-in-Mocap-AI-vs-Manual-Cleanup-2026
+    accessed: 2026-12-22
+  - title: "How To Do Motion Capture In Blender: Quick Guide, by Vasilis Koutlis (RebusFarm, September 23, 2025)"
+    url: https://rebusfarm.net/blog/how-to-do-motion-capture-in-blender-quick-guide
+    accessed: 2026-12-22
+  - title: "Getting AI Mocap Ready for Production with Reallusion's iClone 8, by Gloria Levine (80 Level, November 4, 2022)"
+    url: https://80.lv/articles/getting-ai-mocap-ready-for-production-with-reallusion-s-iclone-8
+    accessed: 2026-12-22
+  - title: "Editing F-Curves (Blender 5.3 Manual)"
+    url: https://docs.blender.org/manual/en/latest/editors/graph_editor/fcurves/editing.html
+    accessed: 2026-12-22
+  - title: "Editing Strips (Blender 5.3 Manual)"
+    url: https://docs.blender.org/manual/en/latest/editors/nla/editing/strip.html
+    accessed: 2026-12-22
+  - title: "Sidebar (Blender 5.3 Manual, Nonlinear Animation)"
+    url: https://docs.blender.org/manual/en/latest/editors/nla/sidebar.html
+    accessed: 2026-12-22
+summary:
+  whatChanged: >-
+    Not a new release. A synthesis of capture and cleanup guidance from
+    Rokoko, DeepMotion, QuickMagic, RebusFarm, and 80 Level, plus Blender's
+    own manual and general animation technique.
+  whyItMatters: >-
+    AI motion capture gets you a rough performance without a suit or a
+    studio. Whether it looks believable depends on how you film it and how
+    carefully you fix the feet.
+  bestFor: >-
+    3D and motion designers who need a short piece of natural human movement,
+    like a walk, a wave, or a product being picked up, on a character that's
+    already rigged.
+  timeToTry: >-
+    Our rough guess is an afternoon for a first clip of about ten seconds,
+    with most of it spent on retargeting and feet.
+beforeYouUse:
+  clientData: >-
+    Not verified: both services process video you upload, and we didn't
+    review how long they keep it or what else they use it for. The footage
+    shows a real person, so check the privacy terms first.
+  usageRights: >-
+    Not verified: we didn't review either service's terms on commercial use
+    of the exported motion. Get the performer's permission too, and don't
+    assume you can capture movement from someone else's video.
+  disclosure: >-
+    Not verified: we didn't find guidance on labeling AI-captured motion in
+    these sources. Ask if your client or platform has a policy.
+  accessibility: >-
+    Not applicable: this is a production technique. The finished animation
+    still needs the usual care, like captions and a reduced-motion option on
+    the web.
+  cost: >-
+    Known: Rokoko lists 30 seconds of video processing a
+    month for free, and 600 seconds on its Basic plan at $10 a month billed
+    annually. DeepMotion includes Auto foot locking on every plan and reserves
+    its other modes for paid ones. Not verified: DeepMotion's current prices.
+---
+You film yourself walking across the living room, upload the clip, and get back a skeleton doing your walk. Then you put it on a character and the feet skate across the floor. That's a normal result, and it's fixable.
+
+This workflow is synthesized from several published guides, Blender's manual, and general animation technique. We haven't tested it end to end. Several of the guides come from companies that sell motion capture tools, so we've leaned on them for technique and left their quality claims out. You'll need a character with a control rig, including IK controls on the legs. IK, or inverse kinematics, means you place the foot and the leg follows.
+
+1. **Film for the feet.** Lock the camera on a tripod and keep the whole body in frame, down to the soles. Rokoko suggests chest height, and DeepMotion suggests standing 2 to 6 meters away. Rokoko asks for even lighting, DeepMotion for light that's neither too bright nor too dark, and both want clear contrast with the background and clothes that don't hide the knees and elbows. The guides don't fully agree on lenses. A tutorial summarized by RebusFarm recommends a wide-angle view, while Rokoko warns against ultra-wide and fish-eye lenses because they warp the edges. If you have the room, step back instead of going wider.
+
+2. **Do a short test take first.** Pick the hardest few seconds, like a turn, and run only that. Try to keep one leg from hiding behind the other at the moments a foot lands. It's much cheaper to change the camera angle now than to repair the motion later. Keep the video as your reference for the rest of the job.
+
+3. **Go easy on the automatic fixes.** DeepMotion recommends its Auto foot locking mode for general cases. It suggests Always when Auto can't remove all the gliding, and Grounding when Auto holds the feet too long during fast leg movements. Its Motion Smoothing reduces jitter, but DeepMotion says it can cost some accuracy. A light setting is a sensible start, since you can smooth more in Blender but can't recover detail that's gone.
+
+4. **Import it and look before you change anything.** Both services can export FBX, which Blender imports directly. Duplicate the action so you always have the original. Watch it once at full speed, then check a single step from the side. If the feet already slide here, the problem is in the capture. If they only slide after the next step, it's the transfer to your character.
+
+5. **Retarget it to your character.** This copies the motion from the captured skeleton to your rig. RebusFarm points to Auto-Rig Pro and Rokoko's free Blender add-on, or you can map bones by hand with Copy Rotation and Copy Location constraints. Match the rest poses and proportions first. A mismatch there causes sliding feet and twisted limbs even when the capture is clean.
+
+6. **Fix posture on a separate layer.** In the Nonlinear Animation editor, use Push Down Action to move the captured motion onto its own track. Then key your corrections in a new action, with its Blending set to Combine so it adds to the motion below. This is a good way to straighten a tilted hip or lift a drooping arm across the whole clip. You can adjust the correction, or remove it, without touching the performance.
+
+7. **Pin each planted foot.** Find the frame where the foot takes weight and the frame where it starts to leave. Match the IK foot to the existing pose, then hold it still between those frames. The control has to stay put in the world. If it follows the character's root, the foot will drift anyway. Say the left foot lands on frame 12 and starts to roll at frame 24: hold it for that stretch, then let the heel lift naturally. Don't freeze the whole foot through the roll.
+
+8. **Check the knees and hips.** Pinning a foot can overstretch the leg or make the knee snap. When that happens, move the hips a little closer or adjust the knee's pole target. More smoothing won't solve it.
+
+9. **Smooth only what still jitters.** Select the noisy curves in the Graph Editor and look under Key > Smooth. Blender's manual recommends Butterworth Smooth for large amounts of data because it preserves the peaks, though it can add ripples where values change quickly. Smooth (Gaussian) is the other option to try. The manual warns that Smooth (Legacy) is quite strong. Leave impacts alone, since a footfall that's been smoothed out makes the character look weightless.
+
+10. **Bake a copy for handoff.** If the animation is going to another app, use Bake Action with Visual Keying on, which records the final motion with constraints applied. Do it on a duplicate and keep your editable version. Then play the export on the real character, in the real scene, and check the feet one more time.
+
+## Why it matters for designers
+
+A lot of 3D work needs a person doing something ordinary: walking past a storefront, sitting down, waving. Those small movements are hard to animate by hand because everyone knows what they look like. Capturing them from video gives you real timing and weight to start from.
+
+It also keeps you in charge of the performance. You choose the attitude, act it out, and decide what to exaggerate. The software records movement, and the judgment about whether a step feels heavy or hesitant stays with you.
+
+The guides differ on how much to automate. DeepMotion offers foot locking during processing, QuickMagic suggests an AI cleanup pass followed by manual polish, and the 80 Level piece shows a manual cleanup in iClone. For one short shot, fixing the contacts by hand may be simpler. Automation makes more sense when you have a pile of clips with the same problem.
+
+## What to watch out for
+
+**Some sliding is supposed to be there.** Dance steps, pivots, and shuffles all move a foot along the floor. An automatic fix can flatten them, so compare against your video before accepting it.
+
+**A single camera can't see everything.** Crossed arms, turned backs, and a leg passing behind the other all leave the software guessing. Plan the action around that, or expect to animate those moments yourself.
+
+**Free plans are tight.** Rokoko's free tier covers 30 seconds of video a month, and importing your own character into its Studio app needs a paid plan. That's another reason to retarget in Blender.
+
+**Sometimes it's the wrong tool.** For a stylized character with snappy, exaggerated poses, realistic motion can look oddly flat, and keyframing from video reference may get you there faster. For a generic walk or idle, a ready-made clip from a motion library could save you the whole process.
