@@ -2507,17 +2507,15 @@ const MOTIFS: Record<ArtMotif, Motif> = {
     strokeTone: 1,
   },
 
-// A browser window with a solid title bar and, on its page, a thick
-  // counterclockwise arrow circling back on itself around a center dot:
-  // rolling a website back to an earlier backup.
+  // A large counterclockwise arrow around a pair of clock hands, the familiar
+  // version-history symbol: rolling a website back to an earlier backup.
   sitebackup: {
     fills: [
-      outline(box(6, 12, 94, 26), 0.95),
-      outline(wedge(50, 59, 15, 22, -Math.PI * 0.72, Math.PI * 0.95, 28), 0.95),
-      outline(poly([24, 49, 45, 49, 34, 32]), 0.95),
-      outline(circle(50, 59, 5), 0.95),
+      outline(wedge(54, 50, 28, 38, -Math.PI * 0.78, Math.PI * 0.8, 40), 0.95),
+      outline(poly([17, 43, 16, 18, 41, 39]), 0.95),
+      outline(poly([50, 28, 57, 28, 57, 48, 71, 57, 67, 63, 50, 52]), 0.95),
     ],
-    strokes: [frame(6, 12, 94, 90)],
+    strokes: [],
     tones: [],
     strokeTone: 1,
   },

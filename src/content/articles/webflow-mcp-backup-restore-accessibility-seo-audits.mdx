@@ -53,7 +53,7 @@ beforeYouUse:
     Workspace plan. Not verified: whether the new agent tools have any other
     plan limits. The announcement doesn't mention any.
 ---
-Letting an AI agent loose on a live client site is a lot less scary if there's a restore point from five minutes ago. That's the useful part of Webflow's December 17 update: an agent connected through Webflow's MCP server, the link between your site and assistants like Claude or ChatGPT, can now make that backup itself.
+Letting an AI agent loose on a live client site is a lot less scary if there's a restore point from five minutes ago. That's the useful part of Webflow's December 17 update: an agent connected through Webflow's MCP server, the link between your site and assistants like Claude or ChatGPT, can now make that backup itself. It follows an October update that let agents [read a site's traffic and experiment results](/articles/webflow-mcp-reads-analytics-experiments-gemini/).
 
 ## What changed
 
@@ -73,10 +73,10 @@ The audits are a good place to start even if you'd rather not have AI editing yo
 
 ## What to watch out for
 
-**Turning off the publish tool isn't enough yet.** Webflow's documentation says some older tools can still publish while they're being phased out. To block publishing today, you also need to block the older combined sites and pages tools and the CMS tool. Blocking the CMS tool takes its other CMS actions away as well.
+**Turning off the publish tool isn't enough yet.** Webflow's documentation says some older tools can still publish while they're being phased out. To block publishing today, you also need to block the older combined sites and pages tools and the CMS tool. Blocking the CMS tool takes its other CMS actions away as well. And if your site uses Webflow Campaigns, the separate campaigns tool has its own publish actions, so turn that off too.
 
-**A restore covers the whole site.** It replaces pages, styles, components, and CMS content, and Webflow locks the site until it finishes. If a teammate has worked on something else since the backup, their changes get rolled back too.
+**A restore covers the whole site.** It replaces pages, styles, components, and CMS content, and Webflow locks the site until it finishes. If a teammate has worked on something else since the backup, their changes get rolled back too. Whoever connects the agent also needs permission to manage the site's backups.
 
-**Some settings need attention afterward.** Webflow's help page says that if you use reCAPTCHA you'll need to add its keys again after a restore, and that bot protection gets turned off. Scheduled CMS items also move to the publish queue, so they'll go live the next time you publish. Check all three before you do.
+**Some settings need attention afterward.** Webflow's help page says that if you use reCAPTCHA you'll need to add its keys again after a restore, and that bot protection gets turned off. Scheduled CMS items also move to the publish queue, so they'll go live the next time you publish. Check all three before you do. If the site has a store or more than one language, read the help page's notes on inventory and locales first, since a restore can affect those as well.
 
-**Audits check saved data, not the published site.** Findings can also be cut short, in which case the results are marked as truncated. A clean report doesn't mean the page is accessible, so still test it with a keyboard and a screen reader.
+**Audits check saved data, not the published site.** Findings from the accessibility and asset alt text audits can also be cut short, in which case the results are marked as truncated. A clean report doesn't mean the page is accessible, so still test it with a keyboard and a screen reader.
