@@ -1021,6 +1021,111 @@ main {
   }
 }
 
+/* Home page carousel: feature cards side by side in a sideways-scrolling
+   track. It sits in the grid's first item, so its cards pick up the feature
+   card styles above. The track's padding, cancelled by its margins, leaves
+   room for the cards' hover shadow and focus ring, which scrolling would
+   otherwise clip. */
+[data-carousel-item] {
+  /* Grid items won't shrink below their content without this, which would
+     push the page wider than a phone's screen. */
+  min-width: 0;
+}
+
+.feature-carousel {
+  width: 100%;
+  min-width: 0;
+}
+
+.feature-carousel__track {
+  display: flex;
+  gap: var(--space-6);
+  margin: calc(-1 * var(--space-4)) calc(-1 * var(--space-4)) calc(-1 * var(--space-5));
+  padding: var(--space-4) var(--space-4) var(--space-6);
+  list-style: none;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--space-4);
+  scrollbar-width: none;
+}
+
+.feature-carousel__track::-webkit-scrollbar {
+  display: none;
+}
+
+.feature-carousel__slide {
+  display: flex;
+  flex: 0 0 100%;
+  min-width: 0;
+  margin: 0;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+
+.feature-carousel__controls {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: var(--space-1);
+  margin-block-start: var(--space-3);
+}
+
+.feature-carousel__controls[hidden] {
+  display: none;
+}
+
+.feature-carousel__button {
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  margin-inline: var(--space-2);
+  padding: 0;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-full);
+  background: transparent;
+  color: var(--color-text);
+  cursor: pointer;
+  transition: background-color var(--transition-fast), opacity var(--transition-fast);
+}
+
+.feature-carousel__button:hover:not([aria-disabled='true']) {
+  background: var(--color-border);
+}
+
+.feature-carousel__button[aria-disabled='true'] {
+  opacity: 0.35;
+  cursor: default;
+}
+
+/* A 24px target around a smaller drawn dot. */
+.feature-carousel__dot {
+  display: grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.feature-carousel__dot::before {
+  content: '';
+  box-sizing: border-box;
+  width: 0.625rem;
+  height: 0.625rem;
+  border: 1.5px solid var(--color-border-strong);
+  border-radius: var(--radius-full);
+}
+
+.feature-carousel__dot[aria-current]::before {
+  border-color: var(--color-accent);
+  background: var(--color-accent);
+}
+
 /* The rows after the feature: no card box or divider. On hover a row lifts
    into a rounded, frosted panel instead of the card's lift. The transparent
    border keeps the row from shifting when the panel's border appears. */

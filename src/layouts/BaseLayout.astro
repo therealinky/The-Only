@@ -79,7 +79,10 @@ const structuredDataList = structuredData
         if (!to) return;
         var path = new URL(to).pathname;
         if (path.indexOf('/articles/') !== 0) return;
-        var link = document.querySelector('.article-card__link[href="' + path + '"]');
+        // An article can be on the page twice (home's carousel and its list), one of them hidden.
+        var link = Array.from(document.querySelectorAll('.article-card__link[href="' + path + '"]')).find(function (a) {
+          return a.getClientRects().length > 0;
+        });
         var art = link && link.closest('.article-card') && link.closest('.article-card').querySelector('.article-card__art');
         if (art) {
           art.style.viewTransitionName = 'article-art';

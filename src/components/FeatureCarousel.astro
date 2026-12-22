@@ -1,0 +1,97 @@
+---
+// The home page's feature slot when there's more than one article to
+// highlight: the same wide feature card, one per slide. It never moves on its
+// own. Swiping and scrolling are native; the buttons and dots need JS, so
+// they stay hidden without it.
+import type { Article } from '../lib/articles';
+import ArticleCard from './ArticleCard.astro';
+
+interface Props {
+  articles: Article[];
+}
+
+const { articles } = Astro.props;
+---
+
+<section class="feature-carousel" aria-label="Featured articles" data-feature-carousel>
+  <ul class="feature-carousel__track" role="list" data-feature-track>
+    {
+      articles.map((article) => (
+        <li class="feature-carousel__slide">
+          <ArticleCard article={article} />
+        </li>
+      ))
+    }
+  </ul>
+  <div class="feature-carousel__controls" data-feature-controls hidden>
+    <button type="button" class="feature-carousel__button" data-feature-prev aria-label="Previous featured article">
+      <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+        <path d="M10 3.5 5.5 8l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"></path>
+      </svg>
+    </button>
+    {
+      articles.map((article, index) => (
+        <button
+          type="button"
+          class="feature-carousel__dot"
+          data-feature-dot
+          aria-label={`Show featured article ${index + 1} of ${articles.length}: ${article.data.title}`}
+          aria-current={index === 0 ? 'true' : undefined}
+        />
+      ))
+    }
+    <button type="button" class="feature-carousel__button" data-feature-next aria-label="Next featured article">
+      <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+        <path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"></path>
+      </svg>
+    </button>
+  </div>
+</section>
+
+<script>
+  for (const carousel of document.querySelectorAll<HTMLElement>('[data-feature-carousel]')) {
+    const track = carousel.querySelector<HTMLElement>('[data-feature-track]')!;
+    const controls = carousel.querySelector<HTMLElement>('[data-feature-controls]')!;
+    const prev = carousel.querySelector<HTMLButtonElement>('[data-feature-prev]')!;
+    const next = carousel.querySelector<HTMLButtonElement>('[data-feature-next]')!;
+    const dots = [...carousel.querySelectorAll<HTMLButtonElement>('[data-feature-dot]')];
+    const slides = [...track.children] as HTMLElement[];
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+    const offset = (index: number) => slides[index].offsetLeft - slides[0].offsetLeft;
+
+    const current = () => {
+      let nearest = 0;
+      slides.forEach((_, index) => {
+        if (Math.abs(offset(index) - track.scrollLeft) < Math.abs(offset(nearest) - track.scrollLeft)) nearest = index;
+      });
+      return nearest;
+    };
+
+    // aria-disabled rather than disabled, so a keyboard user who reaches the
+    // last slide keeps their place on the button.
+    const update = () => {
+      const active = current();
+      dots.forEach((dot, index) => {
+        if (index === active) dot.setAttribute('aria-current', 'true');
+        else dot.removeAttribute('aria-current');
+      });
+      prev.setAttribute('aria-disabled', String(active === 0));
+      next.setAttribute('aria-disabled', String(active === slides.length - 1));
+    };
+
+    const goTo = (index: number) => {
+      const target = Math.min(Math.max(index, 0), slides.length - 1);
+      track.scrollTo({ left: offset(target), behavior: reducedMotion.matches ? 'auto' : 'smooth' });
+    };
+
+    prev.addEventListener('click', () => goTo(current() - 1));
+    next.addEventListener('click', () => goTo(current() + 1));
+    dots.forEach((dot, index) => dot.addEventListener('click', () => goTo(index)));
+    track.addEventListener('scroll', update, { passive: true });
+    // Also fires when the discipline filter hides or brings back the carousel.
+    new ResizeObserver(update).observe(track);
+    controls.hidden = false;
+    update();
+  }
+</script>

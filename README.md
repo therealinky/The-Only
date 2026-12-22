@@ -144,6 +144,14 @@ How each type behaves (`src/components/Media.astro`):
 The build fails on a missing file, a missing alt text, or a link that isn't a YouTube video, so mistakes show up
 before anything ships.
 
+### Featuring an article on the home page
+
+The home page opens with a carousel: the latest article first, then every published article with `featured: true`,
+newest first. Use it for our own pieces (opinion, how The Only is made) rather than tool news. Set it in the
+frontmatter, or check **Feature on the home page** in Keystatic, and remove it to take the article out again.
+Carousel articles are left out of the list right below, and return to it when a discipline is picked. With nothing
+featured, the latest article shows as a single card.
+
 ## Publishing workflow
 
 Everything below happens through Git, VS Code (or any editor), and GitHub pull requests. **Merging a pull request

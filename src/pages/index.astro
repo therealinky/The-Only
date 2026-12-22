@@ -4,7 +4,7 @@ import NewsletterSignup from '../components/NewsletterSignup.astro';
 import PageHero from '../components/PageHero.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { SITE } from '../config/site';
-import { getListableArticles } from '../lib/articles';
+import { getCarouselArticles, getListableArticles } from '../lib/articles';
 
 const articles = await getListableArticles();
 
@@ -34,5 +34,5 @@ const eyebrow = lastUpdated
   />
   <NewsletterSignup variant="compact" />
   <p><a href="/search/">Search all articles</a></p>
-  <ArticleListing articles={articles} allHref="/" disciplineBase="/discipline/" pageSize={9} />
+  <ArticleListing articles={articles} carousel={getCarouselArticles(articles)} allHref="/" disciplineBase="/discipline/" pageSize={9} />
 </BaseLayout>
