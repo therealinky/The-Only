@@ -175,6 +175,7 @@ export const ART_MOTIFS = [
   'flask',
   'sitebackup',
   'mocapwalk',
+  'outcometarget',
 ] as const;
 export type ArtMotif = (typeof ART_MOTIFS)[number];
 
@@ -2507,6 +2508,20 @@ const MOTIFS: Record<ArtMotif, Motif> = {
     strokeTone: 1,
   },
 
+  // A target with its lower-right quarter open and a large pointer cursor
+  // reaching in toward the bullseye: hands-on control meeting a described
+  // outcome.
+  outcometarget: {
+    fills: [
+      outline(wedge(42, 42, 31, 39, Math.PI * 0.56, Math.PI * 1.94, 40), 0.95),
+      outline(wedge(42, 42, 15, 22, Math.PI * 0.6, Math.PI * 1.9, 32), 0.95),
+      outline(circle(42, 42, 6), 0.95),
+      outline(poly([53, 53, 53, 91, 62, 83, 68, 97, 76, 94, 70, 80, 82, 80]), 0.95),
+    ],
+    strokes: [],
+    tones: [],
+    strokeTone: 1,
+  },
   // A large counterclockwise arrow around a pair of clock hands, the familiar
   // version-history symbol: rolling a website back to an earlier backup.
   sitebackup: {
