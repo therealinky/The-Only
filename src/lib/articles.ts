@@ -44,6 +44,17 @@ export async function getListableArticles(): Promise<Article[]> {
     .sort((a, b) => b.data.publishedAt.valueOf() - a.data.publishedAt.valueOf());
 }
 
+/**
+ * The home page carousel: the newest article that isn't one of our own
+ * `featured` pieces, then every featured piece, newest first. Expects the
+ * newest-first order getListableArticles returns.
+ */
+export function getCarouselArticles(articles: Article[]): Article[] {
+  const latest = articles.find((entry) => !entry.data.featured);
+  const featured = articles.filter((entry) => entry.data.featured);
+  return latest ? [latest, ...featured] : featured;
+}
+
 export async function getArticleBySlug(slug: string): Promise<Article | undefined> {
   const renderable = await getRenderableArticles();
   return renderable.find((entry) => entry.id === slug);

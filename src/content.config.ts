@@ -46,6 +46,9 @@ const articleSchema = z
     difficulty: z.enum(DIFFICULTY_LEVELS),
     status: z.enum(STATUSES),
     example: z.boolean().default(false),
+    // Keeps the article in the home page's carousel, beside the latest one.
+    // For our own pieces (opinion, how The Only is made), set by hand.
+    featured: z.boolean().default(false),
     publishedAt: z.coerce.date(),
     updatedAt: z.coerce.date(),
     lastVerified: z.coerce.date(),

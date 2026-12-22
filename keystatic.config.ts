@@ -201,6 +201,12 @@ export default config({
           description: 'Development placeholder — shows a visible banner and is excluded from production builds.',
           defaultValue: false,
         }),
+        featured: fields.checkbox({
+          label: 'Feature on the home page',
+          description:
+            'Keeps this article in the home page carousel, beside the latest one, until this is unchecked. For our own pieces, not tool news.',
+          defaultValue: false,
+        }),
         publishedAt: fields.date({ label: 'Published at', defaultValue: { kind: 'today' } }),
         updatedAt: fields.date({ label: 'Updated at', defaultValue: { kind: 'today' } }),
         lastVerified: fields.date({ label: 'Last verified', defaultValue: { kind: 'today' } }),

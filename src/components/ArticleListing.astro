@@ -3,6 +3,7 @@ import { DISCIPLINES, type Discipline } from '../config/site';
 import type { Article } from '../lib/articles';
 import { slugify } from '../lib/slugify';
 import ArticleCard from './ArticleCard.astro';
+import FeatureCarousel from './FeatureCarousel.astro';
 
 interface Props {
   /**
@@ -30,6 +31,12 @@ interface Props {
    * cards, for short rows like Keep reading.
    */
   layout?: 'list' | 'cards';
+  /**
+   * Articles to show as a carousel in the feature card's place (home page).
+   * They're left out of the rows below it. Picking a discipline puts the
+   * carousel away and every matching article back in the list.
+   */
+  carousel?: Article[];
 }
 
 const {
@@ -42,6 +49,7 @@ const {
   emptyMessage = 'No articles match this filter yet.',
   pageSize,
   layout = 'list',
+  carousel = [],
 } = Astro.props;
 
 // In the list layout the feature card fills a row of its own, so "See more"
@@ -51,6 +59,12 @@ const pageStep = pageSize !== undefined && layout === 'list' ? Math.max(1, pageS
 const matches = (article: Article) => !activeDiscipline || article.data.disciplines.includes(activeDiscipline);
 const listed = articles.filter(matches);
 const visibleCount = listed.length;
+// One article is just the ordinary feature card.
+const showCarousel = carousel.length > 1;
+const carouselIds = new Set(showCarousel ? carousel.map((article) => article.id) : []);
+// The carousel takes the feature card's place on the first page.
+const rowCount = visibleCount - carouselIds.size;
+const firstPage = pageSize !== undefined && showCarousel ? pageSize - 1 : pageSize;
 let matchIndex = 0;
 ---
 
@@ -91,13 +105,23 @@ let matchIndex = 0;
 
 <div data-article-grid data-layout={layout} data-page-size={pageSize} data-page-step={pageStep}>
   {
+    showCarousel && (
+      <div data-article-item data-carousel-item>
+        <FeatureCarousel articles={carousel} />
+      </div>
+    )
+  }
+  {
     listed.map((article) => {
-      const pagedOut = pageSize !== undefined && matchIndex++ >= pageSize;
+      const inCarousel = carouselIds.has(article.id);
+      const pagedOut = !inCarousel && firstPage !== undefined && matchIndex++ >= firstPage;
       return (
         <div
           data-article-item
           data-disciplines={article.data.disciplines.join('|')}
           data-paged-out={pagedOut || undefined}
+          data-in-carousel={inCarousel || undefined}
+          hidden={inCarousel || undefined}
         >
           <ArticleCard article={article} />
         </div>
@@ -109,7 +133,7 @@ let matchIndex = 0;
 {
   pageSize !== undefined && (
     <div class="see-more">
-      <button type="button" data-see-more hidden={visibleCount <= pageSize || undefined}>
+      <button type="button" data-see-more hidden={rowCount <= (firstPage ?? 0) || undefined}>
         See more
       </button>
     </div>
@@ -161,12 +185,15 @@ let matchIndex = 0;
   const count = document.querySelector<HTMLElement>('[data-filter-count]');
   if (bar && grid) {
     const allHref = bar.dataset.allHref ?? '/';
-    const items = Array.from(grid.querySelectorAll<HTMLElement>('[data-article-item]'));
+    const carouselItem = grid.querySelector<HTMLElement>('[data-carousel-item]');
+    const items = Array.from(grid.querySelectorAll<HTMLElement>('[data-article-item]:not([data-carousel-item])'));
     const links = Array.from(bar.querySelectorAll<HTMLAnchorElement>('a[data-discipline]'));
     const seeMore = document.querySelector<HTMLButtonElement>('[data-see-more]');
     const pageSize = Number(grid.dataset.pageSize) || Infinity;
     const pageStep = Number(grid.dataset.pageStep) || pageSize;
-    let shown = pageSize;
+    // The carousel takes the feature card's place, so its page has one row fewer.
+    const firstPage = (discipline: string) => (carouselItem && discipline === '' ? pageSize - 1 : pageSize);
+    let shown = firstPage(bar.querySelector<HTMLElement>('[aria-current]')?.dataset.discipline ?? '');
 
     function matchingItems() {
       return items.filter((item) => !item.hidden);
@@ -184,11 +211,13 @@ let matchIndex = 0;
       for (const item of items) {
         const disciplines = (item.dataset.disciplines ?? '').split('|');
         const matches = discipline === '' || disciplines.includes(discipline);
-        item.hidden = !matches;
+        // The carousel only shows for "All disciplines", standing in for its articles.
+        item.hidden = !matches || (discipline === '' && item.hasAttribute('data-in-carousel'));
         if (!matches) item.removeAttribute('data-paged-out');
         if (matches) visible += 1;
       }
-      shown = pageSize;
+      if (carouselItem) carouselItem.hidden = discipline !== '';
+      shown = firstPage(discipline);
       applyPaging();
       for (const link of links) {
         if ((link.dataset.discipline ?? '') === discipline) {
