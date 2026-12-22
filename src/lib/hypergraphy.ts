@@ -173,6 +173,8 @@ export const ART_MOTIFS = [
   'chattocanvas',
   'shotsearch',
   'flask',
+  'sitebackup',
+  'mocapwalk',
 ] as const;
 export type ArtMotif = (typeof ART_MOTIFS)[number];
 
@@ -2505,6 +2507,56 @@ const MOTIFS: Record<ArtMotif, Motif> = {
     strokeTone: 1,
   },
 
+  // A large counterclockwise arrow around a pair of clock hands, the familiar
+  // version-history symbol: rolling a website back to an earlier backup.
+  sitebackup: {
+    fills: [
+      outline(wedge(54, 50, 28, 38, -Math.PI * 0.78, Math.PI * 0.8, 40), 0.95),
+      outline(poly([17, 43, 16, 18, 41, 39]), 0.95),
+      outline(poly([50, 28, 57, 28, 57, 48, 71, 57, 67, 63, 50, 52]), 0.95),
+    ],
+    strokes: [],
+    tones: [],
+    strokeTone: 1,
+  },
+  // A walking figure built from thick limbs with round joint markers, both
+  // feet meeting a floor line: motion captured from video onto a skeleton.
+  mocapwalk: {
+    fills: [
+      outline(circle(53, 14, 8), 0.95),
+      ...[
+        [51, 30, 48, 54],
+        [51, 31, 35, 40],
+        [35, 40, 28, 53],
+        [51, 31, 66, 42],
+        [66, 42, 78, 36],
+        [48, 54, 63, 68],
+        [63, 68, 69, 88],
+        [48, 54, 41, 71],
+        [41, 71, 24, 84],
+      ].map(([x1, y1, x2, y2]) => {
+        const length = Math.hypot(x2 - x1, y2 - y1);
+        const nx = (-(y2 - y1) / length) * 2.2;
+        const ny = ((x2 - x1) / length) * 2.2;
+        return outline(poly([x1 + nx, y1 + ny, x2 + nx, y2 + ny, x2 - nx, y2 - ny, x1 - nx, y1 - ny]), 0.6);
+      }),
+      ...[
+        [51, 30],
+        [35, 40],
+        [28, 53],
+        [66, 42],
+        [78, 36],
+        [48, 54],
+        [63, 68],
+        [69, 88],
+        [41, 71],
+        [24, 84],
+      ].map(([x, y]) => outline(circle(x, y, 4), 0.95)),
+    ],
+    strokes: [poly([8, 95, 92, 95])],
+    tones: [],
+    strokeTone: 1,
+  },
   // A lab flask drawn in outline with a rim at its neck, its lower half
   // filled solid with liquid and two small bubbles rising above it:
   // Adobe Labs, Firefly's corner for experimental, beta tools.

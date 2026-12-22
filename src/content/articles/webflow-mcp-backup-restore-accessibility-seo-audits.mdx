@@ -1,0 +1,83 @@
+---
+title: "Webflow's MCP server can now back up a site before an AI agent touches it"
+dek: >-
+  Agents connected to Webflow can now create and restore backups and run
+  accessibility and SEO audits. Publishing and restoring also get their own
+  tools, so you can switch them off, with one catch.
+format: brief
+evidence: announced
+difficulty: quick
+status: published
+reviewedBy: Ana M. Rivas
+example: false
+publishedAt: 2026-12-22
+updatedAt: 2026-12-22
+lastVerified: 2026-12-22
+disciplines:
+  - Web
+art: sitebackup
+tools:
+  - Webflow
+sources:
+  - title: "MCP can now back up, restore, and audit your site (Webflow Updates, December 17, 2026)"
+    url: https://webflow.com/updates/mcp-backup-restore-audits
+    accessed: 2026-12-22
+  - title: "Data (Webflow MCP Server documentation)"
+    url: https://developers.webflow.com/mcp/tools/data-tools
+    accessed: 2026-12-22
+  - title: "Site backups (Webflow Data API documentation)"
+    url: https://developers.webflow.com/data/reference/site-backups
+    accessed: 2026-12-22
+  - title: "Save and restore backups (Webflow Help Center)"
+    url: https://help.webflow.com/hc/en-us/articles/33961244069395-Save-and-restore-backups
+    accessed: 2026-12-22
+beforeYouUse:
+  clientData: >-
+    Not verified: the pages we read don't say how the AI assistant you
+    connect handles the site data it reads. That falls under the assistant's
+    own terms, so check them, and your client agreement, before connecting a
+    client's site.
+  usageRights: >-
+    Not applicable: backups and audits work on a site you already have.
+    Nothing here generates new content.
+  disclosure: >-
+    Not verified: Webflow doesn't address client disclosure in this update.
+    If an agent will be editing a client's site, it's worth agreeing on that
+    first, including who is allowed to restore it.
+  accessibility: >-
+    Known: the accessibility audit checks one saved page at a time for skipped
+    heading levels, duplicate IDs, missing link names, and missing image alt
+    text. Webflow says it isn't a complete accessibility assessment.
+  cost: >-
+    Known: Webflow's help page says sites on the free Starter plan can only be
+    restored from one of the two most recent backups, unless you have a paid
+    Workspace plan. Not verified: whether the new agent tools have any other
+    plan limits. The announcement doesn't mention any.
+---
+Letting an AI agent loose on a live client site is a lot less scary if there's a restore point from five minutes ago. That's the useful part of Webflow's December 17 update: an agent connected through Webflow's MCP server, the link between your site and assistants like Claude or ChatGPT, can now make that backup itself. It follows an October update that let agents [read a site's traffic and experiment results](/articles/webflow-mcp-reads-analytics-experiments-gemini/).
+
+## What changed
+
+**Backups and restores.** An agent can start a backup with a short description, list the backups a site already has, and check what's inside one, including counts of its elements, styles, components, and CMS items. It can also restore the site from a backup. Webflow backs up the current site before it restores, so you can undo a restore by restoring that one.
+
+**Audits.** The accessibility and SEO checks from Webflow's Audit panel are now available to agents. They look for things like missing alt text, skipped heading levels, and missing meta titles and descriptions, and return suggested fixes.
+
+**Separate switches.** Publishing now has its own tool, and so does restoring. Reading is also split from writing for sites, pages, and forms. If your AI client lets you turn individual tools off, you can let an agent make backups without letting it restore one.
+
+There are a few smaller additions too. Agents can edit the default content in a component's slots, and import an image to the asset library from a public URL without the canvas open.
+
+## Why it matters for designers
+
+If you look after sites for clients, this gives you a sensible routine for agent work: back up, make the change, audit, then review it yourself before anything goes live. You could put it in the request itself. Something like: "Create a backup called 'before heading cleanup.' Then audit the About page for accessibility problems and list what you find. Don't change or publish anything yet."
+
+The audits are a good place to start even if you'd rather not have AI editing your work. They're read-only, so you get a to-do list and decide what to fix. An agent can tell you an image has no alt text. Whether the image is decorative, and what a good description would say, is still your call.
+
+## What to watch out for
+
+**Turning off the publish tool isn't enough yet.** Webflow's documentation says some older tools can still publish while they're being phased out. To block publishing today, you also need to block the older combined sites and pages tools and the CMS tool. Blocking the CMS tool takes its other CMS actions away as well. And if your site uses Webflow Campaigns, the separate campaigns tool has its own publish actions, so turn that off too.
+
+**A restore covers the whole site.** It replaces pages, styles, components, and CMS content, and Webflow locks the site until it finishes. If a teammate has worked on something else since the backup, their changes get rolled back too. Whoever connects the agent also needs permission to manage the site's backups.
+
+**Some settings need attention afterward.** Webflow's help page says that if you use reCAPTCHA you'll need to add its keys again after a restore, and that bot protection gets turned off. Scheduled CMS items also move to the publish queue, so they'll go live the next time you publish. Check all three before you do. If the site has a store or more than one language, read the help page's notes on inventory and locales first, since a restore can affect those as well.
+
+**Audits check saved data, not the published site.** Findings from the accessibility and asset alt text audits can also be cut short, in which case the results are marked as truncated. A clean report doesn't mean the page is accessible, so still test it with a keyboard and a screen reader.
