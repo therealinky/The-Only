@@ -176,6 +176,8 @@ export const ART_MOTIFS = [
   'sitebackup',
   'mocapwalk',
   'outcometarget',
+  'draftfinal',
+  'printbed',
 ] as const;
 export type ArtMotif = (typeof ART_MOTIFS)[number];
 
@@ -2506,6 +2508,36 @@ const MOTIFS: Record<ArtMotif, Motif> = {
     ],
     tones: [],
     strokeTone: 1,
+  },
+  // A small, faint draft frame with an arrow leading to a large, solid final
+  // frame with a play triangle: a cheap low-res take, then the full render.
+  draftfinal: {
+    fills: [],
+    strokes: [
+      frame(4, 8, 36, 30),
+      frame(28, 46, 96, 90),
+      poly([16, 40, 16, 68, 20, 68]),
+      poly([13, 61, 20, 68, 13, 75]),
+    ],
+    tones: [
+      region(box(4, 8, 36, 30), 0.25),
+      region([...box(28, 46, 96, 90), { x: 28, y: 46 }, ...poly([54, 57, 54, 79, 74, 68, 54, 57])], 0.95),
+    ],
+  },
+  // A 3D printer: a gantry frame with a nozzle over a solid, stepped
+  // object on the print bed.
+  printbed: {
+    fills: [],
+    strokes: [
+      poly([8, 88, 8, 8, 92, 8, 92, 88]),
+      poly([8, 24, 40, 24]),
+      poly([60, 24, 92, 24]),
+    ],
+    tones: [
+      region(poly([40, 16, 60, 16, 60, 32, 53, 40, 47, 40, 40, 32]), 0.95),
+      region(poly([40, 48, 60, 48, 60, 57, 68, 57, 68, 66, 76, 66, 76, 78, 24, 78, 24, 66, 32, 66, 32, 57, 40, 57]), 0.95),
+      region(box(2, 88, 98, 95), 0.95),
+    ],
   },
 
   // A target with its lower-right quarter open and a large pointer cursor
