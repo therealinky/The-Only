@@ -1,0 +1,103 @@
+---
+title: "Claude 3D Builds turns a description or sketch into an object you can print or build"
+dek: >-
+  Anthropic's new beta makes 3D models of physical things, with exact sizes
+  you can edit and files for 3D printers and CAD software. It could suit
+  display stands and prototypes, as long as you test anything that carries
+  weight.
+format: brief
+evidence: announced
+difficulty: quick
+status: draft
+example: false
+publishedAt: 2026-12-23
+updatedAt: 2026-12-23
+lastVerified: 2026-12-23
+disciplines:
+  - 3D
+art: printbed
+tools:
+  - Claude
+sources:
+  - title: "Introducing Claude 3D Builds, now in beta (Claude changelog, December 21, 2026)"
+    url: https://claude.com/changelog/design-3d-parts-in-claude
+    accessed: 2026-12-23
+  - title: "Get started with Claude 3D Builds (Claude Help Center)"
+    url: https://support.claude.com/en/articles/19151300-get-started-with-claude-3d-builds
+    accessed: 2026-12-23
+  - title: "Turn ideas into physical objects with Claude 3D Builds (Claude, December 21, 2026)"
+    url: https://claude.com/resources/articles/claude-3d-builds
+    accessed: 2026-12-23
+  - title: "Anthropic’s New “Claude 3D Builds” Lets You Design, Simulate & 3D Print via Chat (All3DP, December 22, 2026)"
+    url: https://all3dp.com/4/anthropics-new-claude-3d-builds-lets-you-design-simulate-3d-print-via-chat/
+    accessed: 2026-12-23
+  - title: "Claude 3D Builds Review: We Tested Opus 5.6 on 3D Modeling (N4D, December 2026)"
+    url: https://blog.neural4d.com/workflow/claude-3d-builds-review/
+    accessed: 2026-12-23
+  - title: "Consumer Terms of Service (Anthropic, effective October 8, 2025)"
+    url: https://www.anthropic.com/legal/consumer-terms
+    accessed: 2026-12-23
+beforeYouUse:
+  clientData: >-
+    Known: Anthropic's consumer terms let it train its models on what you
+    submit and generate unless you opt out in your account settings, with
+    exceptions for feedback and safety reviews. The help page also warns
+    that a STEP export can keep a little data from a part you deleted, and
+    suggests STL or 3MF if that part is confidential.
+  usageRights: >-
+    Known: Anthropic's consumer terms say you keep your rights in what you
+    submit, and assign you whatever rights Anthropic has in the output. Not
+    verified: whether a generated design can be protected, or whether it's
+    too close to an existing product. Check before you sell one.
+  disclosure: >-
+    Not verified: the 3D Builds pages don't say whether exported files carry
+    any AI label or metadata.
+  accessibility: >-
+    Not verified: none of the sources cover keyboard or screen reader
+    support in the 3D editor. Buttons and menus are in English only.
+  cost: >-
+    Known: it's in beta on the paid Pro, Max, and Ultra plans, and All3DP
+    lists those at $20, $100, and $200 a month and says Team and Enterprise
+    accounts are excluded. Designs count toward your plan's usage limits and
+    use more than a typical chat.
+---
+Say you need a counter display for a product launch, or a stand that holds a sample at just the right angle. You can sketch it in a minute. Turning that sketch into something with real measurements usually means learning CAD or finding someone who knows it.
+
+Claude 3D Builds is aimed at that gap. Anthropic launched it in beta on December 21. You describe an object, or share a photo, sketch, or CAD file, and Claude makes a 3D model you can adjust, test on screen, and export.
+
+## What changed
+
+3D Builds is a new kind of artifact, the editable pieces of work Claude opens next to your chat. Here's what the help page says you can do with a design:
+
+- **Point at what's wrong.** Click or circle a spot on the model and describe the change.
+- **Type exact sizes.** Open the parts list, pick a part, and enter a new measurement. You can also edit by hand.
+- **Look inside.** Cut through the model, pull its parts apart, or measure a distance.
+- **Go back.** Earlier versions are saved, and you can restore one.
+- **Try it.** Interact with the design in a scene with simulated physics, or ask for a stress test that estimates where a part might bend or break.
+- **Make it.** A Build it view shows the parts you need, and you can ask for assembly steps. No printer? Claude can also make printable templates for other materials.
+
+You can export STL or 3MF files for 3D printing, or STEP for other CAD programs. It also opens STEP, STL, 3MF, and OBJ files, so you can start from something you already have.
+
+To try it, turn on file creation under Settings, then Capabilities, and ask Claude to "use 3D Builds" in a chat. Anthropic says a first design usually takes several minutes.
+
+## Why it matters for designers
+
+Plenty of AI tools make 3D models meant to be looked at. This one is meant for things you'll hold. That makes it more interesting for display pieces, packaging inserts, jigs, props, and rough product prototypes than for renders or game assets.
+
+The exact sizes are the part we'd pay attention to. "Make it a bit wider" is fine for exploring, but a stand has to fit the product. Being able to type the number yourself keeps that decision with you. So does telling Claude at the start what the object is for, which sizes are fixed, and how you plan to make it, which the help page recommends.
+
+It could also help you have a better conversation with a fabricator. A rough model with real dimensions is easier to discuss than a flat sketch, even if they rebuild it properly from there.
+
+One early test gives a sense of the range. N4D ran three tasks and found the tool good for printable objects, with a phone stand done in under five minutes. A figure based on a photo of a corgi came out looking more like a painted toy than the real dog. Read that with some care: N4D sells a competing 3D generator, says Claude ran the tests itself, and didn't print anything.
+
+## What to watch out for
+
+**A passed stress test isn't proof.** Anthropic says so plainly. The tests check one part at a time and don't account for joints, tipping, or sudden impacts, and may not fully account for how solid the inside of a print is. If something could hurt someone when it fails, the help page says to have a qualified person review it. A shelf, a hanging sign, or anything for kids belongs in that group.
+
+**STEP files lose the history.** The shapes come through, but not the steps that made them, so a CAD user can't simply go back and change an early decision. Meshes, such as scans and sculpted figures, can't be exported as STEP at all.
+
+**It isn't for every kind of 3D.** The export list has no GLB, a format commonly used for 3D on the web. For a product spin or a web scene, a tool like [Runway's agent](/articles/runway-agent-3d-models-from-product-photos-sketches/) or [Spline](/articles/spline-remote-mcp-cloud-chatgpt-claude-build-3d-scenes/) is a better fit.
+
+**Some requests will be declined.** Claude is designed to turn down weapons, including props and replicas, and copyrighted characters. That could rule out some film, game, and fan work.
+
+We haven't tried it or printed anything from it. If you do, start with something small that's harmless if it breaks, and measure the real object twice before you type in a size.
