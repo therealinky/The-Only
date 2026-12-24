@@ -2542,14 +2542,17 @@ const MOTIFS: Record<ArtMotif, Motif> = {
     ],
   },
 
-  // The same landscape twice: blocky and pixelated on the left, with a square
-  // sun and a stair-stepped mountain, then smooth on the right.
+  // The same landscape twice: on the left it's broken into a few big square
+  // blocks with gaps between them, then it's smooth on the right.
   blocktosmooth: {
     fills: [],
     strokes: [frame(2, 14, 46, 86), frame(54, 14, 98, 86)],
     tones: [
-      region(box(30, 24, 40, 34), 0.95),
-      region(poly([8, 80, 8, 64, 14, 64, 14, 54, 20, 54, 20, 44, 28, 44, 28, 54, 34, 54, 34, 64, 40, 64, 40, 80]), 0.95),
+      region(box(31, 23, 40, 33), 0.95),
+      region(box(19.5, 53, 28.5, 65), 0.95),
+      region(box(8, 68, 17, 80), 0.95),
+      region(box(19.5, 68, 28.5, 80), 0.95),
+      region(box(31, 68, 40, 80), 0.95),
       region(circle(87, 29, 6), 0.95),
       region(poly([60, 80, 60, 66, 76, 42, 92, 66, 92, 80]), 0.95),
     ],
