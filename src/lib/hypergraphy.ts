@@ -178,6 +178,8 @@ export const ART_MOTIFS = [
   'outcometarget',
   'draftfinal',
   'printbed',
+  'blocktosmooth',
+  'inbetween',
 ] as const;
 export type ArtMotif = (typeof ART_MOTIFS)[number];
 
@@ -2537,6 +2539,42 @@ const MOTIFS: Record<ArtMotif, Motif> = {
       region(poly([40, 16, 60, 16, 60, 32, 53, 40, 47, 40, 40, 32]), 0.95),
       region(poly([40, 48, 60, 48, 60, 57, 68, 57, 68, 66, 76, 66, 76, 78, 24, 78, 24, 66, 32, 66, 32, 57, 40, 57]), 0.95),
       region(box(2, 88, 98, 95), 0.95),
+    ],
+  },
+
+  // The same landscape twice: blocky and pixelated on the left, with a square
+  // sun and a stair-stepped mountain, then smooth on the right.
+  blocktosmooth: {
+    fills: [],
+    strokes: [frame(2, 14, 46, 86), frame(54, 14, 98, 86)],
+    tones: [
+      region(box(30, 24, 40, 34), 0.95),
+      region(poly([8, 80, 8, 64, 14, 64, 14, 54, 20, 54, 20, 44, 28, 44, 28, 54, 34, 54, 34, 64, 40, 64, 40, 80]), 0.95),
+      region(circle(87, 29, 6), 0.95),
+      region(poly([60, 80, 60, 66, 76, 42, 92, 66, 92, 80]), 0.95),
+    ],
+  },
+  // A ball's arc between two keyframes: solid at each end, faint in-between
+  // positions along the curve, and a timeline with a diamond under each key.
+  inbetween: {
+    fills: [],
+    strokes: [
+      ring(29, 34, 7),
+      ring(50, 20, 7),
+      ring(71, 34, 7),
+      poly([12, 86, 88, 86]),
+      poly([29, 82, 29, 90]),
+      poly([50, 82, 50, 90]),
+      poly([71, 82, 71, 90]),
+    ],
+    tones: [
+      region(circle(12, 58, 10), 0.95),
+      region(circle(88, 58, 10), 0.95),
+      region(circle(29, 34, 7), 0.25),
+      region(circle(50, 20, 7), 0.25),
+      region(circle(71, 34, 7), 0.25),
+      region(poly([12, 77, 20, 86, 12, 95, 4, 86]), 0.95),
+      region(poly([88, 77, 96, 86, 88, 95, 80, 86]), 0.95),
     ],
   },
 

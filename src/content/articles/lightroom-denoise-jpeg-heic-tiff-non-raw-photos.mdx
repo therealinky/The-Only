@@ -1,0 +1,93 @@
+---
+title: "Lightroom's AI Denoise now works on JPEGs, phone photos, and scans"
+dek: >-
+  Adobe's AI noise cleanup used to need a raw file. Since December 16 it
+  also takes JPEG, HEIC, TIFF, PNG, and more, and Adobe says it can clear up
+  compression damage too.
+format: brief
+evidence: announced
+difficulty: quick
+status: draft
+example: false
+publishedAt: 2026-12-24
+updatedAt: 2026-12-24
+lastVerified: 2026-12-24
+disciplines:
+  - Photo & Imaging
+art: blocktosmooth
+tools:
+  - Adobe Lightroom
+  - Adobe Photoshop
+sources:
+  - title: "Lightroom expands AI-powered Denoise to support every photo, by Caspar Volquardsen (Adobe Research, December 17, 2026)"
+    url: https://research.adobe.com/news/lightroom-expands-ai-powered-denoise-to-support-every-photo/
+    accessed: 2026-12-24
+  - title: "Adobe Lightroom desktop release notes (Adobe Lightroom Help, updated December 16, 2026)"
+    url: https://helpx.adobe.com/lightroom/desktop/introduction/release-notes.html
+    accessed: 2026-12-24
+  - title: "Improve image quality using Enhance (Adobe Lightroom Classic Help, updated December 16, 2026)"
+    url: https://helpx.adobe.com/lightroom-classic/desktop/process-and-develop-photos/enhance-details.html
+    accessed: 2026-12-24
+  - title: "Improve image quality using Camera Raw (Adobe Camera Raw Help)"
+    url: https://helpx.adobe.com/camera-raw/desktop/edit-and-enhance-images/sharpening-and-noise/enhance.html
+    accessed: 2026-12-24
+  - title: "Turn generative AI features off or on (Adobe Photoshop Help, updated December 24, 2026)"
+    url: https://helpx.adobe.com/photoshop/desktop/generative-ai/turn-generative-ai-features-off-or-on.html
+    accessed: 2026-12-24
+beforeYouUse:
+  clientData: >-
+    Known: Adobe says Denoise makes intensive use of your computer's GPU. Not
+    verified: whether any image data is sent to Adobe when it runs, so check
+    Adobe's terms if a photo is under NDA.
+  usageRights: >-
+    Not applicable: Denoise cleans up a photo you already have. It doesn't
+    change who owns the photo, so you still need permission to use a client's
+    or a photographer's picture.
+  disclosure: >-
+    Known: Adobe Research says this feature is not generative AI. Not
+    verified: whether Denoise is recorded in a photo's Content Credentials.
+    If you shoot for a publication with rules on AI processing, ask first.
+  accessibility: >-
+    Not applicable: this is a photo cleanup tool, not a published interface
+    or document.
+  cost: >-
+    Not verified: the sources here don't mention an extra charge or
+    generative credits for Denoise, but they don't rule them out either.
+---
+The photo you most need to rescue is rarely a raw file. It's the JPEG a client pulled out of a chat thread, or the only picture anyone took at the event, shot on a phone in a dark room. Until this month, Lightroom's AI Denoise couldn't touch those.
+
+Now it can. When we wrote about [getting natural results from Denoise](/articles/lightroom-denoise-amount-natural-results-without-plastic-look/) in November, JPEGs, TIFFs, and HEICs weren't on Adobe's supported list. They are now.
+
+## What changed
+
+Adobe's December updates let Denoise run on photos that aren't raw. The list includes JPEG, HEIF and HEIC, TIFF, PNG, AVIF, JPEG XL, WebP, and Photoshop's own PSD and PSB files.
+
+You'll need Lightroom 10.1, Lightroom Classic 16.1, Camera Raw 19.1, or Lightroom for iPad 12.1. If you'd rather stay in Photoshop, Adobe says Denoise is also available inside the Camera Raw Filter.
+
+It works the same way as before: turn on Denoise in the Detail panel, then adjust the Amount slider. One difference is easy to miss. Adobe's Camera Raw help page says that on non-raw photos, the slider only controls luminance noise, the grainy light and dark kind. Color noise is always fully reduced while Denoise is on, even with Amount at 0.
+
+Adobe Research also describes a useful side effect. Because of how the model was trained, it can undo some compression damage, like blocky patterns and ringing around edges. And it produces a high-bit-depth result, so a sky is less likely to break into visible bands when you push the edit.
+
+## Why it matters for designers
+
+A lot of design work starts with whatever photo you're handed. If you're laying out an annual report or a small business site, you usually can't ask for a reshoot, and often you can't get the original file either. This gives you something to try before you shrink the photo or swap it for stock.
+
+Adobe's own examples are close to that situation. One is a mountain photo that went through WhatsApp, where Denoise removed both the noise and the compression artifacts. For files where compression is the main problem, Adobe suggests trying the slider all the way up at 100.
+
+It could also be worth a look for old work: early digital camera files, or scans saved as TIFFs. Film scans deserve a bit of care, though. Grain may be part of why the photo looks good, and a tool built to remove noise can't know that you like it.
+
+## What to watch out for
+
+**It can fail on some photos.** Adobe is upfront about this. Every camera and phone processes its JPEGs differently, and the researchers say there will probably be cases the model hasn't learned. Check faces, fabric, and small text at 100% before you send anything out.
+
+**Smeared detail stays smeared.** Adobe's help pages say photos that were already strongly denoised in the camera may show less improvement. If you're the one shooting JPEGs, Adobe Research recommends turning in-camera noise reduction off or to its lowest setting, and using the highest-quality JPEG option.
+
+**Ask for the original anyway.** Each round of compression throws away more detail, so Adobe recommends running Denoise on the original file, not a re-saved copy. Raw is still the best starting point if it exists.
+
+**You can't stack it with Super Resolution.** On non-raw photos, Adobe says Denoise doesn't combine with Super Resolution in the same editing pass. If a small, noisy JPEG also has to print large, plan for that.
+
+**Run it early, and expect it to be slow on older machines.** Adobe still recommends applying Denoise before your other edits. It says this version works the GPU even harder than the raw one, and suggests at least 8 GB of GPU memory.
+
+**The "is this generative AI?" question has a messy answer.** Adobe Research says plainly that this isn't generative AI. But Photoshop's help page for [the new generative AI off switch](/articles/photoshop-lightroom-setting-turn-off-generative-ai/) lists "AI Denoise" among the features it turns off. The page doesn't explain whether that's the same tool. If you've switched generative AI off, or a client asks you to avoid it, check what's still available in your version.
+
+We haven't tested this ourselves, and the before-and-after images we've seen are Adobe's own picks. Try it on one of your worst client JPEGs before you promise anyone a rescue.
