@@ -1,0 +1,106 @@
+---
+title: "A free Blender and Maya add-on uses AI to fill in the motion between your key poses"
+dek: >-
+  ML Motion Inbetweener takes the poses you set and generates the walk, run,
+  or turn between them as keyframes you can edit. It runs on your own
+  computer, but the included AI model isn't licensed for commercial work.
+format: brief
+evidence: announced
+difficulty: moderate
+status: published
+example: false
+publishedAt: 2026-12-24
+updatedAt: 2026-12-24
+lastVerified: 2026-12-24
+reviewedBy: Ana M. Rivas
+disciplines:
+  - 3D
+  - Motion & Video
+art: inbetween
+tools:
+  - ML Motion Inbetweener
+  - Blender
+  - Autodesk Maya
+sources:
+  - title: "lopezmauro/ml-Inbetweener: README and license notes (GitHub)"
+    url: https://github.com/lopezmauro/ml-Inbetweener
+    accessed: 2026-12-24
+  - title: "Releases: v1.0.0 (December 6, 2026) and v1.0.1 (December 18, 2026) (GitHub)"
+    url: https://github.com/lopezmauro/ml-Inbetweener/releases
+    accessed: 2026-12-24
+  - title: "Poses and Timeline Workflow (ML Motion Inbetweener Wiki)"
+    url: https://github.com/lopezmauro/ml-Inbetweener/wiki/Poses-and-Timeline-Workflow
+    accessed: 2026-12-24
+  - title: "Guides and Motion Feel (ML Motion Inbetweener Wiki)"
+    url: https://github.com/lopezmauro/ml-Inbetweener/wiki/Guides-and-Motion-Feel
+    accessed: 2026-12-24
+  - title: "Troubleshooting (ML Motion Inbetweener Wiki)"
+    url: https://github.com/lopezmauro/ml-Inbetweener/wiki/Troubleshooting
+    accessed: 2026-12-24
+  - title: "ML Motion Inbetweener is a free AI inbetweener for Maya and Blender (CG Channel, December 7, 2026)"
+    url: https://www.cgchannel.com/2026/12/ml-motion-inbetweener-is-a-free-ai-inbetweener-for-maya-and-blender/
+    accessed: 2026-12-24
+  - title: "ML Motion Inbetweener: Give Your Keyframes Legs (Digital Production, December 15, 2026)"
+    url: https://digitalproduction.com/2026/12/15/ml-motion-inbetweener-maya-blender/
+    accessed: 2026-12-24
+beforeYouUse:
+  clientData: >-
+    Known: the developer describes the Windows packages as fully offline, and
+    CG Channel says the add-on runs locally on your machine. Your character
+    and scene don't need to be uploaded anywhere to use it.
+  usageRights: >-
+    Known: the included AI model is licensed CC BY-NC 4.0, which the
+    developer describes as non-commercial, research, and personal use only.
+    The code is under GPLv3. Not verified: how that license applies to
+    animation you've already generated, so ask the developer or a lawyer
+    before using it in paid work.
+  disclosure: >-
+    Not verified: we didn't find guidance on labeling AI-generated motion in
+    these sources. Check whether your client, studio, or festival has a
+    policy.
+  accessibility: >-
+    Not applicable: this is a production tool. Finished animation on the web
+    still needs a reduced-motion option.
+  cost: >-
+    Known: it's a free download. You need Blender or Maya, and the ready-made
+    packages are for Windows.
+---
+You've blocked out a shot: the character starts by the door and ends at the desk. Both poses look right. Then you hit play, and the software slides them across the room like a chess piece, because it's only blending one pose into the other.
+
+ML Motion Inbetweener is a free add-on that tries to fill that gap with an actual walk. It's by Mauro Lopez, a principal character technical director at the game studio Naughty Dog, though it's a personal release, not a studio tool. Version 1.0 came out on December 6 for Blender and Maya, and a December 18 update fixed problems in the Maya version.
+
+## What changed
+
+You set a start pose and an end pose, plus any poses you want in the middle. The add-on generates the full-body motion between them and bakes it onto your character as regular keyframes, so you can keep editing.
+
+What makes it interesting is how much you can direct:
+
+- **Decide how strictly it follows each pose.** You can lock the hips and feet so the character lands on its mark, and let the arms swing however the model likes.
+- **Draw the route.** A curve on the floor sets the path, and you can add stops along the way.
+- **Aim a hand, foot, or the head.** Point it at a spot in the scene, or at a moving object.
+- **Change the attitude.** There are 17 presets, like sneaky, marching, and tiptoe, with sliders for things like bounce and stiffness. You can keyframe those, so a walk can turn into a crouch partway through.
+- **Redo only the bad part.** If two seconds work and the third doesn't, you can regenerate just that range.
+
+The documentation covers common humanoid rigs, including Rigify, CloudRig, and Mixamo in Blender, and HumanIK, mGear, and AdvancedSkeleton in Maya. It tries to match your rig's controls automatically.
+
+## Why it matters for designers
+
+A lot of AI animation tools ask you to describe a movement and take what you get. This one starts from your poses. The acting choices that carry the shot stay yours, and the software handles the steps from A to B. CG Channel makes a similar point: it's meant to give you a working animation to direct and refine, not a final result.
+
+It's also a different starting point from [turning a phone video into character animation](/articles/ai-video-mocap-blender-foot-sliding-cleanup/). Video capture makes sense when you can act the movement out. Setting poses makes sense when you already know where the character needs to be, or when nobody wants to film themselves tiptoeing around the office.
+
+If you're learning character animation, it could work as a study aid too. Block a walk, generate a version, and compare its weight shifts and timing with your own attempt. Just don't treat it as the answer key.
+
+## What to watch out for
+
+**The included model isn't for commercial work.** This is the big one. The code is open source, but the trained model that comes with it is limited to non-commercial, research, and personal use. For commercial work, the developer's advice is to train your own model on motion data you've licensed, which isn't realistic for most of us. Think of it as a tool for personal projects, student films, and learning.
+
+**It mostly knows how to get around.** Digital Production describes it as a model for humanoid locomotion, not for stunts, facial animation, or fingers. It learned from walking, running, turning, and similar movement, so don't expect a convincing hug or a four-legged dog.
+
+**It's Windows only, unless you're technical.** The ready-made packages need Windows 10 or 11. The release notes list Blender 3.6 to 5.0 and Maya 2022 to 2026, so check before trying it on anything newer. The developer also says security software may block the program it runs in the background, and suggests adding the plugin's folder to your allowed list. On a work computer, ask your IT team before you do that.
+
+**Feet can still slide.** The add-on has a foot-locking step, but its own troubleshooting page covers feet that slide or sink on custom rigs. Its advice includes setting the legs to IK, where you place the foot and the leg follows.
+
+**Save before you bake in Maya.** The documentation says baking isn't grouped into a single undo step there, so keep a copy of your scene.
+
+We haven't tested it, and Digital Production says it hasn't independently measured its speed or accuracy either. A two-pose walk on a spare character is a good first try.
