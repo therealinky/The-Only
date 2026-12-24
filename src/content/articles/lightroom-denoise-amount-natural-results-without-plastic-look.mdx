@@ -27,6 +27,9 @@ sources:
   - title: "Lightroom expands AI-powered Denoise to support every photo, by Caspar Volquardsen (Adobe Research, December 17, 2026)"
     url: https://research.adobe.com/news/lightroom-expands-ai-powered-denoise-to-support-every-photo/
     accessed: 2026-12-24
+  - title: "Improve image quality using Camera Raw (Adobe Camera Raw Help)"
+    url: https://helpx.adobe.com/camera-raw/desktop/edit-and-enhance-images/sharpening-and-noise/enhance.html
+    accessed: 2026-12-24
   - title: "Denoise is not working in Lightroom Classic versions 15.3 and earlier (Adobe Lightroom Classic Help, updated June 18, 2026)"
     url: https://helpx.adobe.com/lightroom-classic/desktop/technical-support/workflow-issues/denoise-issues/troubleshoot-denoise-issues.html
     accessed: 2026-11-25
@@ -123,7 +126,7 @@ Watch your catalog size and XMP sidecars, especially if you sync Denoise widely 
 
 Order matters. Denoise applied after Remove or AI masks can change those edits, so do it first or expect to redo them.
 
-Denoise isn't only for raw files anymore. When we first published this, JPEGs, TIFFs, and HEICs weren't supported. Since December 2026, Lightroom Classic 16.1, Lightroom 10.1, Lightroom for iPad 12.1, and Camera Raw 19.1 can run it on those too, along with PNG, PSD, and several other formats. The controls are the same, but the guides and forum threads behind this workflow were written before that change, so judge the amount fresh on a JPEG. Adobe also says photos that were already strongly denoised in the camera may show less improvement, and that raw is still the better starting point when you have it.
+Denoise isn't only for raw files anymore. When we first published this, JPEGs, TIFFs, and HEICs weren't supported. Since December 2026, Lightroom Classic 16.1, Lightroom 10.1, Lightroom for iPad 12.1, and Camera Raw 19.1 can run it on those too, along with PNG, PSD, and several other formats. The controls look the same, but the Amount slider does less on these files. Adobe's Camera Raw help says it only adjusts luminance noise, the grainy light and dark kind, while color noise is always fully reduced as long as Denoise is on, even at 0. The guides and forum threads behind this workflow were also written before that change, so judge the amount fresh on a JPEG. Adobe also says photos that were already strongly denoised in the camera may show less improvement, and that raw is still the better starting point when you have it.
 
 Denoise leans heavily on your GPU: Adobe's launch notes suggested at least 8 GB of GPU memory, and the help page says it doesn't use the Apple Neural Engine on a Mac, so it may run slowly on older machines.
 
