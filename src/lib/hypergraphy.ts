@@ -180,6 +180,8 @@ export const ART_MOTIFS = [
   'printbed',
   'blocktosmooth',
   'inbetween',
+  'clipdouble',
+  'glasses',
 ] as const;
 export type ArtMotif = (typeof ART_MOTIFS)[number];
 
@@ -2578,6 +2580,33 @@ const MOTIFS: Record<ArtMotif, Motif> = {
       region(circle(71, 34, 7), 0.25),
       region(poly([12, 77, 20, 86, 12, 95, 4, 86]), 0.95),
       region(poly([88, 77, 96, 86, 88, 95, 80, 86]), 0.95),
+    ],
+  },
+
+  // A small, faint film frame beside the same frame at twice the size, both
+  // with sprocket holes and a play triangle: doubling a clip's resolution.
+  clipdouble: {
+    fills: [
+      outline(poly([13, 72, 13, 84, 23, 78]), 0.95),
+      outline(poly([58, 36, 58, 64, 80, 50]), 0.95),
+      ...[42, 55, 68, 81].flatMap((x) => [
+        { points: box(x, 11, x + 7, 18), kind: 'solid' as const, tone: 1 },
+        { points: box(x, 82, x + 7, 89), kind: 'solid' as const, tone: 1 },
+      ]),
+    ],
+    strokes: [frame(2, 62, 30, 94), frame(38, 6, 98, 94), poly([38, 24, 98, 24]), poly([38, 76, 98, 76])],
+    tones: [region(box(2, 62, 30, 94), 0.25)],
+  },
+  // A pair of glasses seen from the front, joined by a bridge: diagonal
+  // glare across the left lens, the right lens clear.
+  glasses: {
+    fills: [],
+    strokes: [],
+    tones: [
+      region(poly([0, 33, 40, 33, 42, 37, 40, 58, 34, 68, 12, 68, 4, 62, 0, 45, 0, 33, 6, 39, 6, 45, 9, 58, 14, 62, 30, 62, 34, 55, 36, 41, 35, 39, 6, 39]), 0.95),
+      region(poly([100, 33, 60, 33, 58, 37, 60, 58, 66, 68, 88, 68, 96, 62, 100, 45, 100, 33, 94, 39, 94, 45, 91, 58, 86, 62, 70, 62, 66, 55, 64, 41, 65, 39, 94, 39]), 0.95),
+      region(poly([41, 38, 59, 38, 59, 44, 41, 44]), 0.95),
+      region(poly([20, 43, 28, 43, 18, 58, 12, 56]), 0.95),
     ],
   },
 

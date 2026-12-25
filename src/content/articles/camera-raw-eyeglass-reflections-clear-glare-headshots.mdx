@@ -1,0 +1,93 @@
+---
+title: "Camera Raw can now clear the glare off someone's glasses"
+dek: >-
+  A new one-click tool in Camera Raw 19.1 finds eyeglasses and reduces the
+  reflections on them. One photographer's test went well on some portraits
+  and missed obvious glare on others.
+format: brief
+evidence: researched
+difficulty: quick
+status: draft
+example: false
+publishedAt: 2026-12-25
+updatedAt: 2026-12-25
+lastVerified: 2026-12-25
+disciplines:
+  - Photo & Imaging
+art: glasses
+tools:
+  - Adobe Camera Raw
+  - Adobe Photoshop
+sources:
+  - title: "Remove reflections from eyeglasses (Adobe Camera Raw Help, updated December 16, 2026)"
+    url: https://helpx.adobe.com/camera-raw/desktop/ai-and-generative-features/remove-reflections-from-eyeglasses.html
+    accessed: 2026-12-25
+  - title: "Camera Raw 19.1 Is Here: Eyeglass Reflections Removal, Lighting Masks, Analog Film, and More! (Adobe Community, December 17, 2026)"
+    url: https://community.adobe.com/announcements-561/camera-raw-19-1-is-here-eyeglass-reflections-removal-lighting-masks-analog-film-and-more-1660628
+    accessed: 2026-12-25
+  - title: "Camera Raw 19.1 Can Now Remove Reflections From Glasses Without Generative AI, by Alex Cooke (Fstoppers, December 25, 2026)"
+    url: https://fstoppers.com/education/camera-raw-191-can-now-remove-reflections-glasses-without-generative-ai-906150
+    accessed: 2026-12-25
+  - title: "Manage Camera Raw settings (Adobe Camera Raw Help, updated September 29, 2026)"
+    url: https://helpx.adobe.com/camera-raw/desktop/get-started/overview-and-setup/camera-raw-settings.html
+    accessed: 2026-12-25
+  - title: "What's new in Lightroom Classic (Adobe Lightroom Classic Help, updated December 16, 2026)"
+    url: https://helpx.adobe.com/lightroom-classic/desktop/introduction-to-lightroom-classic/whats-new.html
+    accessed: 2026-12-25
+beforeYouUse:
+  clientData: >-
+    Not verified: Adobe's help page doesn't say whether the photo is
+    processed on your computer or sent to Adobe. Check before you use it on
+    portraits covered by an NDA or a privacy agreement.
+  usageRights: >-
+    Not applicable: it edits a photo you already have. You still need
+    permission to use and retouch the picture, from the photographer and the
+    person in it.
+  disclosure: >-
+    Known: Fstoppers reports the tool stays available when Camera Raw's
+    generative AI setting is off. Not verified: we didn't find Adobe saying
+    outright that it isn't generative, or whether it's recorded in Content
+    Credentials. Ask first if a client or publication has rules on this.
+  accessibility: >-
+    Not applicable: this is a photo retouching tool, not a published
+    interface or document.
+  cost: >-
+    Not verified: the sources here don't mention generative credits or an
+    extra charge, but they don't rule them out either. You get it by
+    updating Photoshop and Bridge.
+---
+Every team page has one. Eleven good headshots, and a twelfth where a window is sitting right across someone's eyes. Asking them to take their glasses off isn't a great answer, and painting an eye back in by hand is slow, fussy work.
+
+Camera Raw now has a tool for that specific problem. It's called Eyeglass Reflections, and it arrived in version 19.1 in mid-December.
+
+## What changed
+
+Open a photo in Camera Raw, select Remove, and expand Eyeglass Reflections in the Distraction Removal panel. Select Apply, and Camera Raw looks for glasses and reduces the reflections on them. If it doesn't find any, it tells you.
+
+There's one slider, from 0 (no correction) to 100 (the full effect), and an eye icon to compare before and after. Adobe says the correction also works with auto sync, copy and paste, and presets, so you can apply it across a set of photos.
+
+You don't need a raw file. Adobe's listed exceptions are four-channel images, like CMYK, and single-channel monochrome ones. If you already updated to 19.1 to try [Denoise on JPEGs](/articles/lightroom-denoise-jpeg-heic-tiff-non-raw-photos/), you have this too.
+
+If you'd rather stay in Photoshop, Fstoppers describes a tidy way to do it, from photographer Glyn Dewis's video test: duplicate the background layer, then go to Filter > Camera Raw Filter. The fix lands on its own layer, so you can mask it or throw it away.
+
+## Why it matters for designers
+
+Designers inherit portraits all the time, for team pages, speaker lineups, annual reports, and case studies. You usually weren't at the shoot, and you often can't ask for another one.
+
+According to Fstoppers, the first portrait in Dewis's test had an estimated processing time of about three seconds, and nothing outside the glare changed. The tool also handled a softer problem: a faint haze over the lens that lowers contrast around the eye without looking like an obvious reflection.
+
+It may suit jobs where generative AI is off the table, too. Dewis turned off generative AI in Camera Raw's preferences, and Eyeglass Reflections was still there. The only option that disappeared from Distraction Removal was People. That's a good sign, though it's his check and not a statement from Adobe. We covered [how that setting works in Photoshop and Lightroom](/articles/photoshop-lightroom-setting-turn-off-generative-ai/) last week.
+
+## What to watch out for
+
+**It misses some.** In the same test, it left an obvious reflection on one man's lens while changing a small spot on his wife's glasses. It failed on a second photo of the first subject too, even though similar glare had cleared on the earlier one. Don't assume a whole batch worked because the first photo did.
+
+**It can take a little extra.** On one portrait it also removed a stray eyebrow hair. That's harmless, but it's a reason to compare before and after at 100%, especially around lashes, brows, and the edges of the frames.
+
+**Perfectly clear lenses can look odd.** Real glasses catch some light. If the result looks like empty frames, pull the slider back until a bit of reflection returns.
+
+**It isn't in Lightroom yet, as far as we can tell.** Fstoppers says it's only in Camera Raw for now, and Adobe's list of what's new in Lightroom Classic 16.1 doesn't mention it. Dewis expects it to get there eventually.
+
+**Fixing it at the shoot is still better.** If you're briefing a photographer, ask them to watch for glare. Fstoppers suggests raising the main light, moving it farther to the side, or tilting the glasses down slightly by lifting the arms off the ears.
+
+We haven't tried this ourselves, and the test results here come from one photographer's portraits. If you have a headshot you gave up on, that's the one to start with.
