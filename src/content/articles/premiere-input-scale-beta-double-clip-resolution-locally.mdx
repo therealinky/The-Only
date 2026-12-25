@@ -24,6 +24,9 @@ sources:
   - title: "Topaz Labs | Premiere Panel | Enhance and upscale footage directly in Adobe Premiere (Topaz Labs)"
     url: https://www.topazlabs.com/premiere-panel
     accessed: 2026-12-25
+  - title: "Adobe completes acquisition of Topaz Labs (Adobe Blog, September 23, 2026)"
+    url: https://blog.adobe.com/en/publish/2026/09/23/adobe-completes-acquisition-of-topaz-labs
+    accessed: 2026-12-25
 beforeYouUse:
   clientData: >-
     Known: Adobe says Input Scale runs locally on your computer and nothing
@@ -52,7 +55,7 @@ Premiere has a new option for that shot. On December 17, Adobe announced an earl
 
 Input Scale is in the Premiere beta, on macOS only. Adobe says Windows support is coming in a later beta.
 
-You use it from the Project panel. Select one or more clips, right-click, and choose Input Scale. If you don't see it there, a reply in Adobe's thread says to look in the Modify submenu. Premiere works in the background while you keep editing, then puts a new clip at twice the resolution next to the original. From there, you can swap it into your edit with Replace Footage.
+You use it from the Project panel. Select one or more clips, right-click, and choose Input Scale. If you don't see it, check that you're on a Mac. In Adobe's thread, someone who couldn't find it turned out to be on Windows. It works on clips in the Project panel only, not on clips in a sequence. Premiere works in the background while you keep editing, then puts a new clip at twice the resolution next to the original. From there, you can swap it into your edit with Replace Footage.
 
 Three details set it apart from a lot of AI upscaling:
 
@@ -64,7 +67,7 @@ Three details set it apart from a lot of AI upscaling:
 
 Mixed-resolution timelines are normal. Archive clips, screen recordings, and older brand films all end up next to newer 4K footage. Adobe describes this as a tool for exactly that everyday work: getting clean HD to sit well beside native 4K.
 
-Running locally could matter as much as the picture quality. If you're holding unreleased product footage or anything under NDA, sending it to a cloud upscaler may not be an option. Topaz's own Premiere panel, for comparison, has more models and handles jobs like denoising and restoration, but it processes in Topaz's cloud and uses credits.
+Running locally could matter as much as the picture quality. If you're holding unreleased product footage or anything under NDA, sending it to a cloud upscaler may not be an option. Topaz's Premiere panel, for comparison, has more models and handles jobs like denoising and restoration, but it processes in Topaz's cloud and uses credits. Topaz's plans do list unlimited local rendering in its own desktop apps, so that's another way to keep footage on your computer. And these aren't really rivals: [Adobe has owned Topaz since September](/articles/adobe-topaz-acquisition-photographer-sentiment/).
 
 And if you avoid generative tools, or a client has asked you to, this is a different kind of feature by Adobe's description. It's still a model making a best guess at detail the camera didn't record, so look closely at the result.
 
@@ -76,7 +79,7 @@ And if you avoid generative tools, or a client has asked you to, this is a diffe
 
 **The new clip starts fresh.** It won't carry over markers, subclips, renames, color labels, proxies, speed changes, or audio gain from the Project panel. If you can, upscale before you start organizing, not after.
 
-**Check phone and screen recordings.** Clips with a variable frame rate get converted to the nearest standard constant rate. Adobe says duration and audio sync are kept, but it's worth playing the clip through.
+**Check phone and screen recordings.** Clips with a variable frame rate get converted to the nearest standard constant rate. Adobe says duration and audio sync are kept, but it's worth playing the clip through. Clips with non-square pixels, which some older footage has, are converted to square ones, so check that nothing looks stretched.
 
 **Leave room on your drive.** Each result is saved as a ProRes 422 HQ file in your project's Captured and Generated scratch disk folder. Those files are big, so upscale the shots you're using and not the whole bin.
 

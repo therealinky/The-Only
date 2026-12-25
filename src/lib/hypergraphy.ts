@@ -2583,19 +2583,20 @@ const MOTIFS: Record<ArtMotif, Motif> = {
     ],
   },
 
-  // A small, faint film frame beside the same frame at twice the size, both
-  // with sprocket holes and a play triangle: doubling a clip's resolution.
+  // A small film frame beside one twice its size, centered on the same line,
+  // each with a play triangle: doubling a clip's resolution. Only the large
+  // frame has sprocket holes, since they turn to clutter at the small size.
   clipdouble: {
     fills: [
-      outline(poly([13, 72, 13, 84, 23, 78]), 0.95),
+      outline(poly([11, 43, 11, 57, 21, 50]), 0.95),
       outline(poly([58, 36, 58, 64, 80, 50]), 0.95),
       ...[42, 55, 68, 81].flatMap((x) => [
         { points: box(x, 11, x + 7, 18), kind: 'solid' as const, tone: 1 },
         { points: box(x, 82, x + 7, 89), kind: 'solid' as const, tone: 1 },
       ]),
     ],
-    strokes: [frame(2, 62, 30, 94), frame(38, 6, 98, 94), poly([38, 24, 98, 24]), poly([38, 76, 98, 76])],
-    tones: [region(box(2, 62, 30, 94), 0.25)],
+    strokes: [frame(1, 29, 29, 71), poly([1, 38, 29, 38]), poly([1, 62, 29, 62]), frame(38, 6, 98, 94), poly([38, 24, 98, 24]), poly([38, 76, 98, 76])],
+    tones: [],
   },
   // A pair of glasses seen from the front, joined by a bridge: diagonal
   // glare across the left lens, the right lens clear.
