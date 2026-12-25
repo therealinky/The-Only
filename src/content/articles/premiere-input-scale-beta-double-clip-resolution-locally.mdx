@@ -1,0 +1,89 @@
+---
+title: "Premiere's new beta can double a clip's resolution on your own computer"
+dek: >-
+  Input Scale turns HD clips into 4K without a cloud upload or credits, and
+  Adobe says it isn't generative AI. It's Mac only for now, it only takes
+  8-bit footage, and it isn't meant for rescuing damaged video.
+format: brief
+evidence: announced
+difficulty: quick
+status: published
+example: false
+publishedAt: 2026-12-25
+updatedAt: 2026-12-25
+lastVerified: 2026-12-25
+reviewedBy: Ana M. Rivas
+disciplines:
+  - Motion & Video
+art: clipdouble
+tools:
+  - Adobe Premiere Pro
+sources:
+  - title: "New in beta: Input Scale, by Fergus H (Adobe Community, December 17, 2026)"
+    url: https://community.adobe.com/announcements-732/new-in-beta-input-scale-1660764
+    accessed: 2026-12-25
+  - title: "Topaz Labs | Premiere Panel | Enhance and upscale footage directly in Adobe Premiere (Topaz Labs)"
+    url: https://www.topazlabs.com/premiere-panel
+    accessed: 2026-12-25
+  - title: "Adobe completes acquisition of Topaz Labs (Adobe Blog, September 23, 2026)"
+    url: https://blog.adobe.com/en/publish/2026/09/23/adobe-completes-acquisition-of-topaz-labs
+    accessed: 2026-12-25
+beforeYouUse:
+  clientData: >-
+    Known: Adobe says Input Scale runs locally on your computer and nothing
+    is uploaded to the cloud. That covers this feature only, not the rest of
+    Premiere.
+  usageRights: >-
+    Not applicable: it enlarges footage you already have. It doesn't change
+    who owns the clip, so you still need permission to use it.
+  disclosure: >-
+    Known: Adobe says Input Scale isn't generative AI, and that the new clip
+    keeps existing content credentials. Not verified: whether using it adds
+    a new entry to them. If you work under rules about altered footage, ask
+    first, since the added detail is still a model's reconstruction.
+  accessibility: >-
+    Not applicable: this changes a clip's resolution, not captions, audio
+    description, or a published interface.
+  cost: >-
+    Known: Adobe says it's included with a Premiere subscription and uses no
+    credits. Not verified: whether that stays the same after the beta.
+---
+You're cutting a 4K piece, and the one shot you really need only exists in HD. It might be last year's event footage or something the client's old agency delivered. You scale it to 200%, it goes a little soft, and you hope nobody notices the cut.
+
+Premiere has a new option for that shot. On December 17, Adobe announced an early beta of Input Scale, which doubles the resolution of a clip without leaving the app.
+
+## What changed
+
+Input Scale is in the Premiere beta, on macOS only. Adobe says Windows support is coming in a later beta.
+
+You use it from the Project panel. Select one or more clips, right-click, and choose Input Scale. If you don't see it, check that you're on a Mac. In Adobe's thread, someone who couldn't find it turned out to be on Windows. It works on clips in the Project panel only, not on clips in a sequence. Premiere works in the background while you keep editing, then puts a new clip at twice the resolution next to the original. From there, you can swap it into your edit with Replace Footage.
+
+Three details set it apart from a lot of AI upscaling:
+
+- **It runs on your computer.** Adobe says nothing is uploaded to the cloud.
+- **It doesn't use credits.** It's included with your Premiere subscription.
+- **Adobe says it isn't generative AI.** It uses a machine learning model from Adobe Research that reconstructs sharper detail from the pixels already in your clip.
+
+## Why it matters for designers
+
+Mixed-resolution timelines are normal. Archive clips, screen recordings, and older brand films all end up next to newer 4K footage. Adobe describes this as a tool for exactly that everyday work: getting clean HD to sit well beside native 4K.
+
+Running locally could matter as much as the picture quality. If you're holding unreleased product footage or anything under NDA, sending it to a cloud upscaler may not be an option. Topaz's Premiere panel, for comparison, has more models and handles jobs like denoising and restoration, but it processes in Topaz's cloud and uses credits. Topaz's plans do list unlimited local rendering in its own desktop apps, so that's another way to keep footage on your computer. And these aren't really rivals: [Adobe has owned Topaz since September](/articles/adobe-topaz-acquisition-photographer-sentiment/).
+
+And if you avoid generative tools, or a client has asked you to, this is a different kind of feature by Adobe's description. It's still a model making a best guess at detail the camera didn't record, so look closely at the result.
+
+## What to watch out for
+
+**It's for clean footage.** Adobe says plainly that it isn't built for restoring old or damaged video, or for removing noise. A grainy tape transfer is the wrong clip to try first.
+
+**A lot of footage doesn't qualify yet.** It only supports SDR, 8-bit clips, so 10-bit and HDR footage is out. So are interlaced video, still images, and clips larger than 8000 pixels or smaller than 64 in either dimension.
+
+**The new clip starts fresh.** It won't carry over markers, subclips, renames, color labels, proxies, speed changes, or audio gain from the Project panel. If you can, upscale before you start organizing, not after.
+
+**Check phone and screen recordings.** Clips with a variable frame rate get converted to the nearest standard constant rate. Adobe says duration and audio sync are kept, but it's worth playing the clip through. Clips with non-square pixels, which some older footage has, are converted to square ones, so check that nothing looks stretched.
+
+**Leave room on your drive.** Each result is saved as a ProRes 422 HQ file in your project's Captured and Generated scratch disk folder. Those files are big, so upscale the shots you're using and not the whole bin.
+
+**It's early.** Adobe says this first beta is about how the model looks, and that it hasn't optimized performance yet. We'd keep it away from a deadline.
+
+We haven't tested it, and the replies we read in Adobe's thread were questions and requests, not results. A fair test is easy to set up, though: put the Input Scale version next to the same clip scaled to 200%, watch both at full size, and pay attention to faces, fine texture, and movement. If you can't see a difference, you've saved yourself some disk space.
