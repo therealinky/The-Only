@@ -1,0 +1,116 @@
+---
+title: "Figma lets you edit your design system's guidelines without uploading a new file"
+dek: >-
+  The written rules the Figma agent reads can now be edited in Figma, by the
+  agent, or in bulk through MCP. They still don't reach the agent until you
+  publish the library.
+format: brief
+evidence: researched
+difficulty: quick
+status: published
+example: false
+publishedAt: 2026-12-26
+updatedAt: 2026-12-26
+lastVerified: 2026-12-26
+reviewedBy: Ana M. Rivas
+disciplines:
+  - UI/UX
+art: rulesedit
+tools:
+  - Figma
+sources:
+  - title: "More ways to manage guidelines (Figma release notes, December 16, 2026)"
+    url: https://www.figma.com/release-notes/
+    accessed: 2026-12-26
+  - title: "Add guidelines files to a design library (Figma Help Center)"
+    url: https://help.figma.com/hc/en-us/articles/43509372175511-Add-guidelines-files-to-a-design-library
+    accessed: 2026-12-26
+  - title: "How to put your design system to work with the Figma agent (Figma Blog, October 22, 2026)"
+    url: https://www.figma.com/blog/how-to-put-your-design-system-to-work-with-the-figma-agent/
+    accessed: 2026-12-26
+  - title: "Figma Library Guidelines: Does Figma Agent Follow Them?, by Ben Ellis (Flex Design System Blog, October 12, 2026, updated October 20)"
+    url: https://flexdesignsystem.com/figma-library-guidelines/
+    accessed: 2026-12-26
+  - title: "Manage AI settings and content training for your team or organization (Figma Help Center)"
+    url: https://help.figma.com/hc/en-us/articles/17725942479127-Manage-AI-settings-and-content-training-for-your-team-or-organization
+    accessed: 2026-12-26
+beforeYouUse:
+  clientData: >-
+    Known: Figma says AI content training is on by default for Professional
+    teams, where an admin can turn it off at any time, and off for
+    Organization and Enterprise plans. It also says it doesn't let
+    third-party model providers train on customer data. Not verified:
+    whether guidelines files count as content for training. If yours
+    describe an unreleased product, check your team's setting first.
+  usageRights: >-
+    Not applicable: guidelines are your own written rules. If you're working
+    in a client's library, agree on who owns and maintains them.
+  disclosure: >-
+    Not verified: we didn't find Figma saying whether an edit made by the
+    agent is marked as AI-written. Note it in the library's publish
+    description if your team wants a record.
+  accessibility: >-
+    Not verified: Figma doesn't say the agent will check its work against
+    accessibility rules in your guidelines. You can write them in, but still
+    test the designs yourself.
+  cost: >-
+    Known: adding guidelines needs a Professional, Organization, Enterprise,
+    or non-K-12 Education plan. Figma says a prompt may use more AI credits
+    when the library has guidelines. It doesn't give a figure. In one
+    outside test, a set of three prompts used 438 to 828 credits, but the
+    test didn't measure how much of that came from the guidelines.
+---
+Your team retires a button style on Tuesday. By Friday, the Figma agent is still using it, because the rules it reads were written in October and nobody got around to replacing the file.
+
+That's the problem with written guidelines for any design system: they're only useful while they're true. Figma's December 16 update makes them easier to keep current.
+
+## What changed
+
+Guidelines are text files attached to a published design library. When someone asks the agent to design with that library, it gets those files automatically. We covered them when [the agent left beta in October](/articles/figma-agent-out-of-beta-guidelines-ai-credits/). Back then, Figma's instructions were to upload a file.
+
+You can now change them in three other ways:
+
+- **In Figma.** Open the library file, go to Assets > Library > Guidelines, pick a file, and type. Edits save automatically.
+- **With the agent.** Ask it to update a file by name and tell it which rule to add or change.
+- **Through Figma's MCP server.** An outside assistant connected to Figma can add, edit, and remove guidelines, including several files at once.
+
+You need edit access to the library file. However you make a change, the agent won't use it until you publish the library.
+
+## Why it matters for designers
+
+Fixing a rule can now happen where you notice the problem. If the agent picks the wrong button twice, you can open the file, add a sentence, and publish.
+
+It also helps to know what belongs in there. Figma suggests writing down what the agent can't work out from the library itself: common mistakes, which of two similar components to use, and what to never do. It recommends including the reason. Here's an example of our own:
+
+- **Situation:** a form has a save action and a delete action.
+- **Do:** use the primary button for Save, and a text button for Delete.
+- **Don't:** place two primary buttons side by side.
+- **Why:** people should be able to tell the safe action at a glance.
+
+You don't need AI to get something out of that. A new teammate could use the same page.
+
+How well does the agent follow the rules? Ben Ellis [tested that in October](https://flexdesignsystem.com/figma-library-guidelines/) with their own design system, Flex, by running the same three prompts three times. The agent used the system's variables and switched theme modes properly in every run. It was mostly good at choosing components, though in the third run it built its own product grid on one screen instead of using the library's. Layout rules were hit and miss, and adding more wording didn't fix that.
+
+This is one person's test, done before the December update. Ellis sells Flex, and changed the guidelines between runs. Still, if the results hold for your library, start with component and token rules, and plan to check layout by eye.
+
+## What to watch out for
+
+**Saved isn't published.** Edits save on their own, so it's easy to think you're done. If the agent ignores a new rule, Figma says to check that you published it, and that you're using the right library.
+
+**Publishing can carry other changes with it.** Guidelines go out alongside the library's components, variables, and styles. Look through the list of changes before you publish, so a quick wording fix doesn't ship a half-finished component.
+
+**Read what the agent writes.** Figma tells you to review its edits for accuracy. A wrong rule here can affect every new design made with the library, so have the person who owns the system approve it.
+
+**Outside agents don't get the rules.** This one is easy to miss. You can manage guidelines through MCP, but Figma says using them as context for design or code generation through MCP isn't supported yet. If you build screens with an outside assistant like Claude or Cursor, it needs those rules another way. Figma Make keeps its own guidelines too, inside each Make file.
+
+**Sometimes the component is the problem.** Ellis found that part of what looked like the agent ignoring a rule came from the library itself: product cards with no minimum width, which got squeezed into one row. If the agent keeps getting the same thing wrong, check the component before you add another rule.
+
+**Don't ask the agent if it read the rules.** In Ellis's test, its answers about which guidelines it was using were vague or contradictory. A better check is to prompt for something only your guidelines cover, then see what it does.
+
+**Testing uses credits too.** Each of Ellis's runs cost between 438 and 828 credits, on a plan with 3,000 a month. Some of that went to generated photos and a failed attempt, so your numbers will differ.
+
+**Longer isn't better.** The limit is 200 KB for all files combined, but Figma recommends three to eight focused files under 100 KB in total. Repeating a rule can add processing time and credit use.
+
+**Editing existing designs is weaker.** In October, Figma said guidelines work best when the agent creates something from scratch, and that it was working on consistency for edits.
+
+If you've already uploaded guidelines, open them and look for one rule that's out of date. It's a small job, and a good way to try the new editor.

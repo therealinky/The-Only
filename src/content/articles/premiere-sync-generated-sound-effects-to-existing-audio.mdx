@@ -1,0 +1,94 @@
+---
+title: "Premiere's beta can now time a generated sound effect to audio you already have"
+dek: >-
+  A new Timing menu lets Generate Sound Effects follow a clip in your
+  timeline, a clip in your project, or a file on your computer. You keep
+  the timing, and it supplies the sound.
+format: brief
+evidence: announced
+difficulty: quick
+status: published
+example: false
+publishedAt: 2026-12-26
+updatedAt: 2026-12-26
+lastVerified: 2026-12-26
+reviewedBy: Ana M. Rivas
+disciplines:
+  - Motion & Video
+art: audiosync
+tools:
+  - Adobe Premiere Pro
+sources:
+  - title: "Now in Beta: Sync Actions for Generate Sound Effects in Premiere (Adobe Community, December 23, 2026)"
+    url: https://community.adobe.com/announcements-732/now-in-beta-sync-actions-for-generate-sound-effects-in-premiere-1661378
+    accessed: 2026-12-26
+  - title: "Add generated sound effects to your timeline (Adobe Premiere Help, updated November 10, 2026)"
+    url: https://helpx.adobe.com/premiere/desktop/edit-projects/edit-with-generative-ai/add-generated-sound-effects-to-your-timeline.html
+    accessed: 2026-12-26
+  - title: "Generative Media Tool FAQ (Adobe Premiere Help, updated November 10, 2026)"
+    url: https://helpx.adobe.com/premiere/desktop/edit-projects/edit-with-generative-ai/generative-media-tool-faq.html
+    accessed: 2026-12-26
+  - title: "[Now Released]: Generate Sound Effects and Video in the Premiere Timeline (Adobe Community)"
+    url: https://community.adobe.com/announcements-732/now-released-generate-sound-effects-and-video-in-the-premiere-timeline-1631426
+    accessed: 2026-12-26
+beforeYouUse:
+  clientData: >-
+    Known: Adobe says Premiere's generative features send your prompt and any
+    reference images or videos to the cloud, and that your prompts and media
+    aren't used to train AI models. Not verified: how a reference audio clip
+    is handled. The FAQ was last updated before this beta and doesn't list
+    audio files, so check before you use client recordings as a guide.
+  usageRights: >-
+    Known: Adobe says sound effects come from its own commercially safe
+    model. Not verified: whether using someone else's recording as a timing
+    reference raises any rights questions. Adobe's post doesn't address it.
+  disclosure: >-
+    Known: Adobe says content that includes AI-generated media automatically
+    gets Content Credentials at export. If your client or broadcaster has
+    rules on AI audio, tell them which sounds were generated.
+  accessibility: >-
+    Not applicable: this changes how a sound effect is timed. If the sound
+    matters to the story, it still needs describing in your captions.
+  cost: >-
+    Known: generating sound effects uses generative credits, and Premiere
+    shows how many before you select Generate. Not verified: whether syncing
+    to audio changes that number.
+---
+Adding a sound effect is often two jobs. First you find the right sound, then you nudge it around until it hits on the right frame. Generated effects can help with the first one, but the timing still has to be right.
+
+A December 23 update to Premiere's beta goes after that second job. If you already have audio with the timing you want, Generate Sound Effects can now follow it.
+
+## What changed
+
+In Premiere Beta 27.2.0 (Build 15), the Generate Sound Effects toolbar has a new Timing button. It opens a menu with four choices:
+
+- **Sync to audio** uses a clip you already have to guide the timing and dynamics of the new sound. You can pick it from your timeline, or from the Project panel even if it isn't in your sequence yet.
+- **Your device** does the same with an audio file on your computer.
+- **Sync to video** matches the sound to the action in the picture.
+- **Record guide** lets you record a reference sound yourself.
+
+The first two are the new part. Adobe's help page already described Sync to video and Record guide in November.
+
+The rest works as before. You select a range of up to 30 seconds with the Generative Media Tool, describe the sound, and generate. Premiere gives you four variations to choose from, and the one you pick is a normal audio clip you can trim and move.
+
+## Why it matters for designers
+
+A lot of motion work already has its timing sitting in an audio track. Say you've animated a logo and dropped in placeholder clicks to mark each beat. In theory, you could point the generator at those clicks, ask for "soft wooden taps, dry, close up," and get a new sound with the same rhythm.
+
+The same idea could help when the rhythm in your production audio is right but the sound is thin, like footsteps recorded from across a room. Or you could tap out a pattern on your desk with your phone recording, then use that file.
+
+Those are our examples, not Adobe's, and we haven't tried them. What they have in common is that you decide when the hits land and, since Adobe says the guide shapes dynamics too, how strong they are. The generator fills in what they sound like.
+
+It's a different approach from [Generate Soundscape](/articles/premiere-generate-soundscape-first-pass-ambience-bed/), which works out the sounds from the picture. In the one hands-on test we found for that article, steady rhythms came out better than sharp impacts. A clear audio guide may be a better starting point for hits like those, though nobody we found has tested it.
+
+## What to watch out for
+
+**It's a beta, and an early one.** Adobe says it's still polishing some of the interactions. Try it on a copy of your project, and keep paid deadlines on the release version.
+
+**We only have Adobe's word on accuracy.** We didn't find an independent test. Zoom in and compare the peaks of your guide with the peaks of the result before you trust it.
+
+**Give it a clean guide.** This is our advice, not Adobe's. If your reference has dialogue, music, and traffic in it, it's hard to know which part the tool will follow. Try a short clip with only the sound you care about.
+
+**Mute the guide afterward.** If the reference is in your timeline, you may hear both sounds together. Turn it off, but keep it in the project in case you want to generate again.
+
+**Sometimes a library effect is quicker.** For a single door slam or button click, dragging in a recorded sound and lining it up takes a moment and uses no credits. This looks more useful when there are many hits to match, or when you can't find the sound you want.

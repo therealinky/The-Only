@@ -182,6 +182,8 @@ export const ART_MOTIFS = [
   'inbetween',
   'clipdouble',
   'glasses',
+  'audiosync',
+  'rulesedit',
 ] as const;
 export type ArtMotif = (typeof ART_MOTIFS)[number];
 
@@ -2609,6 +2611,34 @@ const MOTIFS: Record<ArtMotif, Motif> = {
       region(poly([41, 38, 59, 38, 59, 44, 41, 44]), 0.95),
       region(poly([20, 43, 28, 43, 18, 58, 12, 56]), 0.95),
     ],
+  },
+
+  // Two audio tracks stacked, each with the same three sharp hits fading
+  // out, lined up one above the other: a generated sound timed to an
+  // existing one.
+  audiosync: {
+    fills: [4, 38, 72].flatMap((x, i) => {
+      const h = [21, 13, 21][i];
+      const hit = (y: number) => poly([x, y - h, x + 5, y - h * 0.45, x + 13, y - h * 0.2, x + 25, y, x + 13, y + h * 0.2, x + 5, y + h * 0.45, x, y + h]);
+      return [outline(hit(22), 0.95), outline(hit(78), 0.55)];
+    }),
+    strokes: [],
+    tones: [],
+  },
+  // A page of rules, one marked with a check and one with a cross, and a
+  // pencil over its corner: editing a design system's dos and don'ts.
+  rulesedit: {
+    fills: [
+      outline(poly([92, 34, 100, 42, 70, 78, 62, 70]), 0.95),
+      outline(poly([59, 74, 66, 81, 54, 88]), 0.95),
+    ],
+    strokes: [
+      poly([54, 96, 4, 96, 4, 4, 74, 4, 74, 44]),
+      poly([12, 26, 18, 33, 29, 17]),
+      poly([13, 48, 27, 64]),
+      poly([27, 48, 13, 64]),
+    ],
+    tones: [region(box(37, 20, 64, 29), 0.6), region(box(37, 52, 58, 60), 0.6)],
   },
 
   // A target with its lower-right quarter open and a large pointer cursor
