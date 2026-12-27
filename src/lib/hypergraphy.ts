@@ -184,6 +184,8 @@ export const ART_MOTIFS = [
   'glasses',
   'audiosync',
   'rulesedit',
+  'contextarea',
+  'letterlift',
 ] as const;
 export type ArtMotif = (typeof ART_MOTIFS)[number];
 
@@ -2639,6 +2641,30 @@ const MOTIFS: Record<ArtMotif, Motif> = {
       poly([27, 48, 13, 64]),
     ],
     tones: [region(box(37, 20, 64, 29), 0.6), region(box(37, 52, 58, 60), 0.6)],
+  },
+  // A canvas inside a frame, faintly shaded all over, with one small solid
+  // patch and a brush touching it: everything the AI can see, and the one
+  // part it's allowed to repaint.
+  contextarea: {
+    fills: [
+      outline(box(22, 36, 54, 66), 0.95),
+      outline(poly([90, 4, 98, 12, 76, 38, 67, 29]), 0.95),
+      outline(poly([64, 33, 72, 41, 58, 48]), 0.95),
+    ],
+    strokes: [poly([74, 14, 4, 14, 4, 90, 94, 90, 94, 28])],
+    tones: [region(box(4, 14, 62, 27), 0.26), region(box(4, 27, 13, 75), 0.26), region(box(4, 75, 94, 90), 0.26), region(box(72, 52, 94, 75), 0.26)],
+  },
+  // A solid poster with a T-shaped hole in it, and the T standing beside
+  // it: lettering lifted out of a flat design as its own layer.
+  letterlift: {
+    fills: [
+      ...[box(2, 6, 54, 24), box(2, 22, 10, 94), box(46, 22, 54, 94), box(2, 38, 20, 94), box(36, 38, 54, 94), box(2, 72, 54, 94)].map(
+        (points) => ({ points, kind: 'solid' as const, tone: 0.95 }),
+      ),
+      outline(poly([62, 24, 98, 24, 98, 38, 88, 38, 88, 72, 72, 72, 72, 38, 62, 38]), 0.95),
+    ],
+    strokes: [],
+    tones: [],
   },
 
   // A target with its lower-right quarter open and a large pointer cursor
