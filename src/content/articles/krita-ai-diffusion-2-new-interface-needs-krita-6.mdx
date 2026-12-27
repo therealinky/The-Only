@@ -1,0 +1,130 @@
+---
+title: "Krita's AI plugin has a new interface that shows what the AI can see and change"
+dek: >-
+  Version 2 of the free Krita AI Diffusion plugin adds a context preview, a
+  row of results you can click, and live painting in the main panel. It only
+  runs on Krita 6, which Krita itself still calls more experimental.
+format: brief
+evidence: announced
+difficulty: moderate
+status: published
+example: false
+publishedAt: 2026-12-27
+updatedAt: 2026-12-27
+lastVerified: 2026-12-27
+reviewedBy: Ana M. Rivas
+disciplines:
+  - Illustration
+art: contextarea
+tools:
+  - Krita
+  - Krita AI Diffusion
+sources:
+  - title: "krita-ai-diffusion v2.0.1 release notes (GitHub, December 13, 2026)"
+    url: https://github.com/Acly/krita-ai-diffusion/releases/tag/v2.0.1
+    accessed: 2026-12-27
+  - title: "Version 2.x migration (Krita AI Handbook)"
+    url: https://docs.interstice.cloud/v2-migration/
+    accessed: 2026-12-27
+  - title: "Plugin Installation (Krita AI Handbook)"
+    url: https://docs.interstice.cloud/installation/
+    accessed: 2026-12-27
+  - title: "First Steps (Krita AI Handbook)"
+    url: https://docs.interstice.cloud/basics/
+    accessed: 2026-12-27
+  - title: "Krita 5.3.5 Released! (Krita, November 25, 2026)"
+    url: https://krita.org/en/posts/2026/krita-5.3.5-released/
+    accessed: 2026-12-27
+  - title: "Download Krita 5.3.5 (Krita)"
+    url: https://krita.org/en/download/
+    accessed: 2026-12-27
+  - title: "New live mode button placement is a regression for rapid image iteration (GitHub issue, December 21, 2026)"
+    url: https://github.com/Acly/krita-ai-diffusion/issues/2718
+    accessed: 2026-12-27
+  - title: "[Bug] Switching between region prompts causes two regions to temporarily share the same prompt (GitHub issue, December 25, 2026)"
+    url: https://github.com/Acly/krita-ai-diffusion/issues/2721
+    accessed: 2026-12-27
+  - title: "Image Generation Cloud (Interstice)"
+    url: https://www.interstice.cloud/service
+    accessed: 2026-12-27
+  - title: "Privacy Policy (Interstice, updated April 4, 2024)"
+    url: https://www.interstice.cloud/privacy
+    accessed: 2026-12-27
+  - title: "MAT Inpaint models (Acly/MAT, Hugging Face)"
+    url: https://huggingface.co/Acly/MAT
+    accessed: 2026-12-27
+  - title: "Allow LaMa instead of MAT as the required inpaint pre-fill model (licensing) (GitHub Discussions, December 15, 2026)"
+    url: https://github.com/Acly/krita-ai-diffusion/discussions/2708
+    accessed: 2026-12-27
+beforeYouUse:
+  clientData: >-
+    Known: the plugin can run on your own computer, and its privacy policy
+    says no information is exchanged when it's used offline. If you use the
+    paid cloud service instead, Interstice says it doesn't store your input
+    images or results, apart from temporary storage that may be needed to
+    transfer large images. New in version 2: the plugin can fetch thumbnails
+    and keywords for add-on models from civitai.com. You can turn that off in
+    the plugin's settings.
+  usageRights: >-
+    Known: Interstice says you own the images you make with its cloud
+    service. On your own computer, each AI model has its own license. One
+    helper model used for filling areas, MAT, is listed under a
+    non-commercial license, and a user preparing a comic for sale says the
+    plugin won't connect to a custom server without it. Not verified: what
+    that license means for artwork you sell. Check before using local
+    results in paid work.
+  disclosure: >-
+    Known: Interstice says images made with its cloud service carry a tag
+    marking them as AI-generated when you export them from the plugin's
+    history, and that customers in the EU also get an invisible watermark.
+    Not verified: whether images generated on your own computer are tagged.
+  accessibility: >-
+    Not applicable: this changes how you work inside a painting app, not how
+    accessible the finished artwork is.
+  cost: >-
+    Known: Interstice describes the plugin as free on your own hardware. The
+    handbook says to allow at least 10 GB for models, and that more than 50 GB
+    isn't unusual. The optional cloud service has a limited free trial, then
+    sells tokens starting at 10 euros for 5,000.
+---
+You select a character's sleeve, ask the AI to repaint it, and it comes back in the wrong light. Did it ignore the rest of the painting, or did it never see it? Until this month, Krita's AI plugin had no preview to help you tell.
+
+Version 2 of Krita AI Diffusion puts the answer next to the Generate button. It's part of a full interface redesign, and it changes several steps in [our November workflow](/articles/krita-ai-diffusion-rough-sketch-to-finished-illustration/) for keeping your own drawing in charge.
+
+## What changed
+
+Version 2.0.1 came out on December 13, about a week after a beta. The plugin is a third-party project, not part of Krita. Here's what you'll notice first:
+
+- **A context preview.** A small picture beside Generate shows what the AI will see and which part of your canvas it can change. Click it to adjust either one, or how the edges blend. The handbook says it can fall behind your canvas, so hover over it to refresh it before you trust it.
+- **A row of results.** Hover over a thumbnail to preview it on the canvas, and click to add it as a new layer. The full history is still there, now in its own panel with search and favorites.
+- **Live painting in the main panel.** Live mode, which updates the AI's version as you paint, used to be a separate workspace. Now it's a button next to Generate, and its preview can sit in its own window.
+- **A Generate and Edit switch.** Generate mode is for describing what should be there. Edit mode is for giving an instruction about what to change. Each keeps its own prompt.
+- **Control layers with thumbnails.** These are the sketches or poses that guide the AI. Each one now shows as a small image with a slider for how closely the result should follow it.
+
+A few things are gone, including Live Recording, the custom fill modes, and DirectML support. The [migration guide](https://docs.interstice.cloud/v2-migration/) lists what was removed and where everything else went.
+
+## Why it matters for designers
+
+The context preview is the part we'd look at first, because it separates two ideas that are easy to mix up. One is what the AI can look at. The other is what it's allowed to touch.
+
+Go back to that sleeve. You might want the AI to look at the whole figure, so it can pick up the light and the fabric, but only repaint the cuff. The handbook says a larger context makes the result more coherent, though it's also slower and more expensive.
+
+So if a repainted area doesn't belong with the rest of your picture, check the preview before you rewrite the prompt. The AI may just need to see more of the painting.
+
+If you're following our November workflow, the idea hasn't changed: your sketch sets the composition, and each result arrives on its own layer. The differences are where you click. Results are added from the thumbnail row, Live is beside Generate, and you need Krita 6 instead of Krita 5.
+
+## What to watch out for
+
+**Krita 6 is the big catch.** Version 2 of the plugin doesn't run on Krita 5. But when Krita released 5.3.5 and 6.0.5 together in November, it called 5.3.5 suitable for productive work and 6.0.5 "more experimental." If you have a commission due, stay on Krita 5 with the latest 1.x version of the plugin, which is what the handbook recommends for Krita 5.
+
+**Get Krita 6 from the right place.** Krita's main download page only offers 5.3.5. The 6.0.5 downloads are further down the [November release post](https://krita.org/en/posts/2026/krita-5.3.5-released/). If you plan to run the AI on your own computer, the handbook also warns that some parts can't be installed with the Windows Store, Steam, or Linux Flatpak versions of Krita.
+
+**A portable copy isn't fully separate.** On Windows, you can try Krita 6 from a portable zip file without replacing your installed version. Krita says the two still share settings and custom resources, so back those up first.
+
+**Not everyone likes the new Live mode.** One user [reported on December 21](https://github.com/Acly/krita-ai-diffusion/issues/2718) that they can no longer pause Live and then apply the result, because the apply buttons disappear when it's off. They also miss having a separate strength setting for Live. That's one person's experience, but if you rely on Live for quick fixes, try it before you switch.
+
+**Check your prompts if you use regions.** Regions let you give different parts of the picture their own prompts. An [open bug report](https://github.com/Acly/krita-ai-diffusion/issues/2721) from December 25 says that switching between them can briefly give two regions the same prompt, and that generating at that moment uses the wrong one. The person says it doesn't happen every time.
+
+**You still need a strong computer, or the cloud.** The handbook lists an NVIDIA RTX 2060 or better, Apple's M-series chips, Intel Arc cards with 8 GB, or a supported AMD card. It says running without one works but is very slow.
+
+If version 1 is working for you, there's no rush. The new preview is a good reason to try version 2 on a personal piece, with your paid work left where it is.

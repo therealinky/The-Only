@@ -1,0 +1,123 @@
+---
+title: "Ideogram's Layerize splits a flat ad into layers, with text you can retype"
+dek: >-
+  Upload a finished JPEG or PNG and get back a background, separate objects,
+  and, if you ask for it, editable text. The hidden parts are guesses, the
+  fonts are close matches, and we found no mention of a layered PSD.
+format: brief
+evidence: researched
+difficulty: quick
+status: published
+example: false
+publishedAt: 2026-12-27
+updatedAt: 2026-12-27
+lastVerified: 2026-12-27
+reviewedBy: Ana M. Rivas
+disciplines:
+  - Brand & Graphic
+  - Photo & Imaging
+art: letterlift
+tools:
+  - Ideogram
+sources:
+  - title: "Scale creative production with Ideogram 4.6 Layerize (Ideogram)"
+    url: https://ideogram.ai/models/ideogram-4.6-layerize/
+    accessed: 2026-12-27
+  - title: "Split any image into editable layers (Ideogram)"
+    url: https://ideogram.ai/tools/image-to-layers/
+    accessed: 2026-12-27
+  - title: "Layerize a design with Ideogram 4.6 Layerize (Ideogram API Docs)"
+    url: https://developer.ideogram.ai/v2/api-reference/images/layerize/ideogram-4-6
+    accessed: 2026-12-27
+  - title: "Text and Layers (Ideogram Docs)"
+    url: https://docs.ideogram.ai/edit/text-and-layers
+    accessed: 2026-12-27
+  - title: "Ideogram (Ideogram homepage and FAQ)"
+    url: https://ideogram.ai/
+    accessed: 2026-12-27
+  - title: "Plans and Credits (Ideogram Docs)"
+    url: https://docs.ideogram.ai/plans-and-billing/available-plans
+    accessed: 2026-12-27
+  - title: "Terms of Service (Ideogram, revised August 14, 2024)"
+    url: https://ideogram.ai/legal/tos/
+    accessed: 2026-12-27
+  - title: "Ideogram 4.6 Layerize: Turn Flat Game Art into Layers for Parallax, UI and Banners, by Ivan Murzak (AI Game Dev, December 23, 2026)"
+    url: https://ai-game.dev/blog/ideogram-4-6-layerize-game-art-layers
+    accessed: 2026-12-27
+  - title: "Editable text (Ideogram 4.6 Layerize guide, Runware Docs)"
+    url: https://runware.ai/docs/models/ideogram-4-6-layerize/guides/rewriting-copy
+    accessed: 2026-12-27
+  - title: "Layer decomposition (Ideogram 4.6 Layerize guide, Runware Docs)"
+    url: https://runware.ai/docs/models/ideogram-4-6-layerize/guides/layer-decomposition
+    accessed: 2026-12-27
+  - title: "Update an Old Worksheet with Ideograms Newest Model 4.6 Layerize, by Phillip Alcock (AI for Teachers, partnership post, December 22, 2026)"
+    url: https://aiworkflowsforteachers.substack.com/p/update-an-old-worksheet-with-ideograms
+    accessed: 2026-12-27
+beforeYouUse:
+  clientData: >-
+    Known: Ideogram says images made in a personal account without a plan are
+    public, including ones made with purchased credits. New images stay
+    private on Plus, Pro, Max, Team, and Enterprise until you publish them.
+    It also says Enterprise inputs aren't used to train its shared models.
+    Not verified: whether uploads on other plans can be used for training.
+  usageRights: >-
+    Known: Ideogram's terms say it doesn't claim ownership of what you upload
+    or what you get back, and that you can use results commercially. That
+    doesn't give you rights to someone else's design, so only split artwork
+    you're allowed to change. Not verified: the license terms for each font
+    it substitutes.
+  disclosure: >-
+    Not verified: we didn't find Ideogram saying whether the layers carry an
+    AI label. The areas behind objects are generated, so tell your client if
+    their rules cover AI-made imagery.
+  accessibility: >-
+    Not applicable: this splits an image into parts. If the new version goes
+    online, it still needs alt text, and changed text needs a contrast check.
+  cost: >-
+    Known: through the API, Ideogram charges $0.04 per image plus $0.03 per
+    foreground layer, up to $0.94. In the app, new accounts start with no
+    free credits, and pay-as-you-go starts at $10. Not verified: the credit
+    price in the app, which we couldn't see without signing in.
+---
+A client wants last year's sale banner with a new date. The designer who made it has moved on, and all anyone can find is a JPEG.
+
+Ideogram's new tool is built for that file. Layerize, released December 22, takes a finished image apart so you can change one piece without rebuilding the rest. In the most detailed test we found, it did well on clean graphic layouts and struggled with soft edges and overlapping body parts.
+
+## What changed
+
+You upload a JPEG, PNG, or WebP. Ideogram 4.6 Layerize returns a filled-in background, plus each object on its own transparent layer. You can let it decide what to separate, or tell it in a prompt. Ideogram's example is keeping a bottle's cap, label, and lettering together.
+
+Text needs an extra step. By default, lettering comes back as a picture. Turn on Editable text and you get text layers you can rewrite, set in the closest match from Ideogram's font library. Lettering it can't rebuild stays as an image.
+
+This is separate from Layerize text, an older tool in Ideogram's Studio editor that only handles the words. It also joins a growing group. Google's Nano Banana 3 [can split images too](/articles/nano-banana-3-split-flat-images-into-layers-transparent-backgrounds/), and Ideogram's own page lets you run your image through that model instead.
+
+## Why it matters for designers
+
+Changing a price on a flat ad usually means patching the background, finding the font, and setting the line again. If the split is clean, you skip most of that and go straight to the new price.
+
+The most useful test we found is from [AI Game Dev](https://ai-game.dev/blog/ideogram-4-6-layerize-game-art-layers), which makes AI tools for game developers and says it plans to add Layerize to its own app. It tried four flat images, which it had made with Ideogram:
+
+- **A game menu** went best. It came apart into 13 pieces, with blank buttons and all seven pieces of text read correctly.
+- **A banner** was rebuilt with Spanish text. The artwork stayed the same, but the replacement font was visibly chunkier than the original, and the longer words had to shrink to fit.
+- **A landscape** split well around clear objects like a bridge and crates. When the tester asked for finer cuts, the cliffs tore.
+- **A character** cut into parts for animation wasn't usable. It had ragged edges, flat patches, and a gap in the neck.
+
+It's one small test, and each setting was run once. Still, it suggests where to start: posters, ads, and social graphics made of distinct shapes and printed type. That lines up with Ideogram's own advice, which is to use images with clear objects and printed text.
+
+## What to watch out for
+
+**What's behind an object is a guess.** Layerize paints in whatever was covered. Ideogram tells you to check fine details and shadows before publishing, especially when one object hid most of another. Be extra careful with products, where an invented label or seam could be plain wrong.
+
+**Long shadows can go missing.** Runware, which offers the model through its own service, says a long shadow in a photo can disappear from both the background and the object unless your prompt asks to keep it.
+
+**Read every word again.** Runware also warns that partly hidden text can be read as a different word. Compare names, prices, and dates with the original.
+
+**Put your real font back.** If you know the brand typeface, use the split to recover the layout, then set the text yourself in your design app.
+
+**Check the size before you print.** Ideogram's developer docs say results are capped at 2,048 pixels on the long side by default, or 4,096 with the 2K setting. That's fine for most social posts, but it may be too small for a large poster.
+
+**Don't count on a PSD.** The same docs describe image layers, SVG text, and an HTML download. We didn't find a layered Photoshop or Illustrator file mentioned anywhere, and we couldn't confirm what the app lets you download. In a [partnership post](https://aiworkflowsforteachers.substack.com/p/update-an-old-worksheet-with-ideograms) for teachers, the author used browser code to show single layers and suggested Google Slides as a fallback. Test the way out with one image before you promise a client anything.
+
+**Pay-as-you-go images are public.** Ideogram says buying credits without a subscription doesn't make your images private. Don't upload an unreleased campaign that way.
+
+**Ask for the source file first.** It's the least exciting tip here, but one email to the client or their old agency might get you the real layers, with the real fonts and nothing invented.
