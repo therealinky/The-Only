@@ -13,7 +13,7 @@ status: published
 reviewedBy: Ana M. Rivas
 example: false
 publishedAt: 2026-11-30
-updatedAt: 2026-11-30
+updatedAt: 2026-12-27
 lastVerified: 2026-11-30
 disciplines:
   - Illustration
@@ -27,10 +27,19 @@ sources:
     accessed: 2026-11-30
   - title: "First Steps (Krita AI Handbook)"
     url: https://docs.interstice.cloud/basics
-    accessed: 2026-11-30
+    accessed: 2026-12-27
+  - title: "Plugin Installation (Krita AI Handbook)"
+    url: https://docs.interstice.cloud/installation/
+    accessed: 2026-12-27
+  - title: "Version 2.x migration (Krita AI Handbook)"
+    url: https://docs.interstice.cloud/v2-migration/
+    accessed: 2026-12-27
+  - title: "Krita 5.3.5 Released! (Krita, November 25, 2026)"
+    url: https://krita.org/en/posts/2026/krita-5.3.5-released/
+    accessed: 2026-12-27
   - title: "Control Layers (Krita AI Handbook)"
     url: https://docs.interstice.cloud/control-layers
-    accessed: 2026-11-30
+    accessed: 2026-12-27
   - title: "Regions (Krita AI Handbook)"
     url: https://docs.interstice.cloud/regions
     accessed: 2026-11-30
@@ -94,9 +103,11 @@ beforeYouUse:
 ---
 Krita AI Diffusion is a free, open-source plugin that brings image generation into Krita, the free painting app. What makes it interesting for illustrators, including ones who are wary of AI, is that it's built around guiding generation with your own drawing rather than a text prompt alone. This piece pulls together the plugin's handbook, a couple of independent walkthroughs, and a community thread on using it for comics, plus general Krita know-how. It's a synthesis of published sources, not a workflow we've tested end to end ourselves.
 
+**Updated December 27:** version 2 of the plugin came out in December with a redesigned panel, and it needs Krita 6. The approach here is the same, but some buttons have moved. The steps below cover both versions.
+
 The core idea: your sketch becomes a control layer, so your composition and line placement stay put, and you decide how much the AI is allowed to change at each pass.
 
-1. **Install Krita and the plugin.** The plugin needs Krita 5.2.0 or newer. Download the plugin's ZIP from its GitHub releases page, then in Krita go to Tools > Scripts > Import Python Plugin from File and point it at the ZIP. Restart Krita, open the docker under Settings > Dockers > AI Image Generation, and click Configure to set up a local server or connect to one. Expect a sizable download for models. Older walkthroughs from 2023 describe ticking ControlNet options by hand during setup; menus have moved since, so follow the current installation guide rather than an old screenshot.
+1. **Install Krita and the plugin.** Which version you need depends on your copy of Krita: the latest 2.x release for Krita 6, or the latest 1.x release for Krita 5. If you have paid work on the go, Krita 5 is the safer choice, since Krita calls 5.3.5 suitable for productive work and 6.0.5 "more experimental." Download the matching ZIP from the plugin's GitHub releases page, then in Krita go to Tools > Scripts > Import Python Plugin from File and point it at the ZIP. Restart Krita, open the docker under Settings > Dockers > AI Image Generation, and click Configure to set up a local server or connect to one. Expect a sizable download for models. Older walkthroughs from 2023 describe ticking ControlNet options by hand during setup; menus have moved since, so follow the current installation guide rather than an old screenshot.
 
 2. **Start small.** The handbook recommends a modest canvas size while you experiment, since bigger images take longer to generate. You can work at full size later; the plugin is designed to handle large canvases by resizing behind the scenes.
 
@@ -104,11 +115,11 @@ The core idea: your sketch becomes a control layer, so your composition and line
 
 4. **Turn the sketch into a control layer.** With the sketch layer selected, click Add control layer in the plugin docker and choose a sketch mode. The handbook groups three for hand-drawn input: Scribble for rough marks, Line Art for cleaner lines, and Soft Edge for something in between. Pick the one that matches how finished your drawing is. If you have a pose or a 3D blockout instead of a sketch, Pose and Depth modes do the same job from that kind of input.
 
-5. **Set the control strength.** Each control layer has a strength slider. Higher strength makes the result stick more closely to your lines. Under advanced options there's also a range setting that limits which part of the generation process the control applies to. The handbook's tip is that broad composition gets decided early and details late, so if you want your layout locked but some freedom in the details, keep the control active early and let it end before the last steps.
+5. **Set the control strength.** Each control layer has a strength slider. In version 2, it sits under the layer's thumbnail. Higher strength makes the result stick more closely to your lines. Under advanced options (click the thumbnail in version 2) there's also a range setting that limits which part of the generation process the control applies to. The handbook's tip is that broad composition gets decided early and details late, so if you want your layout locked but some freedom in the details, keep the control active early and let it end before the last steps.
 
-6. **Write a short prompt and generate.** Describe the subject and the style you're after. You can generate several results and compare them in the plugin's history before committing. Nothing lands on your canvas until you click Apply, and each applied result comes in as a new layer on top, leaving your sketch untouched underneath.
+6. **Write a short prompt and generate.** Describe the subject and the style you're after. You can generate several results and compare them before committing. In version 2, they appear in a row of thumbnails: hover over one to preview it, and click it to add it to your canvas. In version 1, they're in the plugin's history, and nothing lands on your canvas until you click Apply. Either way, each applied result comes in as a new layer on top, leaving your sketch untouched underneath.
 
-7. **Try Live mode for quick exploration.** Live mode regenerates as you draw, trading quality for speed. The handbook notes it keeps the seed fixed, so the image only changes when your drawing does. That makes it a good way to see how moving a shape or a line changes the result before you do a proper generation. Of the sources we read, one of the early walkthroughs leans on Live as the headline feature, while the handbook and the comics thread treat full generations with control layers as the main path. In practice they work well together: explore in Live, then render properly.
+7. **Try Live mode for quick exploration.** In version 2, it's a button next to Generate. In version 1, it's a separate workspace. Live mode regenerates as you draw, trading quality for speed. The handbook notes it keeps the seed fixed, so the image only changes when your drawing does. That makes it a good way to see how moving a shape or a line changes the result before you do a proper generation. Of the sources we read, one of the early walkthroughs leans on Live as the headline feature, while the handbook and the comics thread treat full generations with control layers as the main path. In practice they work well together: explore in Live, then render properly.
 
 8. **Refine instead of regenerating.** This is where you keep control. Lower the main strength slider below 100% and the button changes from Generate to Refine, so the plugin works from what's already on the canvas instead of starting over. The handbook suggests that 30% to 70% is the useful range for most refinement, and to lower it further as you get closer to finished so it doesn't drift away from your hand-drawn work. Remember to apply a result before refining it, or you may end up refining a blank canvas.
 
