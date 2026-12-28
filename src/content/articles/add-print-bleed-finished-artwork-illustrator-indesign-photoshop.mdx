@@ -42,26 +42,32 @@ sources:
   - title: "Generate vector graphics to expand artwork (Adobe Illustrator Help, updated October 27, 2025)"
     url: https://helpx.adobe.com/illustrator/desktop/use-generative-ai/expand-artwork-with-generative-expand.html
     accessed: 2026-12-28
+  - title: "Generate content to expand images (Adobe Illustrator Help, updated August 18, 2026)"
+    url: https://helpx.adobe.com/illustrator/desktop/use-generative-ai/expand-images-with-generative-expand.html
+    accessed: 2026-12-28
   - title: "Extend images beyond borders (Adobe InDesign Help, updated July 8, 2026)"
     url: https://helpx.adobe.com/indesign/desktop/add-graphics-and-media/add-edit-graphics/extend-an-image-beyond-its-border.html
     accessed: 2026-12-28
   - title: "Explore beyond the canvas with Generative Expand (Adobe Photoshop Help, updated February 23, 2026)"
     url: https://helpx.adobe.com/photoshop/desktop/create-open-import-images/create-images/explore-beyond-the-canvas-with-generative-expand.html
     accessed: 2026-12-28
+  - title: "Generate sharper variations with Enhance Detail (Adobe Photoshop Help, updated February 23, 2026)"
+    url: https://helpx.adobe.com/photoshop/desktop/create-open-import-images/create-images/generate-sharper-variations-with-enhance-detail.html
+    accessed: 2026-12-28
   - title: "How to Add Bleed to Your Artwork: 7 Methods That Work (Printkeg)"
     url: https://www.printkeg.com/blogs/tips/how-to-add-bleed-to-artwork
-    accessed: 2026-12-28
-  - title: "6 Ways to Add Bleed (and How to Choose the Best One) (SinaLite Printer Success, October 5, 2018)"
-    url: https://sinalite.com/printersuccess/6-ways-to-add-bleed-and-how-to-choose-the-best-one/
     accessed: 2026-12-28
   - title: "Photoshop, Firefly Fill and expand model. Everything that's new (PhotoshopCAFE)"
     url: https://photoshopcafe.com/photoshop-firefly-fill-and-expand-model-new-features-and-comparision/
     accessed: 2026-12-28
-  - title: "Generative Expand is Now Altering the Original Image. Only Want Expanded Portion Added (Adobe Community thread)"
+  - title: "Generative Expand is Now Altering the Original Image. Only Want Expanded Portion Added (Adobe Community thread, May 2025)"
     url: https://community.adobe.com/questions-712/generative-expand-is-now-altering-the-original-image-only-want-expanded-portion-added-1179310
     accessed: 2026-12-28
   - title: "Generative credits FAQ (Adobe Help, updated November 27, 2026)"
     url: https://helpx.adobe.com/creative-cloud/apps/generative-ai/generative-credits-faq.html
+    accessed: 2026-12-28
+  - title: "Creative Cloud generative AI features (Adobe Help)"
+    url: https://helpx.adobe.com/creative-cloud/apps/generative-ai/creative-cloud-generative-ai-features.html
     accessed: 2026-12-28
   - title: "Our approach to generative AI with Adobe Firefly (Adobe)"
     url: https://www.adobe.com/ai/overview/firefly/gen-ai-approach.html
@@ -87,23 +93,27 @@ beforeYouUse:
   cost: >-
     Known: Adobe says most standard generative features use 1 credit per
     generation, and that plans such as Creative Cloud Pro include unlimited
-    standard generations. Not verified: the exact rate for Illustrator's Print
-    Bleed or InDesign's Generative Expand.
+    standard generations. It lists Generative Expand as a standard feature in
+    Photoshop, Illustrator, and InDesign. Not verified: the exact rate for
+    each one. Print Bleed isn't listed by name.
 ---
 A client approves the flyer. You go to export it and notice the background photo stops exactly at the trim line. Or a finished piece arrives as a flat JPEG, at final size, and nobody can find the original.
 
-Bleed is the extra artwork past the trim line that gives the cutter room to drift. Illustrator, InDesign, and Photoshop can each generate it now, but they work differently, and sometimes you don't need them. This workflow is put together from Adobe's documentation, guides from two print companies, and a Photoshop tutorial, plus general production knowledge. We haven't tested it end to end.
+Bleed is the extra artwork past the trim line that gives the cutter room to drift. Illustrator, InDesign, and Photoshop can each generate it now, but they work differently, and sometimes you don't need them. This workflow is put together from Adobe's documentation, a guide from the print company Printkeg, and a Photoshop tutorial, plus general production knowledge. We haven't tested it end to end.
 
-1. **Get the printer's number, then look for bleed you already have.** Both print guides give 0.125 inches per side as the usual figure, but requirements vary, so ask. Then check whether the missing art is just hidden. In InDesign, drag the image frame out to the bleed guide and see if there's more photo behind it. In Illustrator, look for a clipping mask at the trim edge. Real artwork beats generated artwork every time.
+1. **Get the printer's number, then look for bleed you already have.** Printkeg gives 0.125 inches per side as the standard figure, but requirements vary, so ask. Then check whether the missing art is just hidden. In InDesign, drag the image frame out to the bleed guide and see if there's more photo behind it. In Illustrator, look for a clipping mask at the trim edge. Real artwork beats generated artwork every time.
 
 2. **Rule out the simple fixes.** These don't generate anything, and they're often the better choice:
    - **Flat color or a simple gradient:** extend the background shape. In a flat image, sample the edge color and fill the new area.
    - **Nothing important near the edge:** scale the art up slightly. Taking an 8 × 10 inch print to 8.25 × 10.25 is about a 3% enlargement. The smaller the piece, the worse this gets. By our math, a 3.5 × 2 inch business card needs about 12.5% to cover its short side, which is a visible crop.
-   - **Paper grain, watercolor, or film grain:** mirror a thin strip of the edge outward. One print guide prefers this to stretching, because stretching smears texture. The other warns that a mirrored edge can look nonsensical, so watch for faces, objects, and lettering.
+   - **Paper grain, watercolor, or film grain:** mirror a thin strip of the edge outward. Printkeg prefers this to stretching, which smears texture. Watch for faces, objects, and lettering near the edge, since a mirrored copy of those will look odd.
+   - **Photos and detailed art:** try Photoshop's Content-Aware Fill on the empty bleed area. Printkeg points out that it samples your own artwork and doesn't use a generative model. For stubborn spots like sky or foliage, it suggests the clone stamp with a large, soft brush.
 
 3. **If the art is vector, use Print Bleed in Illustrator.** Set the bleed under File > Document Setup, then select the Print Bleed icon at the upper-right corner of the bleed boundary. You get three variations made of vector graphics, built on a copy of your artwork. Preview them, then select Done. In the Layers panel, the new pieces sit in an Expanded Art group, separate from Original Art, so you can fix a stray shape by hand.
 
-   Unlock your artwork first, since locked objects can't expand. Adobe also lists things it will try to match visually without generating as the real thing, including placed raster images, meshes, blends, brush paths, and freeform gradients. If your edge is mostly one of those, expect cleanup, or use step 5.
+   Unlock your artwork first, since locked objects can't expand. Adobe also lists things it will try to match visually without generating as the real thing, including placed raster images, meshes, blends, brush paths, and freeform gradients. If your edge is mostly one of those, expect cleanup.
+
+   If the edge is a placed photo, Illustrator has a separate option. Select the photo, choose Crop Image, drag the frame past the edge, and select Generate. Your original stays in the Layers panel as a hidden object.
 
 4. **If it's a photo in a layout, use Generative Expand in InDesign.** Save a copy of the image first, because the selected variation replaces the original in your document. Drag the frame out to the bleed guide so there's empty space around the photo, then choose Generative Expand from the Contextual Task Bar and select Generate. Try it without a prompt first. You want more of the same background, not a new idea.
 
@@ -111,17 +121,19 @@ Bleed is the extra artwork past the trim line that gives the cutter room to drif
 
 5. **If all you have is a flat image, use Photoshop, and protect the original.** Duplicate the image layer. Then drag the Crop tool outward to the bleed size and use Generative Expand with the prompt left blank.
 
-   People on Adobe's forum have noticed that the result can creep into the original image to blend the seam. An Adobe community manager's suggested alternative is to place the image on a larger canvas, select only the empty area around it, and use Generative Fill there. Either way, keep the untouched original on top while you compare. If the seam shows, mask just that spot instead of accepting changes across the whole edge.
+   Check that the original hasn't changed, too. In a May 2025 thread on Adobe's forum, users reported Generative Expand altering part of the existing image. That was before the current Firefly Fill & Expand model, and we don't know if it still happens. The alternative an Adobe community manager suggested there is to place the image on a larger canvas, select only the empty area around it, and use Generative Fill there. Either way, keep the untouched original on top while you compare. If the seam shows, mask just that spot instead of accepting changes across the whole edge.
 
 6. **Do the resolution math before a big piece.** The PhotoshopCAFE tutorial, written after a January 2026 update, explains that Photoshop's Firefly Fill & Expand model makes a result of up to 2,048 × 2,048 pixels and stretches it to cover your selection. The author still calls that too low for high-resolution print. So an 11 inch edge at 300 ppi, which is 3,300 pixels long, would be stretched to roughly 185 ppi if you filled it in one go. Filling the edge in shorter, overlapping sections should help. That's our suggestion, not something we've measured, and more sections mean more seams to check.
 
-7. **Check the trim line, not just the bleed.** Put guides at the trim and look along all four edges at 100%. One print guide warns that a generated detail, like an extra petal or a shifted horizon, can creep inside the trim, where it will print. It puts cutting tolerance at roughly 1/16 inch either way, so a sliver of generated bleed can show on the finished piece too. Look hard at the corners, and at anything with a pattern, a straight line, or letters.
+   Photoshop's Enhance Detail can also help. Adobe says it sharpens Generative Fill variations, as long as they're larger than 1,024 pixels. Select the variation in the Properties panel, then select the Enhance Detail icon. It makes a copy, so you can compare the two.
+
+7. **Check the trim line, not just the bleed.** Put guides at the trim and look along all four edges at 100%. Printkeg warns that a generated detail, like an extra petal or a shifted horizon, can creep inside the trim, where it will print. It puts cutting tolerance at roughly 1/16 inch either way, so a sliver of generated bleed can show on the finished piece too. Look hard at the corners, and at anything with a pattern, a straight line, or letters.
 
 8. **Export with the bleed included and ask for a proof.** In InDesign or Illustrator, turn on the document's bleed settings when you save the PDF. From Photoshop, export at the full bleed size and tell the printer the trim size. Then open the file and measure it. An 8.5 × 11 inch flyer with 0.125 inch bleed should be 8.75 × 11.25.
 
 ## Why it matters for designers
 
-Fixing bleed is one of the more defensible uses of generative AI. You're not asking for an idea. You're asking for another eighth of an inch of sky, most of which goes in the recycling bin. One of the print guides makes a similar point, while also saying that artists who want nothing to do with generative tools have a legitimate position. Step 2 covers a lot of files without them.
+Fixing bleed is one of the more defensible uses of generative AI. You're not asking for an idea. You're asking for another eighth of an inch of sky, most of which goes in the recycling bin. Printkeg makes a similar point, while also saying that artists who want nothing to do with generative tools have a legitimate position. Step 2 covers a lot of files without them.
 
 The judgment is still yours. A tool can continue a texture, but it doesn't know the client's logo needs room, or that the illustrator would hate seeing their brushwork faked. If the art is someone else's, ask before extending it.
 
