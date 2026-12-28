@@ -186,6 +186,8 @@ export const ART_MOTIFS = [
   'rulesedit',
   'contextarea',
   'letterlift',
+  'bleededge',
+  'codecanvas',
 ] as const;
 export type ArtMotif = (typeof ART_MOTIFS)[number];
 
@@ -2653,6 +2655,41 @@ const MOTIFS: Record<ArtMotif, Motif> = {
     ],
     strokes: [poly([74, 14, 4, 14, 4, 90, 94, 90, 94, 28])],
     tones: [region(box(4, 14, 62, 27), 0.26), region(box(4, 27, 13, 75), 0.26), region(box(4, 75, 94, 90), 0.26), region(box(72, 52, 94, 75), 0.26)],
+  },
+  // A picture (sun and hills) inside a trim frame, with a dark band of extra
+  // artwork around it and crop marks at the corners: bleed added past the
+  // trim line.
+  bleededge: {
+    fills: [
+      ...[box(12, 12, 88, 22), box(12, 78, 88, 88), box(12, 20, 22, 80), box(78, 20, 88, 80)].map((points) => ({
+        points,
+        kind: 'solid' as const,
+        tone: 0.95,
+      })),
+      outline(circle(62, 41, 6), 0.95),
+      outline(poly([31, 69, 45, 45, 54, 59, 59, 53, 69, 69]), 0.95),
+    ],
+    strokes: [
+      poly([22, 0, 22, 8]), poly([78, 0, 78, 8]), poly([22, 92, 22, 100]), poly([78, 92, 78, 100]),
+      poly([0, 22, 8, 22]), poly([0, 78, 8, 78]), poly([92, 22, 100, 22]), poly([92, 78, 100, 78]),
+    ],
+    tones: [],
+  },
+  // A browser window split down the middle, lines of code on the left and the
+  // laid-out page on the right: one site edited as code or on a canvas.
+  codecanvas: {
+    fills: [
+      outline(box(2, 8, 98, 20), 0.95),
+      outline(box(10, 30, 32, 35), 0.95),
+      outline(box(18, 43, 42, 48), 0.95),
+      outline(box(18, 56, 36, 61), 0.95),
+      outline(box(10, 69, 28, 74), 0.95),
+      outline(box(58, 30, 90, 56), 0.95),
+      outline(box(58, 66, 70, 80), 0.95),
+      outline(box(78, 66, 90, 80), 0.95),
+    ],
+    strokes: [frame(2, 8, 98, 90), poly([50, 20, 50, 90])],
+    tones: [],
   },
   // A solid poster with a T-shaped hole in it, and the T standing beside
   // it: lettering lifted out of a flat design as its own layer.
