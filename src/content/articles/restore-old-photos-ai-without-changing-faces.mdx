@@ -45,6 +45,9 @@ sources:
   - title: "ON1 Restore AI Turns Old Family Photos into Grotesque Nightmare Fuel (PetaPixel, March 25, 2026)"
     url: https://petapixel.com/2026/03/25/on1-restore-ai-turns-old-family-photos-into-grotesque-nightmare-fuel/
     accessed: 2026-12-29
+  - title: "ON1 Photo Raw 2026.4's Restore AI Can Fix Old Photos, But It Has Real Limits (Fstoppers)"
+    url: https://fstoppers.com/software/on1-photo-raw-20264s-restore-ai-can-fix-old-photos-it-real-limits-902599
+    accessed: 2026-12-29
   - title: "AI Edits to Photos -- Opinions? (FamilySearch Community, December 2025 to January 2026)"
     url: https://community.familysearch.org/en/discussion/comment/616514
     accessed: 2026-12-29
@@ -65,6 +68,9 @@ sources:
     accessed: 2026-12-29
   - title: "Replace distractions with Remove tool (Adobe Photoshop Help, updated June 17, 2025)"
     url: https://helpx.adobe.com/photoshop/using/tool-techniques/remove-tool.html
+    accessed: 2026-12-29
+  - title: "Generative credits FAQ (Adobe Help, updated November 27, 2026)"
+    url: https://helpx.adobe.com/creative-cloud/apps/generative-ai/generative-credits-faq.html
     accessed: 2026-12-29
   - title: "Turn generative AI features off or on (Adobe Photoshop Help, updated December 24, 2026)"
     url: https://helpx.adobe.com/photoshop/desktop/generative-ai/turn-generative-ai-features-off-or-on.html
@@ -91,19 +97,19 @@ beforeYouUse:
     online, describe the person and scene in the alt text, and put any
     restoration note in a visible caption so everyone gets it.
   cost: >-
-    Known: Adobe says the Remove tool doesn't use generative credits. Not
-    verified: whether Photo Restoration or Colorize does. The pages we read
-    don't say.
+    Known: Adobe says the Remove tool doesn't use generative credits, except
+    for its related elements option, which does. Not verified: whether Photo
+    Restoration or Colorize does. The pages we read don't say.
 ---
 Someone hands you a creased, faded print and asks if you can fix it. There's a one-click filter for that now. The trouble is that the part everyone cares about, the face, is also the part AI is most likely to change.
 
-This workflow keeps the two jobs apart: let software help with the damage, and be much stricter about the person. It's put together from Adobe's documentation, two reviews of its Photo Restoration filter, a report on a rival tool, scanning advice from the Library of Congress, and a genealogy forum discussion, plus general Photoshop knowledge. We haven't tested it end to end.
+This workflow keeps the two jobs apart: let software help with the damage, and be much stricter about the person. It's put together from Adobe's documentation, two reviews of its Photo Restoration filter, two reports on a rival tool, scanning advice from the Library of Congress, and a genealogy forum discussion, plus general Photoshop knowledge. We haven't tested it end to end.
 
 1. **Make a scan you'll never edit.** Wipe the scanner glass with a damp, lint-free cloth and the print with a dry anti-static one. The Library of Congress suggests 300 to 400 dpi for most snapshots, and around 1,400 to 1,500 for very small prints. Save that master as a TIFF, then work on a copy.
 
    It also suggests scanning black and white prints in grayscale. If yours is yellowed or stained, we'd make a color scan too. Color can make a stain easier to separate from the picture underneath.
 
-2. **Decide what counts as damage.** Do this before opening any filter. Dust, scratches, creases, and fading are damage. A soft focus, an awkward expression, a uniform, a piece of jewelry, or a missing button is part of the record. Write down anything you're unsure about and ask the family.
+2. **Decide what counts as damage.** Do this before opening any filter. Dust, scratches, creases, and fading are damage. A soft focus, an awkward expression, a uniform, a piece of jewelry, or a missing button is part of the record. That advice comes from the genealogy discussion we read, where someone who restores photos for a living warned against changing exactly those things. Write down anything you're unsure about and ask the family.
 
 3. **Fix the fading by hand.** Add a Levels or Curves adjustment layer and bring back the blacks and highlights gradually. This works with tones that are already in the scan, so it won't invent anything. Some photos need little else.
 
@@ -111,23 +117,23 @@ This workflow keeps the two jobs apart: let software help with the damage, and b
 
    The Remove tool can handle longer creases. Its Mode menu includes Generative AI off, so start there. Around eyes, mouths, and hands, zoom in and clone by hand.
 
-5. **Run Photo Restoration on its own layer.** Make a merged copy of your work so far with Command+Option+Shift+E on Mac, or Ctrl+Alt+Shift+E on Windows. Then go to Filter > Neural Filters > Photo Restoration, and choose New layer as the output so nothing underneath is replaced.
+5. **Run Photo Restoration on its own layer.** Make a merged copy of your work so far with Command+Option+Shift+E on Mac, or Ctrl+Alt+Shift+E on Windows. Then go to Filter > Neural Filters > Photo Restoration, and choose New layer masked as the output. That leaves everything underneath alone, and Adobe suggests it when you want to control the blending by hand.
 
-   Start with Enhance face at 0 and a modest amount of Photo enhancement. Raise Scratch reduction a little at a time. The reviews show why. TechRadar called its 2022 results very impressive, but found that one face had an unsettling glow while the coat and hands looked untouched. In CreativePro's 2025 test, turning up Scratch reduction on one photo mangled the faces.
+   Start with Enhance face at 0 and a modest amount of Photo enhancement. Raise Scratch reduction a little at a time. The reviews show why. TechRadar called its 2022 results very impressive, but found that one face had an unsettling glow while the coat and hands looked untouched. On another photo, the reviewer praised new eyebrow detail that, as far as they could tell, wasn't in the original. That's exactly the kind of change to watch for. CreativePro's 2025 test was mixed too. One portrait came out sharper, with some tears left behind, but turning up Scratch reduction on another photo mangled the faces.
 
-6. **Mask the filter away from the face.** Add a mask to the restored layer and paint the original face back in. The background, clothing, and paper can keep the cleanup. If the face now looks too rough next to everything else, lower the opacity of the restored layer instead of sharpening the face to match.
+6. **Mask the filter away from the face.** On the restored layer's mask, paint with black over the face to bring the original back. The background, clothing, and paper can keep the cleanup. If the face now looks too rough next to everything else, lower the opacity of the restored layer instead of sharpening the face to match.
 
    If you do want some help on the face, bring it back at low opacity and compare it with the scan at 100%. Check the eyes, eyebrows, teeth, and the line of the mouth. Another photo of the same person is an even better reference. Best of all, show someone who knew them.
 
 7. **Treat missing pieces as guesses.** If a corner is gone, you can crop it, leave it, or rebuild it. Rebuilding a patch of wall is low risk. Generating a missing hand, half a face, or a medal is making something up, even if it looks right. If the client wants it anyway, put it on a separate, named layer and say so when you deliver.
 
-8. **Keep color as a separate version.** Adobe's Colorize filter picks colors automatically, and Adobe says it may not choose accurately for every area and can oversaturate lips. It also advises against using faded photos, so fix the tone first. Where the family remembers a real color, such as a blue dress, add a color pin there. Everything else is an interpretation.
+8. **Keep color as a separate version.** Adobe's Colorize filter picks colors automatically, and Adobe says it may not choose accurately for every area and can oversaturate lips. It also advises against using faded photos, so fix the tone first. Then convert a copy to grayscale before you run the filter, as Adobe instructs. That matters if you made a color scan in step 1. Where the family remembers a real color, such as a blue dress, add a color pin there. Everything else is an interpretation.
 
 9. **Deliver the pair, with a note.** Send the untouched scan along with the restoration. The note can be short: "Scratches and fading repaired. Lower left corner rebuilt with AI. Face not altered. Color version is an interpretation." Put it in the file's description field as well, since files get separated from emails.
 
 ## Why it matters for designers
 
-Restoration is a place where a better-looking result can be a worse one. PetaPixel looked at early examples from ON1's Restore AI in March and found faces redrawn with makeup, hair, and features that weren't in the originals. ON1 said the results were early and that it was still refining the tool, but it's a clear picture of what can go wrong.
+Restoration is a place where a better-looking result can be a worse one. PetaPixel looked at early examples from ON1's Restore AI in March and found faces redrawn with makeup, hair, and features that weren't in the originals. ON1 said the results were early. The tool has since launched with a Face Recovery slider that blends the original face back in, but Fstoppers says it can still change people enough to make them unrecognizable, and that the slider doesn't always fix it.
 
 The genealogy discussion we read was split on using AI at all. Some people wouldn't risk it, and others were happy with it for cleanup. Even among those open to it, keeping the original and labeling the AI version came up more than once. A useful test from that conversation is whether the picture could mislead a relative about how the person really looked.
 
@@ -135,7 +141,7 @@ That's a judgment call, and it's what a client is paying you for. Anyone can pre
 
 ## What to watch out for
 
-**The filter can be unreliable.** CreativePro described Photo Restoration as still a beta feature in late 2025. In an Adobe forum thread, users report an error when they touch the noise reduction slider in its Adjustments section, and one reply from about a month ago says it still happens in version 28.0. The person who started the thread said the three main sliders worked.
+**The filter can be unreliable.** CreativePro described Photo Restoration as still a beta feature in late 2025. In an Adobe forum thread, users report an error when they touch the noise reduction slider in its Adjustments section. An Adobe community manager said in January that it had been reported to the product team, but a reply from November 17, 2026 says it still happens in version 28.0. The person who started the thread said the three main sliders worked.
 
 **It counts as generative AI.** Adobe calls Neural Filters generative, and they're on the list of features disabled by [Photoshop's new generative AI setting](/articles/photoshop-lightroom-setting-turn-off-generative-ai/). If a client or archive doesn't allow generative AI, stop after step 4 and keep the Remove tool in Generative AI off mode.
 
