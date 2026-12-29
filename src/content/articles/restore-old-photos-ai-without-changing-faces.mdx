@@ -1,0 +1,146 @@
+---
+title: "Restoring old photos with AI without changing who's in them"
+dek: >-
+  AI can clear dust, scratches, and fading from an old print. It can also
+  quietly redraw someone's grandmother. Here's a Photoshop workflow that
+  keeps the repair and the person separate.
+format: workflow
+evidence: researched
+difficulty: involved
+status: draft
+example: false
+publishedAt: 2026-12-29
+updatedAt: 2026-12-29
+lastVerified: 2026-12-29
+disciplines:
+  - Photo & Imaging
+art: tornphoto
+tools:
+  - Adobe Photoshop
+summary:
+  whatChanged: >-
+    Nothing new this week. Photoshop's Photo Restoration filter has been
+    around since 2022, and reviewers still disagree about what it does to
+    faces.
+  whyItMatters: >-
+    A restored photo often becomes the version people remember. If AI
+    guesses at an eye or a mouth, that guess can end up standing in for the
+    real person.
+  bestFor: >-
+    Family photos, memorial pieces, anniversary books, and company history
+    projects where the people need to stay recognizable.
+  timeToTry: >-
+    Not timed by us. One reviewer got a first result in about a minute, but
+    the masking, checking, and hand repair will take much longer.
+sources:
+  - title: "Old photo restoration in Photoshop (Adobe)"
+    url: https://www.adobe.com/products/photoshop/old-photo-restoration.html
+    accessed: 2026-12-29
+  - title: "Using the Photo Restoration Neural Filter in Photoshop (CreativePro, November 2025)"
+    url: https://creativepro.com/using-the-photo-restoration-neural-filter-in-photoshop/
+    accessed: 2026-12-29
+  - title: "I tested Photoshop's new AI tool for fixing old photos – and it's seriously impressive (TechRadar, October 29, 2022)"
+    url: https://www.techradar.com/features/photoshop-photo-restoration-review
+    accessed: 2026-12-29
+  - title: "ON1 Restore AI Turns Old Family Photos into Grotesque Nightmare Fuel (PetaPixel, March 25, 2026)"
+    url: https://petapixel.com/2026/03/25/on1-restore-ai-turns-old-family-photos-into-grotesque-nightmare-fuel/
+    accessed: 2026-12-29
+  - title: "AI Edits to Photos -- Opinions? (FamilySearch Community, December 2025 to January 2026)"
+    url: https://community.familysearch.org/en/discussion/comment/616514
+    accessed: 2026-12-29
+  - title: "Personal Digital Archiving: The Basics of Scanning (Library of Congress, March 27, 2014)"
+    url: https://blogs.loc.gov/thesignal/2014/03/personal-digital-archiving-the-basics-of-scanning/
+    accessed: 2026-12-29
+  - title: "Neural Filter categories and output options (Adobe Photoshop Help, updated February 23, 2026)"
+    url: https://helpx.adobe.com/photoshop/desktop/effects-filters/neural-filters/neural-filter-categories-and-output-options.html
+    accessed: 2026-12-29
+  - title: "Use Neural Filters to enhance images (Adobe Photoshop Help, updated February 23, 2026)"
+    url: https://helpx.adobe.com/photoshop/desktop/effects-filters/neural-filters/use-neural-filters-to-enhance-images.html
+    accessed: 2026-12-29
+  - title: "Neural Filters known limitations (Adobe Photoshop Help, updated October 4, 2026)"
+    url: https://helpx.adobe.com/photoshop/desktop/effects-filters/neural-filters/neural-filters-known-limitations.html
+    accessed: 2026-12-29
+  - title: "Colorize images with Neural Filters (Adobe Photoshop Help, updated October 4, 2026)"
+    url: https://helpx.adobe.com/photoshop/desktop/effects-filters/neural-filters/colorize-images-with-neural-filters.html
+    accessed: 2026-12-29
+  - title: "Replace distractions with Remove tool (Adobe Photoshop Help, updated June 17, 2025)"
+    url: https://helpx.adobe.com/photoshop/using/tool-techniques/remove-tool.html
+    accessed: 2026-12-29
+  - title: "Turn generative AI features off or on (Adobe Photoshop Help, updated December 24, 2026)"
+    url: https://helpx.adobe.com/photoshop/desktop/generative-ai/turn-generative-ai-features-off-or-on.html
+    accessed: 2026-12-29
+  - title: "Ps 2026 Neural Photo Restoration Beta -- We've temporarily disabled this filter because of an error (Adobe Community)"
+    url: https://community.adobe.com/bug-reports-711/ps-2026-neural-photo-restoration-beta-we-ve-temporarily-disabled-this-filter-because-of-an-error-1615198
+    accessed: 2026-12-29
+beforeYouUse:
+  clientData: >-
+    Known: Adobe says some Neural Filters need an internet connection for
+    processing. Not verified: whether Photo Restoration is one of them. Ask
+    the family or client before running private photos through any online
+    tool.
+  usageRights: >-
+    Not verified: owning a print doesn't always mean owning the copyright,
+    especially for studio portraits. Check before you publish or sell a
+    restored version.
+  disclosure: >-
+    Not verified: we found no single rule for labeling restored photos. We
+    suggest noting what was repaired, what was generated, and whether color
+    was added, and keeping the untouched scan with it.
+  accessibility: >-
+    Not verified: the sources don't cover it. If you publish the photo
+    online, describe the person and scene in the alt text, and put any
+    restoration note in a visible caption so everyone gets it.
+  cost: >-
+    Known: Adobe says the Remove tool doesn't use generative credits. Not
+    verified: whether Photo Restoration or Colorize does. The pages we read
+    don't say.
+---
+Someone hands you a creased, faded print and asks if you can fix it. There's a one-click filter for that now. The trouble is that the part everyone cares about, the face, is also the part AI is most likely to change.
+
+This workflow keeps the two jobs apart: let software help with the damage, and be much stricter about the person. It's put together from Adobe's documentation, two reviews of its Photo Restoration filter, a report on a rival tool, scanning advice from the Library of Congress, and a genealogy forum discussion, plus general Photoshop knowledge. We haven't tested it end to end.
+
+1. **Make a scan you'll never edit.** Wipe the scanner glass with a damp, lint-free cloth and the print with a dry anti-static one. The Library of Congress suggests 300 to 400 dpi for most snapshots, and around 1,400 to 1,500 for very small prints. Save that master as a TIFF, then work on a copy.
+
+   It also suggests scanning black and white prints in grayscale. If yours is yellowed or stained, we'd make a color scan too. Color can make a stain easier to separate from the picture underneath.
+
+2. **Decide what counts as damage.** Do this before opening any filter. Dust, scratches, creases, and fading are damage. A soft focus, an awkward expression, a uniform, a piece of jewelry, or a missing button is part of the record. Write down anything you're unsure about and ask the family.
+
+3. **Fix the fading by hand.** Add a Levels or Curves adjustment layer and bring back the blacks and highlights gradually. This works with tones that are already in the scan, so it won't invent anything. Some photos need little else.
+
+4. **Repair small marks on an empty layer.** Add a new layer above the scan. Adobe's guide suggests the Spot Healing Brush with Sample All Layers on, then the Clone Stamp set to Current & Below for what's left. Small strokes look more natural than large ones.
+
+   The Remove tool can handle longer creases. Its Mode menu includes Generative AI off, so start there. Around eyes, mouths, and hands, zoom in and clone by hand.
+
+5. **Run Photo Restoration on its own layer.** Make a merged copy of your work so far with Command+Option+Shift+E on Mac, or Ctrl+Alt+Shift+E on Windows. Then go to Filter > Neural Filters > Photo Restoration, and choose New layer as the output so nothing underneath is replaced.
+
+   Start with Enhance face at 0 and a modest amount of Photo enhancement. Raise Scratch reduction a little at a time. The reviews show why. TechRadar called its 2022 results very impressive, but found that one face had an unsettling glow while the coat and hands looked untouched. In CreativePro's 2025 test, turning up Scratch reduction on one photo mangled the faces.
+
+6. **Mask the filter away from the face.** Add a mask to the restored layer and paint the original face back in. The background, clothing, and paper can keep the cleanup. If the face now looks too rough next to everything else, lower the opacity of the restored layer instead of sharpening the face to match.
+
+   If you do want some help on the face, bring it back at low opacity and compare it with the scan at 100%. Check the eyes, eyebrows, teeth, and the line of the mouth. Another photo of the same person is an even better reference. Best of all, show someone who knew them.
+
+7. **Treat missing pieces as guesses.** If a corner is gone, you can crop it, leave it, or rebuild it. Rebuilding a patch of wall is low risk. Generating a missing hand, half a face, or a medal is making something up, even if it looks right. If the client wants it anyway, put it on a separate, named layer and say so when you deliver.
+
+8. **Keep color as a separate version.** Adobe's Colorize filter picks colors automatically, and Adobe says it may not choose accurately for every area and can oversaturate lips. It also advises against using faded photos, so fix the tone first. Where the family remembers a real color, such as a blue dress, add a color pin there. Everything else is an interpretation.
+
+9. **Deliver the pair, with a note.** Send the untouched scan along with the restoration. The note can be short: "Scratches and fading repaired. Lower left corner rebuilt with AI. Face not altered. Color version is an interpretation." Put it in the file's description field as well, since files get separated from emails.
+
+## Why it matters for designers
+
+Restoration is a place where a better-looking result can be a worse one. PetaPixel looked at early examples from ON1's Restore AI in March and found faces redrawn with makeup, hair, and features that weren't in the originals. ON1 said the results were early and that it was still refining the tool, but it's a clear picture of what can go wrong.
+
+The genealogy discussion we read was split on using AI at all. Some people wouldn't risk it, and others were happy with it for cleanup. Even among those open to it, keeping the original and labeling the AI version came up more than once. A useful test from that conversation is whether the picture could mislead a relative about how the person really looked.
+
+That's a judgment call, and it's what a client is paying you for. Anyone can press the button. Knowing when to leave a blurry face blurry takes more care.
+
+## What to watch out for
+
+**The filter can be unreliable.** CreativePro described Photo Restoration as still a beta feature in late 2025. In an Adobe forum thread, users report an error when they touch the noise reduction slider in its Adjustments section, and one reply from about a month ago says it still happens in version 28.0. The person who started the thread said the three main sliders worked.
+
+**It counts as generative AI.** Adobe calls Neural Filters generative, and they're on the list of features disabled by [Photoshop's new generative AI setting](/articles/photoshop-lightroom-setting-turn-off-generative-ai/). If a client or archive doesn't allow generative AI, stop after step 4 and keep the Remove tool in Generative AI off mode.
+
+**Small faces are the riskiest.** ON1 told PetaPixel that tiny or blurry faces have so little data that it's sometimes better to turn face restoration off. In a group photo, check every person, not just the one in the middle.
+
+**Upscaling can bring the problem back.** An enlargement for print may add its own detail to a face you carefully protected. Compare again afterward. Our guide to [upscaling photos for print](/articles/upscaling-photos-for-print-super-resolution-generative-upscale/) covers which methods generate new detail.
+
+**Some prints need a conservator.** If the photo is flaking, stuck to glass, or moldy, don't wipe it or press it onto a scanner. Get advice from a photo conservator first.
