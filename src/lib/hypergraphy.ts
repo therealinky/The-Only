@@ -188,6 +188,8 @@ export const ART_MOTIFS = [
   'letterlift',
   'bleededge',
   'codecanvas',
+  'treecard',
+  'tornphoto',
 ] as const;
 export type ArtMotif = (typeof ART_MOTIFS)[number];
 
@@ -2690,6 +2692,33 @@ const MOTIFS: Record<ArtMotif, Motif> = {
     ],
     strokes: [frame(2, 8, 98, 90), poly([50, 20, 50, 90])],
     tones: [],
+  },
+  // A folded holiday card standing open, a fir tree on its front: a card
+  // whose drawing the printer changed.
+  treecard: {
+    fills: [
+      outline(poly([50, 16, 62, 36, 38, 36]), 0.95),
+      outline(poly([50, 32, 69, 56, 31, 56]), 0.95),
+      outline(poly([50, 50, 76, 78, 24, 78]), 0.95),
+      outline(box(45, 78, 55, 88), 0.95),
+    ],
+    strokes: [frame(12, 4, 84, 96), poly([84, 4, 98, 14, 98, 88, 84, 96])],
+    tones: [region(poly([84, 4, 98, 14, 98, 88, 84, 96]), 0.5)],
+  },
+  // An old portrait print with a white border, torn in two from top to
+  // bottom: a damaged photo waiting for repair.
+  tornphoto: {
+    fills: [],
+    strokes: [
+      closeLoop(poly([54, 4, 4, 4, 4, 96, 44, 96, 50, 80, 42, 66, 52, 50, 44, 34, 52, 18])),
+      closeLoop(poly([62, 4, 98, 4, 98, 96, 52, 96, 58, 80, 50, 66, 60, 50, 52, 34, 60, 18])),
+    ],
+    tones: [
+      region(poly([49, 18, 37, 21, 30, 30, 28, 42, 31, 54, 39, 63, 49, 50, 41, 34]), 0.95),
+      region(poly([41, 70, 25, 74, 15, 82, 12, 90, 43, 90, 47, 80]), 0.95),
+      region(poly([63, 18, 73, 22, 79, 31, 80, 43, 77, 54, 69, 62, 56, 65, 63, 50, 55, 34]), 0.95),
+      region(poly([56, 70, 74, 72, 86, 80, 90, 90, 58, 90, 61, 80]), 0.95),
+    ],
   },
   // A solid poster with a T-shaped hole in it, and the T standing beside
   // it: lettering lifted out of a flat design as its own layer.
