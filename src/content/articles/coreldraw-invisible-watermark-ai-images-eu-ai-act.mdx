@@ -1,0 +1,92 @@
+---
+title: "CorelDRAW now puts an invisible watermark in the AI images you generate"
+dek: >-
+  The December update to CorelDRAW Graphics Suite 2026 marks AI images in the
+  pixels and tags the files you export. Corel is upfront that both marks are
+  easy to lose.
+format: brief
+evidence: announced
+difficulty: quick
+status: draft
+example: false
+publishedAt: 2026-12-30
+updatedAt: 2026-12-30
+lastVerified: 2026-12-30
+disciplines:
+  - "Brand & Graphic"
+  - Illustration
+art: waterdrop
+tools:
+  - CorelDRAW
+sources:
+  - title: "CorelDRAW Graphics Suite 2026 Update - Release Notes (Corel, December 2026 Update, v27.3)"
+    url: https://www.coreldraw.com/en/support/updates/cdgs2026/update.html
+    accessed: 2026-12-30
+  - title: "CorelDRAW Patches & Updates (Corel, lists the December 2026 Update as released December 1, 2026)"
+    url: https://www.coreldraw.com/en/support/updates/
+    accessed: 2026-12-30
+  - title: "Artificial Intelligence (AI) in CorelDRAW products - FAQ (Corel knowledge base, updated December 1, 2026)"
+    url: https://kb.corel.com/hc/en-us/articles/55562354005780-Artificial-Intelligence-AI-in-CorelDRAW-products-FAQ
+    accessed: 2026-12-30
+  - title: "Regulation (EU) 2026/1744 (EUR-Lex)"
+    url: https://eur-lex.europa.eu/eli/reg/2026/1744/oj/eng
+    accessed: 2026-12-30
+  - title: "Article 50 (AI Act Service Desk, European Commission)"
+    url: https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-50
+    accessed: 2026-12-30
+  - title: "Code of Practice on Transparency of AI-generated Content (European Commission, updated November 25, 2026)"
+    url: https://digital-strategy.ec.europa.eu/en/policies/code-practice-ai-generated-content
+    accessed: 2026-12-30
+beforeYouUse:
+  clientData: >-
+    Known: Corel's FAQ says content you upload or generate isn't used to
+    train AI models, that the tools run on third-party models, and that use
+    may be logged, including timestamps and input metadata. Not verified: how
+    long those logs or your prompts are kept.
+  usageRights: >-
+    Known: Corel's FAQ says graphics made with its AI tools may be used
+    commercially, but may not be unique, could infringe someone else's
+    rights, and are your responsibility to check.
+  disclosure: >-
+    Known: Corel's FAQ says it's up to you to work out whether you have to
+    disclose AI use, depending on where you are, the platform, and the
+    context. Not verified: whether the invisible marks alone would satisfy a
+    client, marketplace, or contest that asks for disclosure.
+  accessibility: >-
+    Not applicable: the watermark is invisible and the tags are metadata, so
+    neither changes what a viewer sees or replaces alt text.
+  cost: >-
+    Known: the update is for CorelDRAW Graphics Suite 2026, and Corel says it
+    can only be applied to the September 2026 release (v27.2). Generating
+    images uses AI credits. Neither source mentions a separate charge for the
+    marking.
+---
+If you generate an image in CorelDRAW, it now carries a mark you can't see. Corel's December update for CorelDRAW Graphics Suite 2026, released on December 1, adds an invisible watermark to AI images and an "AI-generated" tag to the files you export.
+
+Corel says it made the change to comply with Article 50 of the EU AI Act. The release notes don't limit it to customers in the EU, so it appears to apply wherever you work. We've read Corel's documentation but haven't tested the marks ourselves.
+
+## What changed
+
+There are two marks, and they get added at different moments:
+
+- **A watermark in the pixels.** When you use the Create Image or Remix Image workflows, CorelDRAW embeds an invisible watermark as the image is generated. It uses TrustMark, an open source watermarking system.
+- **A tag in the file.** When you export a design that contains AI-generated content, the file gets an industry-standard IPTC metadata tag that other tools can read. Corel lists PNG, JPEG, WebP, TIFF, PDF, and SVG.
+
+Corel says neither one affects image quality, and that AI content keeps its marking when you copy and paste it between documents.
+
+The timing isn't a coincidence. The AI Act asks companies that provide generative AI to mark its output in a machine-readable way. An amending regulation gave tools that were already on the market before August 2, 2026 until December 2 to comply. CorelDRAW's update came out the day before.
+
+## Why it matters for designers
+
+The detail to notice is that the tag applies to the design, not just the picture. Going by Corel's wording, a poster you drew yourself with one generated texture in the background still counts as a design that contains AI-generated content, and the PDF you send out will say so to anyone who looks at the metadata.
+
+That's fine if your client already knows. It's an awkward surprise if they don't, or if the job is headed somewhere with rules about AI. So it's worth having that conversation before the file goes out.
+
+You can also check your own files first. Corel points to two tools that run in your browser: [EXIF.tools](https://exif.tools/) for the metadata tag, and a TrustMark decoder, linked from its release notes, for the watermark. Corel cautions that these are made by third parties and may not always agree.
+
+## What to watch out for
+
+- **No mark doesn't mean no AI.** Corel says the watermark and tags are "delicate" and can be lost when a file is converted, compressed, resized, edited, screenshotted, or uploaded to sites that strip metadata. A clean result proves nothing either way.
+- **Vectors are less clear.** Corel names only Create Image and Remix Image when it describes the watermark. It doesn't mention Create Vector Image, the text-to-vector tool that [arrived in September](/articles/coreldraw-text-to-vector-ai-powertrace/). SVG and PDF exports can carry the tag, but we couldn't confirm how generated vectors are treated.
+- **It isn't a disclosure for you.** The marking duty in the Act falls on the company providing the AI. Separately, the Commission says people using these tools must disclose deepfakes and certain AI-written texts on matters of public interest. Corel's FAQ describes the EU rule more broadly, as covering content made entirely or significantly by AI. If you sell into the EU, check the Commission's guidance rather than relying on either summary, including ours.
+- **We didn't find an off switch for the marks.** What Corel does describe is a way for organizations to turn off generative AI altogether: Business and Education licenses with software deployment support can disable it during an administrative install.
