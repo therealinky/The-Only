@@ -190,6 +190,8 @@ export const ART_MOTIFS = [
   'codecanvas',
   'treecard',
   'tornphoto',
+  'waterdrop',
+  'phoneportrait',
 ] as const;
 export type ArtMotif = (typeof ART_MOTIFS)[number];
 
@@ -2704,6 +2706,35 @@ const MOTIFS: Record<ArtMotif, Motif> = {
     ],
     strokes: [frame(12, 4, 84, 96), poly([84, 4, 98, 14, 98, 88, 84, 96])],
     tones: [region(poly([84, 4, 98, 14, 98, 88, 84, 96]), 0.5)],
+  },
+  // A sheet of paper with one large water drop in the middle: a watermark
+  // carried by an image.
+  waterdrop: {
+    fills: [
+      outline(
+        [
+          ...cubic({ x: 50, y: 18 }, { x: 56, y: 34 }, { x: 74, y: 46 }, { x: 74, y: 62 }, 16),
+          ...cubic({ x: 74, y: 62 }, { x: 74, y: 90 }, { x: 26, y: 90 }, { x: 26, y: 62 }, 24),
+          ...cubic({ x: 26, y: 62 }, { x: 26, y: 46 }, { x: 44, y: 34 }, { x: 50, y: 18 }, 16),
+        ],
+        0.95,
+      ),
+    ],
+    strokes: [frame(8, 2, 92, 98)],
+    tones: [],
+    strokeTone: 1,
+  },
+  // A phone with a head-and-shoulders portrait on screen and a slider under
+  // it: retouching a portrait on a phone.
+  phoneportrait: {
+    fills: [
+      outline(circle(50, 30, 12), 0.95),
+      outline(poly([28, 68, 31, 54, 40, 48, 60, 48, 69, 54, 72, 68]), 0.95),
+      dot(60, 83, 4.5),
+    ],
+    strokes: [frame(18, 2, 82, 98), poly([28, 83, 72, 83])],
+    tones: [],
+    strokeTone: 1,
   },
   // An old portrait print with a white border, torn in two from top to
   // bottom: a damaged photo waiting for repair.
