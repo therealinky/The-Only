@@ -37,6 +37,12 @@ sources:
   - title: "SQL injection through map keys in the legacy (v1) .penpot importer gives any user full database access (Penpot security advisory, December 30, 2026)"
     url: https://github.com/penpot/penpot/security/advisories/GHSA-hj6w-xhw9-4j85
     accessed: 2026-12-31
+  - title: "Unmapped UUID Fallback in Binfile v1/v3 Import Allows Cross-Tenant and Cross-Bucket `storage_object` Reference Binding (Penpot security advisory, December 30, 2026)"
+    url: https://github.com/penpot/penpot/security/advisories/GHSA-4gmp-h2j8-j9r2
+    accessed: 2026-12-31
+  - title: "Credentials set by someone who never proved the address survive the owner's own registration (Penpot security advisory, December 29, 2026)"
+    url: https://github.com/penpot/penpot/security/advisories/GHSA-rm42-fgjx-722p
+    accessed: 2026-12-31
   - title: "2.20.2 (Penpot on GitHub, December 29, 2026)"
     url: https://github.com/penpot/penpot/releases/tag/2.20.2
     accessed: 2026-12-31
@@ -46,7 +52,8 @@ sources:
 beforeYouUse:
   clientData: >-
     Known: a connected agent can read and change the file open in the tab
-    you connected. Not verified: what your AI provider keeps from those
+    you connected. It can also list your team's projects and files and open
+    others in that tab, so treat the whole team as within reach. Not verified: what your AI provider keeps from those
     files. That depends on the assistant you connect, so check its terms
     before using client work.
   usageRights: >-
@@ -84,12 +91,12 @@ Design systems rarely live in one file. Checking whether product screens match t
 
 A sensible first try is an audit, not an edit. Connect your library and one product file, then ask for a list of components in the product file that don't match the library. You get something to review, and nothing in either file changes.
 
-If you'd rather not use AI, none of this is switched on for you. You have to enable MCP and connect each tab yourself.
+If you'd rather not use AI, none of this is switched on for you. MCP stays off until you enable it in your account or approve an assistant's sign-in request, which turns it on. Even then, you have to connect each tab yourself.
 
 ## What to watch out for
 
 - **Running the MCP server on your own computer? Update it.** Versions of Penpot's local MCP package before 2.20.0 had a flaw that could let a website you visit control it. The advisory says that could lead to files being written to your computer and code running in your Penpot session. If you start it with a command that includes `@penpot/mcp`, stop it and make sure you're on 2.20.0 or later. If you only connect through Penpot's hosted server, you aren't running that package.
-- **Hosting Penpot for your team? You need a newer version still.** A separate flaw, rated critical, affects Penpot up to 2.20.1 and could give any logged-in user access to the whole database. It's fixed in 2.20.2, and in 2.19.6 if you're still on 2.19. The advisory doesn't say whether Penpot's own hosted service was affected. Send this one to whoever looks after your server.
+- **Hosting Penpot for your team? Update to 2.20.2.** Two more flaws are rated critical. One affects Penpot up to 2.20.1 and could give any logged-in user access to the whole database. The other affects versions up to 2.20.0 and could expose another team's stored files. Version 2.20.2 also fixes a serious account flaw: someone who signed up with your email address before you did could end up with access to your account. Penpot released 2.19.6 for teams still on 2.19, but the advisory for the stored files flaw doesn't list a fix for that line, so 2.20.2 is the safer target. The advisories we read don't say whether Penpot's own hosted service was affected. Send this one to whoever looks after your server.
 - **Keep the Penpot tab open anyway.** The release notes say there's no need to, but the help center says the connection runs inside your browser tab and stops if the browser puts that tab to sleep. We'd follow the help center.
 - **Check which file the agent is in.** Clicking over to another tab doesn't change the one it's working on. With a library and a product file both connected, name the file in your request.
 - **It can delete things.** Penpot warns that a connected agent can create, rename, move, delete, and restyle. It suggests starting with read-only requests and asking the agent to describe its changes before making them. The free plan keeps 7 days of autosaved versions, so don't leave a bad edit sitting for long.
