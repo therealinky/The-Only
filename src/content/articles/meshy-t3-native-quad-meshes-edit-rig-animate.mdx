@@ -1,0 +1,92 @@
+---
+title: "Meshy T3 generates low-poly 3D models in quads, so they're easier to edit and rig"
+dek: >-
+  Meshy's newest model builds a low-poly mesh from four-sided faces at a
+  face count you choose. You'll need a paid plan to get the file out, and
+  quad models download as FBX, not GLB.
+format: brief
+evidence: announced
+difficulty: moderate
+status: draft
+example: false
+publishedAt: 2026-12-31
+updatedAt: 2026-12-31
+lastVerified: 2026-12-31
+disciplines:
+  - 3D
+art: kneeloops
+tools:
+  - Meshy
+sources:
+  - title: "Meshy T3: Native Quad Topology (Meshy, December 30, 2026)"
+    url: https://www.meshy.ai/blog/meshy-t3
+    accessed: 2026-12-31
+  - title: "Changelog (Meshy Docs, December 30, 2026 entry)"
+    url: https://docs.meshy.ai/en/api/changelog
+    accessed: 2026-12-31
+  - title: "Why Can't I Download My Model (Meshy Help Center)"
+    url: https://help.meshy.ai/en/articles/10421033-why-can-t-i-download-my-model
+    accessed: 2026-12-31
+  - title: "Meshy Pricing & Plans"
+    url: https://www.meshy.ai/pricing
+    accessed: 2026-12-31
+  - title: "Pricing and credits (Meshy Docs)"
+    url: https://docs.meshy.ai/en/webapp/pricing
+    accessed: 2026-12-31
+  - title: "Meshy Terms of Service (last updated January 1, 2027)"
+    url: https://www.meshy.ai/terms-of-use
+    accessed: 2026-12-31
+beforeYouUse:
+  clientData: >-
+    Known: Meshy's terms, dated January 1, 2027, say it may use what you
+    upload and generate to train and improve its services unless you're an
+    Enterprise customer. You can opt out by emailing support@meshy.ai. Do
+    that before you upload client concept art.
+  usageRights: >-
+    Known: paid customers own their output as between them and Meshy, per
+    the terms. On the Free plan, output is CC BY 4.0 with credit to Meshy.
+    The terms say Meshy owns that free output, while its pricing docs say
+    you do, so check with Meshy if it matters to your project.
+  disclosure: >-
+    Known: Free plan output has to credit Meshy. Not verified: whether your
+    client, game store, or marketplace wants AI-generated models labeled.
+  accessibility: >-
+    Not verified: none of the pages we read cover the accessibility of
+    Meshy's own interface.
+  cost: >-
+    Known: Meshy lists T3 at 10 credits per task. The Free plan has 100
+    credits a month, but its downloads are limited to untextured models made
+    with Meshy 6 Lite. Pro is listed at $20 a month, with a holiday sale
+    running when we checked.
+---
+If you've ever opened an AI-generated 3D model in Blender and found a tangle of triangles, you know the generating was the easy part. Moving an elbow or adding a crease can mean rebuilding the surface first.
+
+Meshy's newest model goes after that problem. Meshy T3, announced December 30, generates low-poly models in quads, four-sided faces that are easier to select, edit, and bend than a jumble of triangles.
+
+## What changed
+
+T3 is now the default model in Smart Topology, the part of Meshy that makes low-poly meshes. You upload an image, pick Quad or Triangle, set a face count or keep the one Meshy recommends, and generate.
+
+- **Higher limits.** You can ask for up to 25,000 quads or 50,000 triangles. The preview version from earlier in December stopped at 15,000 quads.
+- **Loops around the joints.** Meshy says T3 places complete edge loops around limbs and joints, plus clear loops around the eyes and mouth.
+- **Quads that survive texturing.** Meshy says quad models stay quad when you texture them with N1 Texture, Meshy 7, or Meshy 6 Lite. You can also rig and animate them in Meshy.
+- **Same price as the preview.** It's 10 credits per task, on the web, on desktop, and through the API.
+
+Compared with the preview, Meshy says T3 is better at faces and has smoother edge flow overall. Those are the company's own claims. We haven't generated anything with it.
+
+## Why it matters for designers
+
+An edge loop is a ring of connected edges you can select in one go. When loops run cleanly around a knee, you can thicken the leg, add detail, or bend it without the surface pinching. Quads make those loops possible, and they also subdivide evenly when you want a smoother version.
+
+So the useful question about a generated model shifts a little. It's not only "does it look right?" but "can I change it?" If T3 does what Meshy describes, you could start from a generated base and still make the design decisions yourself: proportions, silhouette, where the detail goes.
+
+You don't always need quads, though. Meshy itself suggests triangles for static assets. For hard-surface props that won't move, it points to the low-poly option in Meshy 7.5, which makes a triangle mesh and keeps the detail in a baked normal map.
+
+## What to watch out for
+
+- **The Free plan won't give you the file.** Meshy's help center says free accounts can only download untextured models made with Meshy 6 Lite. That page predates T3, but the current pricing page lists the same limit. You could spend free credits to look at a T3 model, then hit an upgrade prompt when you click Download.
+- **Quads mean FBX.** Meshy's launch post says quad models download as FBX, because GLB stores only triangles. If your project needs GLB, for the web for example, choose Triangle.
+- **Look at the wireframe, not the render.** A clean preview can hide messy topology. Check the shoulders, hips, knees, and mouth, then bend a joint before you build on it.
+- **Your source image matters.** Meshy recommends a clear image of a single subject with moderate detail. A busy concept painting isn't what it's describing.
+- **The credit table hasn't caught up.** Meshy's web app pricing docs still listed Smart Topology at 15 credits with the older T2 and T2.5 models when we checked, and didn't mention T3. The app shows the cost before you run anything, so trust that number.
+- **Opt out of training first.** Unless you're on an Enterprise plan, Meshy's terms let it train on your uploads and results until you ask it not to. The sidebar has the details.

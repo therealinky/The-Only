@@ -1,0 +1,95 @@
+---
+title: "Penpot lets an AI agent work across several files, and local setups need an update"
+dek: >-
+  Penpot 2.20 lets your AI assistant move between a design system and the
+  files that use it, and connect by signing in. If you run Penpot or its
+  MCP server yourself, there are security fixes to install first.
+format: brief
+evidence: announced
+difficulty: moderate
+status: draft
+example: false
+publishedAt: 2026-12-31
+updatedAt: 2026-12-31
+lastVerified: 2026-12-31
+disciplines:
+  - UI/UX
+  - Web
+art: filehop
+tools:
+  - Penpot
+sources:
+  - title: "2.20- Harder, better, faster, stronger (Penpot release notes, December 3, 2026)"
+    url: https://penpot.app/release-notes
+    accessed: 2026-12-31
+  - title: "Penpot MCP server (Penpot Help Center)"
+    url: https://help.penpot.app/mcp/
+    accessed: 2026-12-31
+  - title: "Allow MCP to work with multiple open Penpot files (Penpot on GitHub, issue 11759)"
+    url: https://github.com/penpot/penpot/issues/11759
+    accessed: 2026-12-31
+  - title: ":tada: Add global plugins and enable MCP across workspaces (Penpot on GitHub, pull request 12090)"
+    url: https://github.com/penpot/penpot/pull/12090
+    accessed: 2026-12-31
+  - title: "MCP server: missing Host/Origin validation lets any website drive the local MCP server (DNS rebinding + cross-site WebSocket), leading to local file write and code execution in the user's Penpot session (Penpot security advisory, December 29, 2026)"
+    url: https://github.com/penpot/penpot/security/advisories/GHSA-q3q6-8jff-p9px
+    accessed: 2026-12-31
+  - title: "SQL injection through map keys in the legacy (v1) .penpot importer gives any user full database access (Penpot security advisory, December 30, 2026)"
+    url: https://github.com/penpot/penpot/security/advisories/GHSA-hj6w-xhw9-4j85
+    accessed: 2026-12-31
+  - title: "2.20.2 (Penpot on GitHub, December 29, 2026)"
+    url: https://github.com/penpot/penpot/releases/tag/2.20.2
+    accessed: 2026-12-31
+  - title: "Penpot Pricing"
+    url: https://penpot.app/pricing
+    accessed: 2026-12-31
+beforeYouUse:
+  clientData: >-
+    Known: a connected agent can read and change the file open in the tab
+    you connected. Not verified: what your AI provider keeps from those
+    files. That depends on the assistant you connect, so check its terms
+    before using client work.
+  usageRights: >-
+    Not verified: we didn't find guidance from Penpot on rights to work an
+    agent creates. That's likely to depend on your AI provider's terms.
+  disclosure: >-
+    Not verified: the pages we read don't say whether an agent's edits are
+    labeled in a file. If your team needs to know, agree on a way to note it.
+  accessibility: >-
+    Not verified: the pages we read don't say whether the agent checks
+    contrast or other accessibility needs. Review its work as you would
+    anyone's.
+  cost: >-
+    Known: Penpot's Professional plan is free, and its pricing page says
+    every plan includes the same core features. Not verified: whether MCP
+    use has limits on any plan. Your AI assistant may cost extra.
+---
+Say you change a button in your design system file and want to know which product screens still use the old one. Until recently, an AI assistant connected to Penpot could only hold on to one file at a time, so you'd be reconnecting it at every step.
+
+Penpot 2.20 changes that. Penpot is the open source design tool you can use in the browser or host yourself, and its December release lets an agent work across files. Security advisories published on December 29 and 30 also mean some people should update before trying it.
+
+## What changed
+
+The connection runs through MCP, the standard that lets assistants like Claude or Codex use other software. Three things are different:
+
+- **Several files at once.** You can connect more than one Penpot tab. Each gets its own short session ID, and if several are connected, the agent should ask you which one to use.
+- **It works from the dashboard.** A connected tab stays connected as you move between the dashboard and your files. The agent can list a team's projects and files, then open the one it needs.
+- **You can sign in to connect.** Assistants that support it can open Penpot in your browser and ask for access. You no longer have to copy a secret key into a settings file.
+
+The release has news beyond AI, too. Penpot's faster WebGL rendering is out of beta and on by default for new accounts. If you already have an account, you can turn it on from the Preferences menu.
+
+## Why it matters for designers
+
+Design systems rarely live in one file. Checking whether product screens match the library, comparing two brands, or tidying names across a project all mean moving between files. That's slow work, and it's the kind you might hand over while keeping the decisions yourself.
+
+A sensible first try is an audit, not an edit. Connect your library and one product file, then ask for a list of components in the product file that don't match the library. You get something to review, and nothing in either file changes.
+
+If you'd rather not use AI, none of this is switched on for you. You have to enable MCP and connect each tab yourself.
+
+## What to watch out for
+
+- **Running the MCP server on your own computer? Update it.** Versions of Penpot's local MCP package before 2.20.0 had a flaw that could let a website you visit control it. The advisory says that could lead to files being written to your computer and code running in your Penpot session. If you start it with a command that includes `@penpot/mcp`, stop it and make sure you're on 2.20.0 or later. If you only connect through Penpot's hosted server, you aren't running that package.
+- **Hosting Penpot for your team? You need a newer version still.** A separate flaw, rated critical, affects Penpot up to 2.20.1 and could give any logged-in user access to the whole database. It's fixed in 2.20.2, and in 2.19.6 if you're still on 2.19. The advisory doesn't say whether Penpot's own hosted service was affected. Send this one to whoever looks after your server.
+- **Keep the Penpot tab open anyway.** The release notes say there's no need to, but the help center says the connection runs inside your browser tab and stops if the browser puts that tab to sleep. We'd follow the help center.
+- **Check which file the agent is in.** Clicking over to another tab doesn't change the one it's working on. With a library and a product file both connected, name the file in your request.
+- **It can delete things.** Penpot warns that a connected agent can create, rename, move, delete, and restyle. It suggests starting with read-only requests and asking the agent to describe its changes before making them. The free plan keeps 7 days of autosaved versions, so don't leave a bad edit sitting for long.
