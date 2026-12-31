@@ -192,6 +192,8 @@ export const ART_MOTIFS = [
   'tornphoto',
   'waterdrop',
   'phoneportrait',
+  'kneeloops',
+  'filehop',
 ] as const;
 export type ArtMotif = (typeof ART_MOTIFS)[number];
 
@@ -2734,6 +2736,33 @@ const MOTIFS: Record<ArtMotif, Motif> = {
     ],
     strokes: [frame(18, 2, 82, 98), poly([28, 83, 72, 83])],
     tones: [],
+    strokeTone: 1,
+  },
+  // A bent leg, thigh to foot, built from solid bands with narrow gaps
+  // between them: clean edge loops wrapped around a knee.
+  kneeloops: {
+    fills: [],
+    strokes: [],
+    tones: [
+      region(poly([20, 8, 32, 13, 23, 35, 10, 31]), 0.95),
+      region(poly([35, 14, 47, 19, 39, 40, 27, 36]), 0.95),
+      region(poly([51, 20, 62, 25, 54, 45, 43, 41]), 0.95),
+      region(poly([65, 24, 75, 30, 79, 44, 57, 46]), 0.95),
+      region(poly([55, 50, 79, 48, 77, 57, 54, 58]), 0.95),
+      region(poly([54, 62, 76, 61, 72, 69, 52, 69]), 0.95),
+      region(poly([51, 73, 71, 73, 74, 77, 90, 79, 94, 87, 50, 87]), 0.95),
+    ],
+  },
+  // Three separate files in a row with a straight arrow from each to the
+  // next, the last one solid: an agent moving between design files.
+  filehop: {
+    fills: [24, 64].map((x) => ({
+      points: poly([x, 46, x + 5, 46, x + 5, 37, x + 13, 50, x + 5, 63, x + 5, 54, x, 54]),
+      kind: 'solid' as const,
+      tone: 0.95,
+    })),
+    strokes: [frame(0, 26, 19, 74), frame(41, 26, 59, 74)],
+    tones: [region(box(81, 26, 100, 74), 0.95)],
     strokeTone: 1,
   },
   // An old portrait print with a white border, torn in two from top to
