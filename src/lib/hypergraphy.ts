@@ -194,6 +194,8 @@ export const ART_MOTIFS = [
   'phoneportrait',
   'kneeloops',
   'filehop',
+  'aiactor',
+  'measuringcup',
 ] as const;
 export type ArtMotif = (typeof ART_MOTIFS)[number];
 
@@ -2763,6 +2765,32 @@ const MOTIFS: Record<ArtMotif, Motif> = {
     })),
     strokes: [frame(0, 26, 19, 74), frame(41, 26, 59, 74)],
     tones: [region(box(81, 26, 100, 74), 0.95)],
+    strokeTone: 1,
+  },
+  // A wide video frame with a hollow, outlined presenter and one solid
+  // caption bar under them: an ad that says its performer isn't real.
+  aiactor: {
+    fills: [],
+    strokes: [
+      frame(0, 8, 100, 92),
+      circle(50, 25, 8.5),
+      poly([30, 51, 33, 42, 41, 38, 59, 38, 67, 42, 70, 51, 30, 51]),
+    ],
+    tones: [region(box(13, 58, 87, 72), 0.95)],
+    strokeTone: 1,
+  },
+  // A measuring jug with a pouring spout and a handle, filled partway, with
+  // marks down the side:
+  // how much AI went in, not just whether any did.
+  measuringcup: {
+    fills: [],
+    strokes: [
+      poly([2, 8, 20, 24, 22, 88, 70, 88, 74, 8, 2, 8]),
+      poly([73, 36, 96, 36, 94, 70, 71, 70]),
+      poly([46, 19, 73, 19]),
+      poly([57, 31, 73, 31]),
+    ],
+    tones: [region(poly([20.6, 44, 72, 44, 70, 88, 22, 88]), 0.95)],
     strokeTone: 1,
   },
   // An old portrait print with a white border, torn in two from top to
