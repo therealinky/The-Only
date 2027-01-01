@@ -2773,24 +2773,24 @@ const MOTIFS: Record<ArtMotif, Motif> = {
     fills: [],
     strokes: [
       frame(0, 8, 100, 92),
-      circle(50, 31, 11),
-      poly([27, 66, 30, 54, 39, 48, 61, 48, 70, 54, 73, 66, 27, 66]),
+      circle(50, 25, 8.5),
+      poly([30, 51, 33, 42, 41, 38, 59, 38, 67, 42, 70, 51, 30, 51]),
     ],
-    tones: [region(box(12, 74, 88, 84), 0.95)],
+    tones: [region(box(13, 58, 87, 72), 0.95)],
     strokeTone: 1,
   },
-  // A measuring cup with a handle, filled partway, with marks up the side:
+  // A measuring jug with a pouring spout and a handle, filled partway, with
+  // marks down the side:
   // how much AI went in, not just whether any did.
   measuringcup: {
     fills: [],
     strokes: [
-      poly([8, 10, 16, 16, 20, 90, 68, 90, 72, 10, 8, 10]),
-      poly([72, 26, 94, 26, 92, 66, 70, 66]),
-      poly([54, 24, 71, 24]),
-      poly([60, 37, 71, 37]),
-      poly([54, 50, 70, 50]),
+      poly([2, 8, 20, 24, 22, 88, 70, 88, 74, 8, 2, 8]),
+      poly([73, 36, 96, 36, 94, 70, 71, 70]),
+      poly([46, 19, 73, 19]),
+      poly([57, 31, 73, 31]),
     ],
-    tones: [region(poly([18.5, 62, 69.5, 62, 68, 90, 20, 90]), 0.95)],
+    tones: [region(poly([20.6, 44, 72, 44, 70, 88, 22, 88]), 0.95)],
     strokeTone: 1,
   },
   // An old portrait print with a white border, torn in two from top to
