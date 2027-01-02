@@ -2816,10 +2816,10 @@ const MOTIFS: Record<ArtMotif, Motif> = {
   // with an outlined chunk beside it: what one more clip will take.
   usagebar: {
     fills: [
-      outline(poly([41, 20, 41, 48, 65, 34]), 0.95),
-      outline(box(0, 76, 58, 94), 0.95),
+      outline(poly([43, 12, 43, 30, 60, 21]), 0.95),
+      outline(box(0, 46, 60, 64), 0.95),
     ],
-    strokes: [frame(8, 4, 92, 64), frame(70, 76, 100, 94)],
+    strokes: [frame(18, 2, 82, 39), frame(68, 46, 100, 64)],
     tones: [],
     strokeTone: 1,
   },
