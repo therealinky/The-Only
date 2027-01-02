@@ -196,6 +196,8 @@ export const ART_MOTIFS = [
   'filehop',
   'aiactor',
   'measuringcup',
+  'unplugged',
+  'usagebar',
 ] as const;
 export type ArtMotif = (typeof ART_MOTIFS)[number];
 
@@ -2791,6 +2793,34 @@ const MOTIFS: Record<ArtMotif, Motif> = {
       poly([57, 31, 73, 31]),
     ],
     tones: [region(poly([20.6, 44, 72, 44, 70, 88, 22, 88]), 0.95)],
+    strokeTone: 1,
+  },
+  // A two-pin plug pulled out of its wall socket, its cord trailing off in
+  // a curve: generative features disconnected with one setting.
+  unplugged: {
+    fills: [
+      outline(poly([18, 20, 36, 20, 36, 72, 18, 72, 10, 62, 10, 30]), 0.95),
+      outline(box(36, 27, 56, 34), 0.95),
+      outline(box(36, 58, 56, 65), 0.95),
+      outline(box(80, 27, 92, 34), 0.95),
+      outline(box(80, 58, 92, 65), 0.95),
+    ],
+    strokes: [
+      frame(68, 10, 104, 82),
+      cubic({ x: 10, y: 46 }, { x: -12, y: 46 }, { x: -8, y: 100 }, { x: 40, y: 94 }),
+    ],
+    tones: [],
+    strokeTone: 1,
+  },
+  // A play button in a video frame above a usage bar that's mostly full,
+  // with an outlined chunk beside it: what one more clip will take.
+  usagebar: {
+    fills: [
+      outline(poly([41, 20, 41, 48, 65, 34]), 0.95),
+      outline(box(0, 76, 58, 94), 0.95),
+    ],
+    strokes: [frame(8, 4, 92, 64), frame(70, 76, 100, 94)],
+    tones: [],
     strokeTone: 1,
   },
   // An old portrait print with a white border, torn in two from top to
